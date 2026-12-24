@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MC King Boy · Haza Room</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #07131f; color: #fff; display: flex; justify-content: center; }
+    .phone {
+      position: relative; overflow: hidden; width: 100%; max-width: 430px; height: 100vh;
+      display: flex; flex-direction: column;
+      background: linear-gradient(180deg, #4b84b4 0%, #2b6a94 42%, #133f5d 100%);
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px 6px; font-size: 12px; }
+    .host-info { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .host-av {
+      width: 42px; height: 42px; border-radius: 50%; border: 2px solid #facc15;
+      background: #1e293b; display: grid; place-items: center; font-size: 20px; overflow: hidden;
+    }
+    .host-av img, .av img, .profile-av-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge-king { display: inline-block; background: #eab308; color: #2b1600; font-weight: 900; font-size: 10px; padding: 1px 6px; border-radius: 5px; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill-btn { border: 0; border-radius: 999px; padding: 5px 9px; font-size: 11px; font-weight: bold; background: rgba(0,0,0,0.38); color: #fff; cursor: pointer; }
+    .sync-tag { font-size: 10px; padding: 2px 7px; border-radius: 999px; background: rgba(0,0,0,0.45); color: #fde047; }
+    .coin-line { padding: 0 12px 6px; font-size: 12px; color: #fde047; font-weight: bold; }
+    .gift-banner {
+      margin: 0 12px 8px; padding: 6px 10px; border-radius: 999px;
+      background: linear-gradient(90deg, #d97706, #f59e0b, #fbbf24);
+      color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px;
+    }
+    .gift-banner.pop { animation: giftBannerPop 0.65s ease; box-shadow: 0 0 24px rgba(250, 204, 21, 0.95); }
+    @keyframes giftBannerPop { 0% { transform: scale(0.96); } 45% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    .go-btn { border: 0; border-radius: 999px; padding: 4px 12px; background: #fff; color: #92400e; font-weight: 900; cursor: pointer; }
+    .seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 2px 10px 8px; text-align: center; }
+    .seat { cursor: pointer; }
+    .av { width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 3px; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.45); display: grid; place-items: center; font-size: 22px; overflow: hidden; }
+    .seat.host .av { border-color: #22c55e; }
+    .seat.taken .av { border-color: #facc15; }
+    .seat-name { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tabs { display: flex; gap: 14px; padding: 4px 14px 6px; font-size: 13px; font-weight: bold; }
+    .tab { opacity: 0.72; cursor: pointer; }
+    .tab.active { opacity: 1; border-bottom: 2px solid #fff; padding-bottom: 2px; }
+    .chat-wrap { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .chat-box { flex: 1; padding: 4px 14px 12px; overflow-y: auto; font-size: 12px; display: flex; flex-direction: column; gap: 7px; }
+    .sys-msg { color: #67e8f9; }
+    .msg-line { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.45); }
+    .rocket-fab {
+      position: absolute; left: 10px; bottom: 10px; z-index: 10; width: 68px; border-radius: 14px;
+      padding: 6px 4px; text-align: center; background: rgba(15, 23, 42, 0.88);
+      border: 2px solid #38bdf8; cursor: pointer;
+    }
+    .rocket-fab .ic { font-size: 22px; line-height: 1.1; }
+    .rocket-fab .lb { font-size: 10px; font-weight: bold; color: #7dd3fc; margin-top: 2px; }
+    .rocket-fab .pct { font-size: 9px; color: #fde047; font-weight: bold; }
+    .game-float {
+      position: absolute; right: 10px; bottom: 10px; z-index: 10; width: 68px; border-radius: 14px;
+      padding: 6px 4px; text-align: center; background: rgba(15, 23, 42, 0.86); border: 2px solid #facc15; cursor: pointer;
+    }
+    .game-float .ic { font-size: 24px; line-height: 1.1; }
+    .game-float .lb { font-size: 10px; font-weight: bold; color: #fde047; margin-top: 2px; }
+    .game-float .cd-mini { font-size: 9px; color: #4ade80; }
+    .dock { display: flex; align-items: center; gap: 7px; padding: 8px 10px 12px; background: rgba(0,0,0,0.28); }
+    .say-hi { flex: 1; min-width: 0; border: 0; border-radius: 999px; padding: 9px 12px; background: rgba(255,255,255,0.26); color: #fff; outline: none; font-size: 12px; }
+    .say-hi::placeholder { color: rgba(255,255,255,0.8); }
+    .icon-btn { width: 34px; height: 34px; border: 0; border-radius: 50%; cursor: pointer; background: rgba(0,0,0,0.35); color: #fff; font-size: 15px; display: grid; place-items: center; }
+    .icon-btn.muted { background: #ef4444; }
+    .gift-btn { width: 38px; height: 38px; border: 0; border-radius: 50%; cursor: pointer; background: linear-gradient(135deg, #f472b6, #a855f7); font-size: 18px; }
+    .apps-btn { width: 36px; height: 36px; border: 0; border-radius: 11px; cursor: pointer; background: rgba(255,255,255,0.22); color: #fff; font-size: 17px; font-weight: bold; }
+
+    .drawer-backdrop { display: none; position: absolute; inset: 0; z-index: 20; background: rgba(0,0,0,0.52); }
+    .drawer-backdrop.open { display: block; }
+
+    .profile-sheet {
+      position: absolute; inset: 0; z-index: 42; background: #f3f6fb; color: #0f172a;
+      display: flex; flex-direction: column; overflow-y: auto;
+      transform: translateX(105%); transition: transform 0.24s ease;
+    }
+    .profile-sheet.open { transform: translateX(0); }
+    .profile-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .profile-card { margin: 12px; background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 2px 10px rgba(15,23,42,0.06); }
+    .profile-top-row { display: flex; align-items: center; gap: 12px; }
+    .profile-av-big { width: 72px; height: 72px; border-radius: 50%; border: 3px solid #facc15; background: #1e293b; color: #fff; display: grid; place-items: center; font-size: 32px; overflow: hidden; cursor: pointer; }
+    .field-lbl { display: block; font-size: 12px; font-weight: bold; color: #334155; margin: 10px 0 4px; }
+    .field-inp, .field-sel { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 11px; font-size: 13px; background: #f8fafc; color: #0f172a; }
+    .stats-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; margin-top: 12px; }
+    .stats-4 strong { display: block; font-size: 15px; }
+    .stats-4 span { font-size: 11px; color: #64748b; }
+    .promo-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .promo-box { border-radius: 12px; padding: 12px; color: #fff; font-weight: bold; cursor: pointer; }
+    .pin-box {
+      margin: 0 12px 12px; background: #fff; border-radius: 16px; padding: 12px;
+      border: 1px solid #bae6fd; box-shadow: 0 2px 10px rgba(15,23,42,0.06);
+    }
+    .pin-row { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 6px; margin-top: 6px; }
+    .pin-btn { border: 0; border-radius: 10px; padding: 0 12px; background: #eab308; color: #2b1600; font-weight: 900; font-size: 12px; cursor: pointer; }
+    .pin-list { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 11px; }
+    .pin-item { display: flex; justify-content: space-between; padding: 5px 8px; border-radius: 8px; background: #f1f5f9; }
+    .menu-list { margin: 0 12px 18px; background: #fff; border-radius: 16px; overflow: hidden; }
+    .menu-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+    .save-profile-btn { margin: 0 12px 12px; border: 0; border-radius: 12px; padding: 11px; background: #0284c7; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; }
+
+    .invite-modal {
+      position: absolute; inset: 0; z-index: 44; display: none; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(2, 6, 23, 0.72);
+    }
+    .invite-modal.open { display: flex; }
+    .invite-card {
+      width: 100%; max-width: 370px; background: #0f172a; color: #fff;
+      border: 2px solid #38bdf8; border-radius: 18px; padding: 14px;
+    }
+    .invite-link-box {
+      width: 100%; margin: 8px 0; padding: 9px 10px; border-radius: 10px;
+      border: 1px solid #334155; background: #020617; color: #fde047; font-size: 11px;
+    }
+    .invite-warn { font-size: 10px; color: #fca5a5; margin-top: 2px; min-height: 14px; }
+    .invite-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .inv-btn { border: 0; border-radius: 10px; padding: 9px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .invite-seat-row { display: flex; gap: 6px; margin-top: 10px; }
+
+    .gift-drawer {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 32;
+      background: #141918; border-radius: 22px 22px 0 0; padding: 10px 12px 14px;
+      transform: translateY(108%); transition: transform 0.25s ease;
+    }
+    .gift-drawer.open { transform: translateY(0); }
+    .gift-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .target-pill { display: inline-flex; align-items: center; gap: 6px; background: #232b29; padding: 4px 10px 4px 4px; border-radius: 999px; font-size: 12px; }
+    .target-pill .tag { background: #10b981; color: #052e16; font-weight: 800; font-size: 10px; padding: 2px 6px; border-radius: 999px; }
+    .gift-cats { display: flex; gap: 14px; font-size: 13px; font-weight: bold; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); overflow-x: auto; }
+    .gcat { opacity: 0.65; cursor: pointer; white-space: nowrap; }
+    .gcat.active { opacity: 1; color: #34d399; border-bottom: 2px solid #34d399; padding-bottom: 4px; }
+    .gift-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-height: 270px; overflow-y: auto; padding: 10px 0; }
+    .gitem { position: relative; background: #1e2524; border: 1.5px solid transparent; border-radius: 12px; padding: 8px 4px; text-align: center; cursor: pointer; }
+    .gitem.selected { border-color: #22c55e; background: #163328; }
+    .gitem .new-badge { position: absolute; top: 2px; right: 2px; background: #e11d48; color: #fff; font-size: 8px; font-weight: 900; padding: 1px 4px; border-radius: 4px; }
+    .gitem .gic { font-size: 28px; line-height: 1.15; }
+    .gitem .gname { font-size: 10px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gitem .gprice { font-size: 10px; color: #fbbf24; margin-top: 2px; }
+    .gift-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; }
+    .qty-sel { background: #232b29; color: #fff; border: 1px solid #374151; border-radius: 999px; padding: 7px 12px; font-weight: bold; font-size: 12px; }
+    .send-gift-btn { border: 0; border-radius: 999px; padding: 9px 22px; background: #10b981; color: #052e16; font-weight: 900; font-size: 13px; cursor: pointer; }
+
+    .game-drawer {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 25; padding: 10px 12px 18px;
+      border-radius: 22px 22px 0 0; background: rgba(15, 23, 42, 0.98); border-top: 2px solid #facc15;
+      max-height: 76vh; overflow-y: auto; transform: translateY(105%); transition: transform 0.25s ease;
+    }
+    .game-drawer.open { transform: translateY(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; }
+    .grid-3x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .cell { position: relative; background: #261a4a; border: 2px solid #b58833; border-radius: 10px; padding: 7px 4px; text-align: center; cursor: pointer; font-size: 11px; }
+    .cell.has-bet { border-color: #38bdf8; }
+    .cell.win { border-color: #22c55e; box-shadow: 0 0 12px #22c55e; background: #14532d; }
+    .badge { position: absolute; top: 2px; left: 2px; background: #0f172a; color: #fde047; font-size: 9px; padding: 1px 4px; border-radius: 5px; font-weight: bold; }
+    .center-cd { display: grid; place-items: center; background: #110c24; border: 2px solid #facc15; border-radius: 10px; font-weight: bold; color: #fde047; font-size: 14px; text-align: center; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+    .row-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .mode-btn, .bet-btn, .act-btn { border: 0; border-radius: 8px; padding: 8px 6px; font-weight: bold; cursor: pointer; font-size: 12px; }
+    .mode-btn { background: #2b2159; color: #fff; border: 1px solid #7c69d9; }
+    .mode-btn.has-bet { border-color: #facc15; background: #4c3696; }
+    .bet-btn { background: #1e293b; color: #fff; border: 1px solid #475569; }
+    .bet-btn.active { background: #0284c7; border-color: #7dd3fc; }
+    .hist-row { display: flex; gap: 5px; overflow-x: auto; margin-top: 7px; }
+    .h-chip { flex-shrink: 0; background: #1e293b; border: 1px solid rgba(250,204,21,0.45); border-radius: 999px; padding: 2px 8px; font-size: 10px; }
+    .toast-note { margin-top: 6px; font-size: 11px; color: #fde047; min-height: 16px; }
+
+    .bet-hist-box {
+      margin-top: 8px; padding: 8px; border-radius: 12px;
+      background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .bet-hist-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: bold; color: #7dd3fc; margin-bottom: 6px;
+    }
+    .bet-hist-list { display: flex; flex-direction: column; gap: 5px; max-height: 132px; overflow-y: auto; }
+    .bet-hist-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 5px 8px; border-radius: 8px; background: #1e293b; font-size: 10px;
+    }
+    .bh-win { color: #4ade80; font-weight: bold; }
+    .bh-lose { color: #f87171; font-weight: bold; }
+    .bh-wait { color: #fde047; font-weight: bold; }
+
+    .result-sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 38; padding: 18px 16px 26px;
+      border-radius: 24px 24px 0 0; background: linear-gradient(180deg, #67b6f5 0%, #6d88ea 48%, #5b38c9 100%);
+      text-align: center; transform: translateY(110%); transition: transform 0.28s ease;
+    }
+    .result-sheet.show { transform: translateY(0); }
+    .sheet-top { display: flex; justify-content: space-between; font-size: 15px; font-weight: bold; }
+    .sheet-cd { color: #fef08a; cursor: pointer; }
+    .fruit-stage { position: relative; width: 220px; height: 118px; margin: 12px auto; border-radius: 18px; border: 3px solid #fde047; background: radial-gradient(circle, #fff3b0 0%, #f472b6 58%, #9333ea 100%); display: grid; place-items: center; overflow: hidden; }
+    .fruit-stage::before { content: ""; position: absolute; inset: -40%; background: repeating-conic-gradient(rgba(255,255,255,0.28) 0deg 15deg, transparent 15deg 30deg); animation: spinRay 10s linear infinite; }
+    .fruit-emoji { position: relative; z-index: 2; font-size: 62px; }
+    @keyframes spinRay { to { transform: rotate(360deg); } }
+    .stat-line { font-size: 15px; font-weight: bold; margin: 5px 0; }
+    .gold { color: #fde047; }
+
+    .rocket-modal {
+      position: absolute; inset: 0; z-index: 39; display: none; flex-direction: column;
+      padding: 12px; overflow-y: auto;
+      background: radial-gradient(circle at 50% 25%, #1d4ed8 0%, #0f172a 65%, #050b16 100%);
+    }
+    .rocket-modal.open { display: flex; }
+    .rocket-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 13px; }
+    .rocket-arena {
+      position: relative; display: grid; grid-template-columns: 74px 1fr 44px; gap: 8px;
+      align-items: center; margin: 10px 0; min-height: 250px;
+      background: rgba(15, 23, 42, 0.55); border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 18px; padding: 10px;
+    }
+    .lv-col { display: flex; flex-direction: column; gap: 8px; }
+    .lv-pill { border: 1.5px solid #475569; border-radius: 10px; padding: 6px 4px; text-align: center; font-size: 11px; font-weight: bold; background: rgba(2,6,23,0.7); }
+    .lv-pill.active { border-color: #fde047; box-shadow: 0 0 12px rgba(250,204,21,0.5); color: #fde047; }
+    .ship-stage { position: relative; height: 225px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+    .ship-body { font-size: 86px; line-height: 1; filter: drop-shadow(0 0 18px rgba(74, 222, 128, 0.75)); transition: transform 0.25s ease; }
+    .ship-pad { width: 136px; height: 24px; border-radius: 999px; background: radial-gradient(circle, #38bdf8, #1d4ed8); border: 2px solid #bae6fd; margin-top: 4px; }
+    .meter-wrap { height: 210px; width: 24px; border-radius: 999px; background: rgba(15,23,42,0.9); border: 1.5px solid #38bdf8; overflow: hidden; display: flex; align-items: flex-end; margin: 0 auto; }
+    .meter-fill { width: 100%; height: 0%; background: linear-gradient(180deg, #fde047, #22c55e, #0284c7); transition: height 0.35s ease; }
+    .meter-txt { text-align: center; font-size: 10px; font-weight: bold; color: #fde047; margin-top: 4px; }
+    .rocket-rewards { background: rgba(15,23,42,0.82); border: 1.5px solid #38bdf8; border-radius: 14px; padding: 10px; }
+    .reward-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 11px; font-weight: bold; text-align: center; margin-bottom: 8px; }
+    .rtab { padding: 5px; border-radius: 8px; background: #1e293b; cursor: pointer; }
+    .rtab.active { background: #0284c7; color: #fff; }
+    .reward-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .rcard { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 7px 4px; text-align: center; font-size: 10px; }
+    .rcard .ric { font-size: 24px; }
+
+    .gift-fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 45; overflow: hidden; }
+    .gift-stage-card {
+      position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%) scale(0.4);
+      padding: 14px 20px; border-radius: 22px; text-align: center;
+      background: radial-gradient(circle, rgba(250,204,21,0.35) 0%, rgba(15,23,42,0.88) 72%);
+      border: 2px solid #fde047; box-shadow: 0 0 32px rgba(250,204,21,0.85);
+      animation: stagePop 1.65s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+    }
+    .gift-stage-card .big-ic { font-size: 74px; line-height: 1.05; }
+    .gift-stage-card .cap { margin-top: 6px; font-size: 13px; font-weight: 900; color: #fde047; white-space: nowrap; }
+    @keyframes stagePop { 0% { opacity: 0; transform: translate(-50%, 15%) scale(0.35); } 20% { opacity: 1; transform: translate(-50%, -50%) scale(1.14); } 75% { opacity: 1; transform: translate(-50%, -56%) scale(1.02); } 100% { opacity: 0; transform: translate(-50%, -88%) scale(0.8); } }
+    .rocket-launch-fx {
+      position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%);
+      pointer-events: none; text-align: center;
+      animation: rocketFlyUp 1.65s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+    }
+    .rocket-launch-fx .r-row { display: inline-flex; align-items: center; gap: 10px; }
+    .rocket-launch-fx .r-av {
+      width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fde047;
+      background: #0f172a; box-shadow: 0 0 24px rgba(250, 204, 21, 0.95);
+      display: grid; place-items: center; font-size: 34px; overflow: hidden;
+    }
+    .rocket-launch-fx .r-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rocket-launch-fx .r-ic { font-size: 92px; filter: drop-shadow(0 0 28px #fde047); }
+    .rocket-launch-fx .r-tag {
+      margin-top: 4px; padding: 4px 12px; border-radius: 999px;
+      background: #eab308; color: #2b1600; font-weight: 900; font-size: 12px; white-space: nowrap;
+    }
+    @keyframes rocketFlyUp {
+      0% { opacity: 0; transform: translate(-50%, 20%) scale(0.7); }
+      18% { opacity: 1; transform: translate(-50%, -15%) scale(1.12); }
+      100% { opacity: 0; transform: translate(-50%, -440%) scale(1.25); }
+    }
+    .sparkle { position: absolute; font-size: 22px; animation: sparkFloat 1.25s ease-out forwards; }
+    @keyframes sparkFloat { 0% { opacity: 1; transform: translate(0, 0) scale(0.6); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3); } }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="top">
+      <div class="host-info" onclick="openProfileSheet()">
+        <div class="host-av" id="hostAvatarBox">👑</div>
+        <div>
+          <div style="font-weight:bold;" id="myLabel">MC King Boy</div>
+          <div style="font-size:11px;opacity:0.9;">ID:<span id="profileIdTop">101031194</span> · P:<span id="roomId">47094059</span></div>
+          <span class="badge-king">KING</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="sync-tag" id="syncTag">Offline</span>
+        <span style="font-size:11px;">👥 <span id="onlineCount">1</span></span>
+        <button class="pill-btn" style="background:#0284c7;" onclick="openInviteModal()">Mời</button>
+        <button class="pill-btn" onclick="openProfileSheet()">Cá nhân</button>
+        <button class="pill-btn" onclick="randomRoomId()">Đổi ID</button>
+      </div>
+    </div>
+    <div class="coin-line">🏆 <span id="balTop">25.2M</span> &gt;</div>
+
+    <div class="gift-banner">
+      <span id="giftBannerText">🍀 Gửi quà may mắn và thắng giải lớn</span>
+      <button class="go-btn" onclick="openGiftDrawer('lucky')">Go</button>
+    </div>
+
+    <div class="seats" id="seats"></div>
+    <div class="tabs">
+      <div class="tab active" onclick="setTab(this)">Tất cả</div>
+      <div class="tab" onclick="setTab(this)">Trò chuyện</div>
+      <div class="tab" onclick="setTab(this)">Loa to</div>
+    </div>
+
+    <div class="chat-wrap">
+      <div class="chat-box" id="chatBox"></div>
+      <div class="rocket-fab" onclick="openRocketModal()">
+        <div class="ic">🚀</div>
+        <div class="lb">Tên lửa</div>
+        <div class="pct" id="rocketFabPct">Lv.1 · 0%</div>
+      </div>
+      <div class="game-float" onclick="openGameDrawer()">
+        <div class="ic">🍒</div>
+        <div class="lb">Trái cây</div>
+        <div class="cd-mini" id="floatCd">V#1 · 30s</div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <input class="say-hi" id="chatInp" placeholder="Say Hi" onkeydown="if(event.key==='Enter') sendChat()" />
+      <button class="icon-btn" onclick="sendChat('😊')">😊</button>
+      <button class="icon-btn" id="btnSpk" onclick="toggleSpk()">🔊</button>
+      <button class="icon-btn" id="btnMic" onclick="toggleMic()">🎤</button>
+      <button class="gift-btn" onclick="openGiftDrawer('gift')">🎁</button>
+      <button class="apps-btn" onclick="openGameDrawer()">⊞</button>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeAllDrawers()"></div>
+
+    <div class="profile-sheet" id="profileSheet">
+      <div class="profile-head">
+        <strong>Trang cá nhân · © MC King Boy</strong>
+        <button class="pill-btn" style="background:#0f172a;" onclick="closeProfileSheet()">Đóng</button>
+      </div>
+      <div class="profile-card">
+        <div class="profile-top-row">
+          <div class="profile-av-big" id="profileAvatarBig" onclick="document.getElementById('avatarFileInp').click()">👑</div>
+          <div style="flex:1;">
+            <div style="font-size:16px;font-weight:900;" id="profilePreviewName">MC King Boy <span id="profileGenderIcon">♂</span></div>
+            <div style="font-size:12px;color:#64748b;">ID: <span id="profilePreviewId">101031194</span></div>
+            <button class="pill-btn" style="background:#0f172a;margin-top:6px;" onclick="document.getElementById('avatarFileInp').click()">Đổi ảnh từ máy</button>
+            <input type="file" id="avatarFileInp" accept="image/*" style="display:none;" onchange="handleAvatarFile(this)" />
+          </div>
+        </div>
+        <div class="stats-4">
+          <div><strong>28</strong><span>Bạn</span></div>
+          <div><strong>65</strong><span>Theo</span></div>
+          <div><strong>58</strong><span>Theo dõi</span></div>
+          <div><strong>62</strong><span>Du khách</span></div>
+        </div>
+        <div class="promo-2">
+          <div class="promo-box" style="background:linear-gradient(90deg,#92400e,#f59e0b);" onclick="logChat('Đã bật huy hiệu SVIP.',true);closeProfileSheet()">SVIP · 👑</div>
+          <div class="promo-box" style="background:linear-gradient(90deg,#0f172a,#2563eb);" onclick="resetWallet();closeProfileSheet()">Ví · <span id="profileBal">25.2M</span></div>
+        </div>
+        <label class="field-lbl">Tên hiển thị</label>
+        <input class="field-inp" id="inpProfileName" maxlength="24" />
+        <label class="field-lbl">ID cá nhân</label>
+        <input class="field-inp" id="inpProfileId" maxlength="14" />
+        <label class="field-lbl">Giới tính</label>
+        <select class="field-sel" id="selProfileGender">
+          <option value="♂">Nam (♂)</option>
+          <option value="♀">Nữ (♀)</option>
+          <option value="⚧">Khác</option>
+        </select>
+      </div>
+      <button class="save-profile-btn" onclick="saveProfile()">Lưu thông tin cá nhân</button>
+
+      <div class="pin-box">
+        <strong style="font-size:12px;color:#0f172a;">📌 Ghim xu ảo theo ID (Chủ sở hữu: 101031194)</strong>
+        <div class="pin-row">
+          <input class="field-inp" id="inpPinTargetId" placeholder="Nhập ID người nhận" style="margin:0;padding:7px 9px;font-size:12px;" />
+          <select class="field-sel" id="selPinAmount" style="margin:0;padding:7px 6px;font-size:12px;">
+            <option value="25000000">25M</option>
+            <option value="50000000">50M</option>
+            <option value="100000000">100M</option>
+          </select>
+          <button class="pin-btn" onclick="pinFromForm()">Ghim ID</button>
+        </div>
+        <div class="pin-list" id="pinList"></div>
+      </div>
+
+      <div class="menu-list">
+        <div class="menu-row" style="cursor:pointer;" onclick="closeProfileSheet();openInviteModal()"><span>Mời</span><span>Chia sẻ &gt;</span></div>
+        <div class="menu-row"><span>Quý tộc</span><span>&gt;</span></div>
+        <div class="menu-row"><span>Gia đình</span><span>&gt;</span></div>
+        <div class="menu-row"><span>Không gian CP</span><span>&gt;</span></div>
+        <div class="menu-row"><span>Cửa hàng</span><span>&gt;</span></div>
+        <div class="menu-row"><span>Cái túi</span><span>&gt;</span></div>
+        <div class="menu-row"><span>Huy chương</span><span>&gt;</span></div>
+        <div class="menu-row"><span>Mức độ</span><span>Lv.22 &gt;</span></div>
+      </div>
+    </div>
+
+    <div class="invite-modal" id="inviteModal" onclick="if(event.target===this)closeInviteModal()">
+      <div class="invite-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>🔗 Mời & Chia sẻ phòng</strong>
+          <button class="pill-btn" onclick="closeInviteModal()">Đóng</button>
+        </div>
+        <div style="font-size:11px;color:#bae6fd;margin-top:6px;">
+          Chủ phòng: <strong id="invHostName">MC King Boy</strong> · P:<strong id="invRoomId">47094059</strong>
+        </div>
+        <input class="invite-link-box" id="inviteLinkInp" readonly />
+        <div class="invite-warn" id="inviteWarn"></div>
+        <div class="invite-actions">
+          <button class="inv-btn" style="background:#22c55e;color:#052e16;" onclick="shareInviteNative()">Chia sẻ (Zalo/Máy)</button>
+          <button class="inv-btn" style="background:#eab308;color:#2b1600;" onclick="copyInviteLink()">Copy link</button>
+        </div>
+        <button class="inv-btn" style="width:100%;margin-top:8px;background:#1e293b;color:#7dd3fc;border:1px solid #38bdf8;" onclick="copyInviteText()">Copy tin nhắn mời + Ghim ID</button>
+        <div class="invite-seat-row">
+          <input class="invite-link-box" id="inviteGuestName" placeholder="Tên khách mời (vd: Khách VIP)" style="margin:0;color:#fff;" />
+          <button class="inv-btn" style="background:#a855f7;color:#fff;white-space:nowrap;" onclick="inviteGuestToSeat()">Vào ghế</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="gift-drawer" id="giftDrawer">
+      <div class="gift-top-bar">
+        <div class="target-pill">
+          <span>🧑</span><span>Chủ trì</span><span class="tag" id="giftTargetName">MC King Boy</span>
+        </div>
+        <button class="pill-btn" onclick="closeAllDrawers()">Đóng</button>
+      </div>
+      <div class="gift-cats" id="giftCats">
+        <div class="gcat active" data-cat="gift" onclick="switchGiftCat('gift')">Quà</div>
+        <div class="gcat" data-cat="activity" onclick="switchGiftCat('activity')">Hoạt động</div>
+        <div class="gcat" data-cat="pk" onclick="switchGiftCat('pk')">PK</div>
+        <div class="gcat" data-cat="lucky" onclick="switchGiftCat('lucky')">May mắn</div>
+        <div class="gcat" data-cat="custom" onclick="switchGiftCat('custom')">Tùy chỉnh</div>
+      </div>
+      <div class="gift-grid" id="giftGrid"></div>
+      <div class="gift-foot">
+        <div style="font-size:12px;color:#fbbf24;font-weight:bold;">🪙 <span id="giftBal">25.200.000</span> &gt;</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select class="qty-sel" id="giftQty">
+            <option value="1">1</option><option value="5">5</option><option value="10">10</option><option value="99">99</option>
+          </select>
+          <button class="send-gift-btn" onclick="sendSelectedGift()">Gửi</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-drawer" id="gameDrawer">
+      <div class="drawer-head">
+        <strong>🍒 Trái cây · Ví <span id="bal">25.200.000</span></strong>
+        <div style="display:flex;gap:6px;">
+          <button class="pill-btn" onclick="showSheet()">Kết quả</button>
+          <button class="pill-btn" onclick="closeAllDrawers()">Đóng</button>
+        </div>
+      </div>
+      <div class="grid-3x3" id="grid"></div>
+      <div class="row-2">
+        <button class="mode-btn" id="mSmall" onclick="addBet('mode_small')">💥 Nổ nhỏ (x2) <span id="b_mode_small"></span></button>
+        <button class="mode-btn" id="mBig" onclick="addBet('mode_big')">🔥 Nổ lớn (x3) <span id="b_mode_big"></span></button>
+      </div>
+      <div class="row-4">
+        <button class="bet-btn" onclick="pickChip(50000,this)">50K</button>
+        <button class="bet-btn" onclick="pickChip(100000,this)">100K</button>
+        <button class="bet-btn active" onclick="pickChip(500000,this)">500K</button>
+        <button class="bet-btn" onclick="pickChip(2000000,this)">2M</button>
+      </div>
+      <div class="row-3">
+        <button class="act-btn" style="background:#22c55e;color:#052e16;" onclick="spinRound()">Quay ngay</button>
+        <button class="act-btn" style="background:#475569;color:#fff;" onclick="clearBets()">Xóa vé</button>
+        <button class="act-btn" style="background:#ef4444;color:#fff;" onclick="resetWallet()">Reset</button>
+      </div>
+      <div class="toast-note" id="toastNote">Chạm cửa để đặt · Tự động chống spam chat.</div>
+      <div class="hist-row" id="histRow"></div>
+      <div class="bet-hist-box">
+        <div class="bet-hist-head">
+          <span>📜 Lịch sử cược</span>
+          <button class="pill-btn" style="padding:2px 7px;font-size:10px;" onclick="clearBetHistory()">Xóa lịch sử</button>
+        </div>
+        <div class="bet-hist-list" id="betHistList"></div>
+      </div>
+    </div>
+
+    <div class="rocket-modal" id="rocketModal">
+      <div class="rocket-top">
+        <strong>🚀 Bệ phóng Lv.<span id="rocketLvTop">1</span></strong>
+        <div style="display:flex;gap:6px;">
+          <button class="pill-btn" style="background:#eab308;color:#2b1600;" onclick="triggerRocketBurst(50000)">Đập nổ</button>
+          <button class="pill-btn" onclick="openGiftDrawer('gift')">Nạp quà</button>
+          <button class="pill-btn" onclick="closeRocketModal()">Đóng</button>
+        </div>
+      </div>
+      <div class="rocket-arena">
+        <div class="lv-col">
+          <div class="lv-pill" id="lvPill3">🛸 Lv.3</div>
+          <div class="lv-pill" id="lvPill2">🛰️ Lv.2</div>
+          <div class="lv-pill active" id="lvPill1">🚀 Lv.1</div>
+        </div>
+        <div class="ship-stage">
+          <div class="ship-body" id="rocketShipIcon">🚀</div>
+          <div class="ship-pad"></div>
+        </div>
+        <div>
+          <div class="meter-wrap"><div class="meter-fill" id="rocketMeterFill"></div></div>
+          <div class="meter-txt" id="rocketMeterTxt">0%</div>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#bae6fd;margin-bottom:8px;">
+        Đặt lại đếm ngược: <strong id="rocketCd">16 : 27 : 51</strong>
+      </div>
+      <div class="rocket-rewards">
+        <div style="text-align:center;font-weight:900;font-size:13px;margin-bottom:8px;">Phần thưởng</div>
+        <div class="reward-tabs">
+          <div class="rtab active" onclick="pickRewardTab(this,'TOP1')">TOP1</div>
+          <div class="rtab" onclick="pickRewardTab(this,'TOP2')">TOP2</div>
+          <div class="rtab" onclick="pickRewardTab(this,'TOP3')">TOP3</div>
+          <div class="rtab" onclick="pickRewardTab(this,'ROOM')">Trong phòng</div>
+        </div>
+        <div class="reward-grid" id="rocketRewardGrid"></div>
+      </div>
+    </div>
+
+    <div class="result-sheet" id="resultSheet">
+      <div class="sheet-top">
+        <span style="width:28px;"></span>
+        <span id="sheetTitle">Vòng 1 của hôm nay</span>
+        <span class="sheet-cd" id="sheetCd" onclick="hideSheet()">3s</span>
+      </div>
+      <div class="fruit-stage"><div class="fruit-emoji" id="sheetFruit">🍊</div></div>
+      <div class="stat-line">Tiền thắng của vòng này <span class="gold" id="sheetWin">0</span></div>
+      <div class="stat-line">Lựa chọn của bạn trong vòng này <span class="gold" id="sheetBet">0</span></div>
+      <div style="margin-top:8px;font-weight:bold;" id="sheetNote">Chờ vòng quay tiếp theo</div>
+    </div>
+
+    <div class="gift-fx-layer" id="giftFxLayer"></div>
+  </div>
+
+  <script>
+    // Copyright (c) 2026 Phan Van Can (MC King Boy). Virtual room coins only.
+    var OWNER_LOCK_ID = "101031194";
+    var PUBLIC_ROOM_BASE_URL = "";
+    var FIREBASE_CONFIG = null;
+    var seenChatIds = {};
+    var chatInitialized = false;
+
+    var profile = { name: "MC King Boy", id: "101031194", gender: "♂", avatar: "" };
+    try {
+      var savedP = JSON.parse(localStorage.getItem("haza_profile_v1") || "null");
+      if (savedP && savedP.name) profile = Object.assign(profile, savedP);
+    } catch (e) {}
+
+    var betHistory = [];
+    try {
+      var savedBH = JSON.parse(localStorage.getItem("haza_bet_hist_v1") || "[]");
+      if (Array.isArray(savedBH)) betHistory = savedBH;
+    } catch (e) {}
+
+    var GIFT_CATALOG = {
+      gift: [
+        { id: "dragon", name: "Xương rồng", icon: "🐲", price: 1000, isNew: false },
+        { id: "flag", name: "Quốc Kỳ", icon: "🇻🇳", price: 200000, isNew: false },
+        { id: "ny", name: "Năm Mới", icon: "🎆", price: 200000, isNew: true },
+        { id: "bf", name: "Butterfly", icon: "🦋", price: 999999, isNew: false },
+        { id: "crown", name: "Crown", icon: "👑", price: 999999, isNew: false },
+        { id: "car", name: "Xe Ánh Bạc", icon: "🚗", price: 1400000, isNew: true },
+        { id: "sock", name: "Tất Noel", icon: "🧦", price: 1999999, isNew: true },
+        { id: "fox", name: "Hồ ly", icon: "🦊", price: 2000000, isNew: false }
+      ],
+      activity: [
+        { id: "ginger", name: "Bánh gừng", icon: "🍪", price: 50000, isNew: false },
+        { id: "swan", name: "Swan", icon: "🦢", price: 3000000, isNew: true },
+        { id: "wolf", name: "Sói", icon: "🐺", price: 3000000, isNew: true },
+        { id: "lion", name: "Sư tử", icon: "🦁", price: 4000000, isNew: true },
+        { id: "tree", name: "Cây Noel", icon: "🎄", price: 5000000, isNew: true },
+        { id: "mecha", name: "Siêu Xe", icon: "🏎️", price: 7000000, isNew: true }
+      ],
+      pk: [
+        { id: "bow", name: "Bow", icon: "🏹", price: 1599999, isNew: false },
+        { id: "devil", name: "Devil", icon: "😈", price: 100000, isNew: false },
+        { id: "queen", name: "Queen", icon: "👸", price: 2999999, isNew: false },
+        { id: "vip", name: "Rich VIP", icon: "🛡️", price: 2999999, isNew: false }
+      ],
+      lucky: [
+        { id: "chest_blue", name: "Hộp Ma Thuật", icon: "🧰", price: 5000, isNew: false, lucky: true },
+        { id: "lamp", name: "Mystic Lamp", icon: "🪔", price: 10000, isNew: false, lucky: true },
+        { id: "ring", name: "Nhẫn vàng", icon: "💍", price: 1500, isNew: false, lucky: true },
+        { id: "wing", name: "Winged Chest", icon: "🪽", price: 20000, isNew: false, lucky: true },
+        { id: "ball", name: "Crystal Ball", icon: "🔮", price: 50000, isNew: false, lucky: true },
+        { id: "farm", name: "Trang trại", icon: "🏰", price: 2000000, isNew: false, lucky: true }
+      ],
+      custom: [
+        { id: "rose", name: "Hoa hồng", icon: "🌹", price: 10000, isNew: false },
+        { id: "diamond", name: "Kim cương", icon: "💎", price: 500000, isNew: false }
+      ]
+    };
+    var activeGiftCat = "gift", selectedGiftId = "dragon";
+
+    var rocket = { lv: 1, pct: 0, secLeft: 16 * 3600 + 27 * 60 + 51 };
+    var ROCKET_SHIPS = { 1: "🚀", 2: "🛰️", 3: "🛸" };
+    var ROCKET_REWARDS = {
+      TOP1: [
+        { i: "🏎️", t: "Siêu xe", s: "5%" }, { i: "🏍️", t: "x1 Day", s: "TOP1" },
+        { i: "👑", t: "Vương miện", s: "VIP" }, { i: "🪙", t: "480.000", s: "Xu" }
+      ],
+      TOP2: [
+        { i: "🏍️", t: "x1 Day", s: "TOP2" }, { i: "💎", t: "Kim cương", s: "3%" },
+        { i: "🎁", t: "Hộp quà", s: "x5" }, { i: "🪙", t: "240.000", s: "Xu" }
+      ],
+      TOP3: [
+        { i: "🏅", t: "Huy hiệu", s: "TOP3" }, { i: "✨", t: "Hào quang", s: "2%" },
+        { i: "🌹", t: "Hoa hồng", s: "x10" }, { i: "🪙", t: "120.000", s: "Xu" }
+      ],
+      ROOM: [
+        { i: "🎉", t: "Lì xì", s: "Tất cả" }, { i: "🍀", t: "May mắn", s: "+10%" },
+        { i: "🍒", t: "Vé 3×3", s: "50K" }, { i: "🪙", t: "50.000", s: "Xu" }
+      ]
+    };
+
+    var fruits = [
+      { n: "Chanh", i: "🍋", m: 5 }, { n: "Nho", i: "🍇", m: 10 }, { n: "Cam", i: "🍊", m: 5 },
+      { n: "Cherry", i: "🍒", m: 45 }, null, { n: "Táo", i: "🍎", m: 25 },
+      { n: "Xoài", i: "🥭", m: 5 }, { n: "Dâu", i: "🍓", m: 15 }, { n: "Lê", i: "🍐", m: 5 }
+    ];
+    var urlParams = new URLSearchParams(location.search);
+    var roomId = (urlParams.get("room") || "47094059").replace(/\D/g, "").slice(0, 8) || "47094059";
+    var uid = "u_" + Math.random().toString(36).slice(2, 8);
+    var myName = profile.name;
+    var seats = [profile.name, null, null, null, null, null, null, null];
+    var micOn = true, spkOn = true, micStream = null;
+    var chip = 500000, bal = 25200000, betsMap = {}, winIdx = -1, spinning = false, cd = 30, roundNo = 0, historyList = [];
+    var sheetSec = 0, sheetTimer = null, isHost = true, lastLowBalLog = 0, lastBetTap = 0, lastGiftTap = 0, lastRocketTap = 0;
+
+    var pinnedById = {};
+    try { pinnedById = JSON.parse(localStorage.getItem("haza_pin_id_" + roomId) || "{}"); } catch (e) {}
+
+    function fmt(n) { return Number(n || 0).toLocaleString("vi-VN"); }
+    function fmtShort(n) { return n >= 1000000 ? (n / 1000000).toFixed(1) + "M" : fmt(n); }
+
+    function logChat(t, isSys) {
+      var box = document.getElementById("chatBox");
+      var d = document.createElement("div");
+      d.className = isSys ? "sys-msg" : "msg-line";
+      d.textContent = t;
+      box.appendChild(d);
+      while (box.children.length > 60) box.removeChild(box.firstChild);
+      box.scrollTop = box.scrollHeight;
+    }
+    function setToast(msg) { var el = document.getElementById("toastNote"); if (el) el.textContent = msg; }
+    function setTab(el) { document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); }); el.classList.add("active"); }
+
+    function getRoomInviteInfo() {
+      var cfg = String(PUBLIC_ROOM_BASE_URL || "").trim();
+      if (/^https:\/\//i.test(cfg)) {
+        var base = cfg.replace(/\/+$/, "");
+        var joiner = /\.html$/i.test(base)
+          ? (base.indexOf("?") === -1 ? "?room=" : "&room=")
+          : (base.indexOf("?") === -1 ? "/?room=" : "&room=");
+        return { url: base + joiner + encodeURIComponent(roomId), isLocal: false };
+      }
+      if (location.protocol === "https:" && location.hostname) {
+        var cur = (location.origin + location.pathname).replace(/\/+$/, "");
+        var j = /\.html$/i.test(cur)
+          ? (cur.indexOf("?") === -1 ? "?room=" : "&room=")
+          : (cur.indexOf("?") === -1 ? "/?room=" : "&room=");
+        return { url: cur + j + encodeURIComponent(roomId), isLocal: false };
+      }
+      return { url: "", isLocal: true };
+    }
+    function getRoomInviteLink() { return getRoomInviteInfo().url; }
+    function openInviteModal() {
+      closeAllDrawers();
+      var info = getRoomInviteInfo();
+      document.getElementById("invHostName").textContent = myName;
+      document.getElementById("invRoomId").textContent = roomId;
+      document.getElementById("inviteLinkInp").value = info.url;
+      document.getElementById("inviteLinkInp").placeholder = "Chưa có link https:// — hãy publish lên Netlify/GitHub Pages trước";
+      document.getElementById("inviteWarn").textContent = info.isLocal
+        ? "Đang chạy cục bộ: không tự tạo link mẫu để tránh mở nhầm trang lạ."
+        : "";
+      document.getElementById("inviteModal").classList.add("open");
+    }
+    function closeInviteModal() { document.getElementById("inviteModal").classList.remove("open"); }
+    function copyTextFallback(txt, doneMsg) {
+      if (!txt) return logChat("Chưa có link https:// để copy.", true);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { logChat(doneMsg, true); }).catch(function () { prompt("Copy thủ công:", txt); });
+      } else {
+        prompt("Copy thủ công:", txt);
+      }
+    }
+    function copyInviteLink() { copyTextFallback(getRoomInviteLink(), "Đã copy link phòng " + roomId + "."); }
+    function copyInviteText() {
+      var link = getRoomInviteLink();
+      if (!link) return logChat("Chưa có link https:// để copy lời mời.", true);
+      var msg = "🎤 Vào phòng " + myName + " (ID phòng: " + roomId + ") · Link: " + link;
+      copyTextFallback(msg, "Đã copy lời mời phòng " + roomId + ".");
+    }
+    function shareInviteNative() {
+      var info = getRoomInviteInfo();
+      if (info.isLocal || !info.url) {
+        document.getElementById("inviteWarn").textContent = "Chưa có domain https:// thật — hãy publish trước khi chia sẻ Zalo.";
+        return;
+      }
+      var text = "Vào phòng " + myName + " (P:" + roomId + ") chơi trái cây & tên lửa!";
+      if (navigator.share) navigator.share({ title: "Haza · " + myName, text: text, url: info.url }).catch(function () {});
+      else copyInviteText();
+    }
+    function inviteGuestToSeat() {
+      var inp = document.getElementById("inviteGuestName");
+      var guest = (inp.value || "").trim() || ("Khách " + Math.floor(100 + Math.random() * 900));
+      var emptyIdx = -1;
+      for (var i = 1; i < seats.length; i++) if (!seats[i]) { emptyIdx = i; break; }
+      if (emptyIdx === -1) return logChat("Hết ghế trống (No.2–No.8).", true);
+      seats[emptyIdx] = guest; inp.value = "";
+      renderSeats(); syncPush("seats", seats);
+      var line = "📨 Đã mời " + guest + " ngồi ghế No." + (emptyIdx + 1) + ".";
+      logChat(line, true); syncPush("chat/" + Date.now() + "_" + uid, { text: line, senderUid: uid, sys: true });
+      closeInviteModal();
+    }
+
+    function savePinnedById() { try { localStorage.setItem("haza_pin_id_" + roomId, JSON.stringify(pinnedById)); } catch (e) {} }
+    function renderPinnedList() {
+      var box = document.getElementById("pinList");
+      if (!box) return;
+      var keys = Object.keys(pinnedById);
+      if (!keys.length) { box.innerHTML = '<div style="color:#64748b;">Chưa có ID nào được ghim xu.</div>'; return; }
+      box.innerHTML = keys.map(function (k) {
+        var it = pinnedById[k];
+        return '<div class="pin-item"><span>ID:<b>' + it.id + '</b> · ' + fmtShort(it.amount) + '</span><span>' + (it.claimed ? 'Đã nhận' : 'Chờ nhận') + '</span></div>';
+      }).join("");
+    }
+    function pinCoinToId(targetId, amount) {
+      if (profile.id !== OWNER_LOCK_ID) return logChat("Chỉ chủ sở hữu (ID:" + OWNER_LOCK_ID + ") mới có quyền ghim ID.", true);
+      var cleanId = String(targetId || "").replace(/\D/g, "");
+      if (!cleanId) return logChat("ID người nhận không hợp lệ.", true);
+      var amt = Number(amount || 25000000);
+      pinnedById[cleanId] = { id: cleanId, amount: amt, claimed: false, pinnedBy: OWNER_LOCK_ID, ts: Date.now() };
+      savePinnedById(); renderPinnedList(); syncPush("pinnedById/" + cleanId, pinnedById[cleanId]);
+      logChat("📌 Đã ghim " + fmtShort(amt) + " xu ảo cho ID:" + cleanId + ".", true);
+    }
+    function pinFromForm() {
+      var idVal = document.getElementById("inpPinTargetId").value;
+      var amtVal = document.getElementById("selPinAmount").value;
+      pinCoinToId(idVal, amtVal);
+      document.getElementById("inpPinTargetId").value = "";
+    }
+    function claimPinnedCoinForMe() {
+      var item = pinnedById[profile.id];
+      if (!item || item.claimed) return;
+      bal += Number(item.amount || 0); item.claimed = true;
+      savePinnedById(); renderPinnedList(); syncPush("pinnedById/" + profile.id + "/claimed", true);
+      renderGrid(); renderGiftGrid();
+      logChat("🎉 Nhận xu ghim +" + fmtShort(item.amount) + " cho ID:" + profile.id + "!", true);
+    }
+
+    function betKeyLabel(key) {
+      if (key === "mode_small") return "💥 Nổ nhỏ";
+      if (key === "mode_big") return "🔥 Nổ lớn";
+      var idx = parseInt(String(key).replace("cell_", ""), 10);
+      var f = fruits[idx];
+      return f ? (f.i + " " + f.n) : key;
+    }
+    function saveBetHistory() { try { localStorage.setItem("haza_bet_hist_v1", JSON.stringify(betHistory.slice(0, 40))); } catch (e) {} }
+    function clearBetHistory() { betHistory = []; saveBetHistory(); renderBetHistory(); setToast("Đã xóa lịch sử cược."); }
+    function renderBetHistory() {
+      var box = document.getElementById("betHistList");
+      if (!box) return;
+      if (!betHistory.length) { box.innerHTML = '<div style="opacity:0.65;font-size:10px;text-align:center;padding:4px;">Chưa có vé cược nào.</div>'; return; }
+      box.innerHTML = betHistory.map(function (it) {
+        var stCls = it.status === "win" ? "bh-win" : (it.status === "lose" ? "bh-lose" : "bh-wait");
+        var stTxt = it.status === "win" ? ("+" + fmtShort(it.won)) : (it.status === "lose" ? "Trượt" : "Chờ");
+        return '<div class="bet-hist-item"><span><strong>V#' + it.round + '</strong> · ' + it.label + ' · <b>' + fmtShort(it.amt) + '</b></span><span class="' + stCls + '">' + stTxt + '</span></div>';
+      }).join("");
+    }
+
+    function closeAllDrawers() {
+      document.getElementById("giftDrawer").classList.remove("open");
+      document.getElementById("gameDrawer").classList.remove("open");
+      document.getElementById("rocketModal").classList.remove("open");
+      document.getElementById("inviteModal").classList.remove("open");
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+    function openGiftDrawer(cat) { closeAllDrawers(); if (cat) switchGiftCat(cat); renderGiftGrid(); document.getElementById("giftDrawer").classList.add("open"); document.getElementById("drawerBackdrop").classList.add("open"); }
+    function openGameDrawer() { closeAllDrawers(); document.getElementById("gameDrawer").classList.add("open"); document.getElementById("drawerBackdrop").classList.add("open"); }
+    function openRocketModal() { closeAllDrawers(); renderRocketUI(); document.getElementById("rocketModal").classList.add("open"); }
+    function closeRocketModal() { document.getElementById("rocketModal").classList.remove("open"); }
+
+    function pickRewardTab(el, key) {
+      document.querySelectorAll(".rtab").forEach(function (t) { t.classList.remove("active"); });
+      el.classList.add("active");
+      document.getElementById("rocketRewardGrid").innerHTML = (ROCKET_REWARDS[key] || []).map(function (r) {
+        return '<div class="rcard"><div class="ric">' + r.i + '</div><div>' + r.t + '</div><strong style="color:#fde047;">' + r.s + '</strong></div>';
+      }).join("");
+    }
+    function renderRocketUI() {
+      document.getElementById("rocketLvTop").textContent = rocket.lv;
+      document.getElementById("rocketShipIcon").textContent = ROCKET_SHIPS[rocket.lv] || "🚀";
+      document.getElementById("rocketMeterFill").style.height = rocket.pct + "%";
+      document.getElementById("rocketMeterTxt").textContent = rocket.pct + "%";
+      document.getElementById("rocketFabPct").textContent = "Lv." + rocket.lv + " · " + rocket.pct + "%";
+      [1, 2, 3].forEach(function (n) { var pill = document.getElementById("lvPill" + n); if (pill) pill.classList.toggle("active", rocket.lv === n); });
+    }
+    function playRocketLaunch(lv, bonus) {
+      var layer = document.getElementById("giftFxLayer");
+      if (!layer) return;
+      var avHtml = profile && profile.avatar ? '<img src="' + profile.avatar + '" alt="avatar" />' : "👑";
+      var fx = document.createElement("div");
+      fx.className = "rocket-launch-fx";
+      fx.innerHTML = '<div class="r-row"><div class="r-av">' + avHtml + '</div><div class="r-ic">' + (ROCKET_SHIPS[lv] || "🚀") + '</div></div>' +
+        '<div class="r-tag">' + (myName || "MC King Boy") + ' · NỔ TÊN LỬA Lv.' + lv + (bonus ? ' · +' + fmtShort(bonus) : '') + '</div>';
+      layer.appendChild(fx);
+      setTimeout(function () { fx.remove(); }, 1700);
+    }
+    function triggerRocketBurst(cost) {
+      var now = Date.now(); if (now - lastRocketTap < 800) return; lastRocketTap = now;
+      var price = cost || 50000; if (bal < price) { logChat("Không đủ xu để đập nổ tên lửa.", true); return; }
+      bal -= price; var bonus = 500000 * rocket.lv; bal += bonus;
+      renderGrid(); renderRocketUI(); playRocketLaunch(rocket.lv, bonus);
+      var line = "🚀 " + myName + " đập nổ tên lửa Lv." + rocket.lv + " (+" + fmtShort(bonus) + ")";
+      logChat(line, true); syncPush("chat/" + now + "_" + uid, { text: line, senderUid: uid, sys: true }); syncPush("rocket", rocket);
+    }
+    function feedRocketByGift(cost) {
+      var gain = Math.max(12, Math.min(100, Math.round(cost / 25000))); rocket.pct += gain;
+      var exploded = false, bonus = 0;
+      while (rocket.pct >= 100) { rocket.pct -= 100; exploded = true; var reward = 500000 * rocket.lv; bonus += reward; playRocketLaunch(rocket.lv, reward); rocket.lv = rocket.lv >= 3 ? 1 : rocket.lv + 1; }
+      bal += bonus; renderRocketUI(); renderGrid();
+      if (exploded) { logChat("🚀 NỔ TÊN LỬA! Thưởng phòng +" + fmt(bonus) + " · Lên Lv." + rocket.lv, true); syncPush("rocket", rocket); }
+    }
+
+    function applyProfileUI() {
+      myName = profile.name || "MC King Boy"; seats[0] = myName;
+      document.getElementById("myLabel").textContent = myName;
+      document.getElementById("profileIdTop").textContent = profile.id;
+      document.getElementById("giftTargetName").textContent = myName;
+      document.getElementById("profilePreviewName").innerHTML = myName + ' <span id="profileGenderIcon">' + profile.gender + '</span>';
+      document.getElementById("profilePreviewId").textContent = profile.id;
+      document.getElementById("inpProfileName").value = myName;
+      document.getElementById("inpProfileId").value = profile.id;
+      document.getElementById("selProfileGender").value = profile.gender;
+      document.getElementById("profileBal").textContent = fmtShort(bal);
+      var avHtml = profile.avatar ? '<img src="' + profile.avatar + '" alt="av" />' : "👑";
+      document.getElementById("hostAvatarBox").innerHTML = avHtml;
+      document.getElementById("profileAvatarBig").innerHTML = avHtml;
+      renderSeats(); renderPinnedList();
+    }
+    function openProfileSheet() { applyProfileUI(); document.getElementById("profileSheet").classList.add("open"); }
+    function closeProfileSheet() { document.getElementById("profileSheet").classList.remove("open"); }
+    function handleAvatarFile(inp) {
+      var f = inp.files && inp.files[0]; if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) { profile.avatar = ev.target.result; applyProfileUI(); };
+      reader.readAsDataURL(f);
+    }
+    function saveProfile() {
+      profile.name = (document.getElementById("inpProfileName").value || "MC King Boy").trim();
+      profile.id = (document.getElementById("inpProfileId").value || "101031194").trim();
+      profile.gender = document.getElementById("selProfileGender").value || "♂";
+      try { localStorage.setItem("haza_profile_v1", JSON.stringify(profile)); } catch (e) {}
+      applyProfileUI(); claimPinnedCoinForMe(); syncPush("seats", seats);
+      logChat("Đã cập nhật hồ sơ: " + profile.name + " (ID:" + profile.id + ").", true);
+      closeProfileSheet();
+    }
+
+    function switchGiftCat(cat) {
+      activeGiftCat = cat;
+      document.querySelectorAll(".gcat").forEach(function (el) { el.classList.toggle("active", el.getAttribute("data-cat") === cat); });
+      var list = GIFT_CATALOG[cat] || []; if (list.length) selectedGiftId = list[0].id;
+      renderGiftGrid();
+    }
+    function renderGiftGrid() {
+      var list = GIFT_CATALOG[activeGiftCat] || [];
+      document.getElementById("giftGrid").innerHTML = list.map(function (g) {
+        var sel = g.id === selectedGiftId ? " selected" : "";
+        return '<div class="gitem' + sel + '" onclick="pickGift(\'' + g.id + '\')">' +
+          (g.isNew ? '<span class="new-badge">NEW</span>' : '') +
+          '<div class="gic">' + g.icon + '</div><div class="gname">' + g.name + '</div><div class="gprice">🪙 ' + fmt(g.price) + '</div></div>';
+      }).join("");
+      document.getElementById("giftBal").textContent = fmt(bal);
+    }
+    function pickGift(id) { selectedGiftId = id; renderGiftGrid(); }
+    function findSelectedGift() {
+      var cats = Object.keys(GIFT_CATALOG);
+      for (var i = 0; i < cats.length; i++) { var arr = GIFT_CATALOG[cats[i]]; for (var j = 0; j < arr.length; j++) if (arr[j].id === selectedGiftId) return arr[j]; }
+      return GIFT_CATALOG.gift[0];
+    }
+    function playGiftEffect(gift, qty, bonus) {
+      var layer = document.getElementById("giftFxLayer"), banner = document.querySelector(".gift-banner");
+      document.getElementById("giftBannerText").textContent = "🎁 " + myName + " tặng " + gift.name + " x" + qty + " cho " + myName;
+      if (banner) { banner.classList.remove("pop"); void banner.offsetWidth; banner.classList.add("pop"); }
+      if (!layer) return;
+      var card = document.createElement("div"); card.className = "gift-stage-card";
+      card.innerHTML = '<div class="big-ic">' + gift.icon + '</div><div class="cap">' + gift.name + ' ×' + qty + (bonus > 0 ? ' · Nổ +' + fmtShort(bonus) : '') + '</div>';
+      layer.appendChild(card); setTimeout(function () { card.remove(); }, 1700);
+      var icons = ["✨", "💖", "🎉", "⭐", "💎"];
+      for (var i = 0; i < 14; i++) {
+        var sp = document.createElement("span"); sp.className = "sparkle"; sp.textContent = icons[i % icons.length];
+        sp.style.left = (20 + Math.random() * 60) + "%"; sp.style.top = (30 + Math.random() * 30) + "%";
+        sp.style.setProperty("--dx", (Math.random() * 200 - 100).toFixed(0) + "px");
+        sp.style.setProperty("--dy", (-70 - Math.random() * 150).toFixed(0) + "px");
+        layer.appendChild(sp); setTimeout(function (el) { el.remove(); }, 1300, sp);
+      }
+    }
+    function sendSelectedGift() {
+      var now = Date.now(); if (now - lastGiftTap < 900) return; lastGiftTap = now;
+      var gift = findSelectedGift(), qty = parseInt(document.getElementById("giftQty").value, 10) || 1, cost = gift.price * qty;
+      if (bal < cost) { logChat("Không đủ xu để gửi " + gift.name + " x" + qty + ".", true); return; }
+      bal -= cost; var bonus = (gift.lucky && Math.random() < 0.25) ? cost * 3 : 0; bal += bonus;
+      renderGrid(); renderGiftGrid(); playGiftEffect(gift, qty, bonus); feedRocketByGift(cost);
+      var line = "🎁 " + myName + " tặng " + gift.icon + " " + gift.name + " x" + qty + (bonus > 0 ? " (Nổ +" + fmt(bonus) + ")" : "");
+      logChat(line, true); syncPush("chat/" + now + "_" + uid, { text: line, senderUid: uid, sys: true }); closeAllDrawers();
+    }
+
+    function applyRoomId(id) {
+      roomId = String(id).replace(/\D/g, "").slice(0, 8) || "47094059";
+      seenChatIds = {}; chatInitialized = false;
+      document.getElementById("roomId").textContent = roomId;
+      try { history.replaceState(null, "", "?room=" + roomId); } catch (e) {}
+      if (FIREBASE_CONFIG && FIREBASE_CONFIG.databaseURL) bindRoomListeners();
+    }
+    function randomRoomId() { applyRoomId(String(Math.floor(10000000 + Math.random() * 90000000))); logChat("Đổi ID phòng thành " + roomId, true); }
+
+    function renderSeats() {
+      var html = "", count = 1;
+      for (var i = 0; i < seats.length; i++) {
+        var s = seats[i]; if (i > 0 && s) count++;
+        var cls = "seat" + (i === 0 ? " host" : "") + (s ? " taken" : "");
+        var avContent = (i === 0 && profile.avatar) ? '<img src="' + profile.avatar + '" alt="av" />' : (i === 0 ? "👑" : (s ? "🧑" : "🛋️"));
+        html += '<div class="' + cls + '" onclick="takeSeat(' + i + ')"><div class="av">' + avContent + '</div><div class="seat-name">' + (s || ("No." + (i + 1))) + '</div></div>';
+      }
+      document.getElementById("seats").innerHTML = html; document.getElementById("onlineCount").textContent = count;
+    }
+    function takeSeat(i) {
+      if (i === 0) return openProfileSheet();
+      if (seats[i] === myName) return setToast("Bạn đang ngồi ghế " + (i + 1) + ".");
+      if (seats[i]) return setToast("Ghế " + (i + 1) + " đã có " + seats[i] + ".");
+      for (var k = 1; k < seats.length; k++) if (seats[k] === myName) seats[k] = null;
+      seats[i] = myName; renderSeats(); syncPush("seats", seats); logChat("Chào " + myName + " ngồi ghế " + (i + 1) + ".", true);
+    }
+    function toggleSpk() { spkOn = !spkOn; var b = document.getElementById("btnSpk"); b.textContent = spkOn ? "🔊" : "🔇"; b.classList.toggle("muted", !spkOn); }
+    function toggleMic() {
+      var b = document.getElementById("btnMic");
+      if (micOn) {
+        if (micStream) { micStream.getTracks().forEach(function (tr) { tr.stop(); }); micStream = null; }
+        micOn = false; b.textContent = "🚫"; b.classList.add("muted"); logChat("Đã tắt mic (ngắt luồng).", true);
+      } else {
+        micOn = true; b.textContent = "🎤"; b.classList.remove("muted"); logChat("Đã mở mic.", true);
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) { micStream = st; }).catch(function () {});
+      }
+    }
+
+    function pickChip(v, el) { chip = v; document.querySelectorAll(".bet-btn").forEach(function (b) { b.classList.remove("active"); }); if (el) el.classList.add("active"); }
+    function totalCurrentBet() { return Object.keys(betsMap).reduce(function (s, k) { return s + (betsMap[k] || 0); }, 0); }
+    function addBet(key) {
+      var now = Date.now(); if (now - lastBetTap < 140) return; lastBetTap = now;
+      if (spinning) return setToast("Đang quay, chờ vòng mới.");
+      if (totalCurrentBet() + chip > bal) { setToast("Không đủ số dư ví."); if (now - lastLowBalLog > 2000) { lastLowBalLog = now; logChat("Không đủ số dư ví.", true); } return; }
+      betsMap[key] = (betsMap[key] || 0) + chip;
+      betHistory.unshift({ round: roundNo + 1, key: key, label: betKeyLabel(key), amt: chip, status: "wait", won: 0 });
+      if (betHistory.length > 40) betHistory.pop();
+      saveBetHistory(); renderBetHistory(); renderGrid();
+      setToast("Đã đặt " + fmtShort(chip) + " · Tổng: " + fmt(totalCurrentBet()));
+      syncPush("bets/" + (roundNo + 1) + "/" + uid, betsMap);
+    }
+    function clearBets() { betsMap = {}; renderGrid(); setToast("Đã xóa vé cược."); }
+    function resetWallet() { bal = 25200000; betsMap = {}; winIdx = -1; renderGrid(); renderGiftGrid(); applyProfileUI(); setToast("Đã reset ví 25.2M."); }
+    function showSheet() {
+      closeAllDrawers(); document.getElementById("resultSheet").classList.add("show");
+      sheetSec = 3; document.getElementById("sheetCd").textContent = sheetSec + "s";
+      clearInterval(sheetTimer);
+      sheetTimer = setInterval(function () { sheetSec--; if (sheetSec <= 0) hideSheet(); else document.getElementById("sheetCd").textContent = sheetSec + "s"; }, 1000);
+    }
+    function hideSheet() { clearInterval(sheetTimer); document.getElementById("resultSheet").classList.remove("show"); }
+    function renderHistory() { document.getElementById("histRow").innerHTML = historyList.map(function (it) { return '<span class="h-chip">#' + it.r + ' ' + it.icon + ' ' + it.tag + '</span>'; }).join(""); }
+    function renderGrid() {
+      var html = "";
+      for (var i = 0; i < fruits.length; i++) {
+        var f = fruits[i];
+        if (!f) html += '<div class="center-cd" id="cdBox"><div>V#' + (roundNo + 1) + '</div><div>' + cd + 's</div></div>';
+        else {
+          var key = "cell_" + i, amt = betsMap[key] || 0;
+          html += '<div class="cell' + (amt > 0 ? " has-bet" : "") + (i === winIdx ? " win" : "") + '" onclick="addBet(\'' + key + '\')">' +
+            (amt > 0 ? '<span class="badge">' + Math.round(amt / 1000) + 'K</span>' : '') +
+            '<div style="font-size:19px">' + f.i + '</div><div>' + f.n + '</div><small>x' + f.m + '</small></div>';
+        }
+      }
+      document.getElementById("grid").innerHTML = html;
+      ["mode_small", "mode_big"].forEach(function (k) { var amt = betsMap[k] || 0; document.getElementById(k === "mode_small" ? "mSmall" : "mBig").classList.toggle("has-bet", amt > 0); document.getElementById("b_" + k).textContent = amt > 0 ? "(" + Math.round(amt / 1000) + "K)" : ""; });
+      document.getElementById("bal").textContent = fmt(bal); document.getElementById("balTop").textContent = fmtShort(bal);
+      document.getElementById("giftBal").textContent = fmt(bal); document.getElementById("profileBal").textContent = fmtShort(bal);
+      document.getElementById("floatCd").textContent = "V#" + (roundNo + 1) + " · " + cd + "s";
+    }
+    function spinRound() {
+      if (spinning) return;
+      var totalBet = totalCurrentBet(), hasBet = totalBet > 0 && totalBet <= bal;
+      spinning = true; roundNo++; if (hasBet) bal -= totalBet; else betsMap = {}; renderGrid();
+      var pool = [0, 1, 2, 3, 5, 6, 7, 8], ticks = 0;
+      var iv = setInterval(function () {
+        winIdx = pool[ticks % pool.length]; renderGrid(); ticks++;
+        if (ticks >= 10) {
+          clearInterval(iv); winIdx = pool[Math.floor(Math.random() * pool.length)];
+          var f = fruits[winIdx], isBig = f.m >= 15, won = 0;
+          if (hasBet) { won = (betsMap["cell_" + winIdx] || 0) * f.m + (isBig ? (betsMap["mode_big"] || 0) * 3 : (betsMap["mode_small"] || 0) * 2); bal += won; }
+          betHistory.forEach(function (it) {
+            if (it.round === roundNo && it.status === "wait") {
+              var hit = (it.key === "cell_" + winIdx) || (it.key === "mode_big" && isBig) || (it.key === "mode_small" && !isBig);
+              if (hit) { it.status = "win"; it.won = it.key === "mode_big" ? it.amt * 3 : (it.key === "mode_small" ? it.amt * 2 : it.amt * f.m); }
+              else { it.status = "lose"; it.won = 0; }
+            }
+          });
+          saveBetHistory(); renderBetHistory(); betsMap = {}; cd = 30;
+          historyList.unshift({ r: roundNo, icon: f.i, tag: isBig ? "Lớn" : "Nhỏ" }); if (historyList.length > 10) historyList.pop();
+          renderGrid(); renderHistory(); syncPush("state", { roundNo: roundNo, winIdx: winIdx, historyList: historyList, ts: Date.now() });
+          document.getElementById("sheetTitle").textContent = "Vòng " + roundNo + " của hôm nay";
+          document.getElementById("sheetFruit").textContent = f.i;
+          document.getElementById("sheetWin").textContent = fmt(won); document.getElementById("sheetBet").textContent = fmt(totalBet);
+          document.getElementById("sheetNote").textContent = !hasBet ? "Không có cược" : (won >= 1000000 ? "Thắng lớn nhất" : (won > 0 ? "Chúc mừng trúng thưởng" : "Chưa trúng cửa nào"));
+          showSheet(); logChat("Vòng #" + roundNo + " ra " + f.i + " " + f.n + " · Trúng " + fmt(won), true); spinning = false;
+        }
+      }, 75);
+    }
+
+    function sendChat(preset) {
+      var inp = document.getElementById("chatInp"), v = (preset || inp.value).trim(); if (!v) return;
+      var msgId = Date.now() + "_" + uid; seenChatIds[msgId] = true; var line = myName + ": " + v;
+      logChat(line); syncPush("chat/" + msgId, { text: line, senderUid: uid, ts: Date.now() });
+      if (!preset) inp.value = "";
+    }
+    function renderRemoteChat(chatObj) {
+      if (!chatObj) return;
+      var keys = Object.keys(chatObj).sort();
+      if (!chatInitialized) {
+        keys.slice(-25).forEach(function (k) { seenChatIds[k] = true; var first = chatObj[k]; if (first && first.text) logChat(first.text, !!first.sys); });
+        chatInitialized = true; return;
+      }
+      keys.forEach(function (k) {
+        if (seenChatIds[k]) return; seenChatIds[k] = true; var item = chatObj[k];
+        if (!item || !item.text || item.senderUid === uid) return; logChat(item.text, !!item.sys);
+      });
+    }
+    function syncPush(path, data) {
+      if (!FIREBASE_CONFIG || !FIREBASE_CONFIG.databaseURL) return;
+      fetch(FIREBASE_CONFIG.databaseURL.replace(/\/$/, "") + "/rooms/" + roomId + "/" + path + ".json", {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+      }).catch(function () {});
+    }
+    var syncPollId = null;
+    function bindRoomListeners() {
+      if (!FIREBASE_CONFIG || !FIREBASE_CONFIG.databaseURL) return;
+      document.getElementById("syncTag").textContent = "Realtime";
+      if (syncPollId) clearInterval(syncPollId);
+      var base = FIREBASE_CONFIG.databaseURL.replace(/\/$/, "") + "/rooms/" + roomId;
+      function pollOnce() {
+        fetch(base + ".json").then(function (r) { return r.json(); }).then(function (d) {
+          if (!d) return;
+          if (Array.isArray(d.seats)) { seats = d.seats; renderSeats(); }
+          if (d.rocket) { rocket = Object.assign(rocket, d.rocket); renderRocketUI(); }
+          if (d.pinnedById) { pinnedById = Object.assign({}, pinnedById, d.pinnedById); savePinnedById(); renderPinnedList(); claimPinnedCoinForMe(); }
+          if (d.chat) renderRemoteChat(d.chat);
+          if (d.state && d.state.roundNo > roundNo && !spinning) { roundNo = d.state.roundNo; winIdx = d.state.winIdx; historyList = d.state.historyList || []; cd = 30; renderGrid(); renderHistory(); }
+        }).catch(function () {});
+      }
+      pollOnce(); syncPollId = setInterval(pollOnce, 2000);
+    }
+
+    document.getElementById("roomId").textContent = roomId;
+    applyProfileUI(); renderGrid(); renderHistory(); renderBetHistory(); renderGiftGrid(); renderRocketUI();
+    pickRewardTab(document.querySelector(".rtab"), "TOP1");
+    claimPinnedCoinForMe(); bindRoomListeners();
+    logChat("Sẵn sàng! Publish index.html lên Netlify/GitHub Pages để nút Mời tự lấy đúng link https://.", true);
+    setInterval(function () {
+      rocket.secLeft = Math.max(0, rocket.secLeft - 1);
+      var h = String(Math.floor(rocket.secLeft / 3600)).padStart(2, "0");
+      var m = String(Math.floor((rocket.secLeft % 3600) / 60)).padStart(2, "0");
+      var s = String(rocket.secLeft % 60).padStart(2, "0");
+      var rc = document.getElementById("rocketCd"); if (rc) rc.textContent = h + " : " + m + " : " + s;
+      if (spinning) return; cd--;
+      if (cd <= 0) { cd = 30; if (isHost) spinRound(); }
+      else {
+        var box = document.getElementById("cdBox"); if (box) box.innerHTML = '<div>V#' + (roundNo + 1) + '</div><div>' + cd + 's</div>';
+        document.getElementById("floatCd").textContent = "V#" + (roundNo + 1) + " · " + cd + "s";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
