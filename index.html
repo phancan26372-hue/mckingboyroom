@@ -1073,3 +1073,225 @@
   </script>
 </body>
 </html>
+<!-- Greedy ProMax Ring Clean (8 cửa + hào quang nổ + chống chặn Trái cây) -->
+<style>
+  #mc-gp-fab{position:fixed;right:14px;bottom:84px;z-index:9990;padding:10px 14px;border:0;border-radius:999px;background:linear-gradient(135deg,#ffe07d,#b57500);color:#241200;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  #mc-gp-modal{display:none;pointer-events:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:10px}
+  #mc-gp-modal.is-open{display:flex;pointer-events:auto}
+  #mc-gp-card{position:relative;width:100%;max-width:390px;background:radial-gradient(circle at 50% 35%,#5d2e0b,#221004 75%);color:#fff5d6;border:3px solid #f2c44d;border-radius:24px;padding:12px;font-family:system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.65)}
+  #mc-gp-card .gp-hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#ffe48f;margin-bottom:6px}
+  #mc-gp-card .gp-x{width:30px;height:30px;border-radius:50%;border:1px solid #f2c44d;background:#3a1c08;color:#ffe48f;font-weight:700;cursor:pointer}
+  #mc-gp-card .gp-bar{display:flex;gap:5px;overflow-x:auto;padding:4px 8px;margin-bottom:8px;min-height:28px;align-items:center;background:rgba(20,9,2,.85);border:1px solid #c7932e;border-radius:999px}
+  #mc-gp-card .gp-bar span{font-size:13px;white-space:nowrap}
+  #mc-gp-card .gp-wheel{position:relative;width:100%;max-width:346px;aspect-ratio:1/1;margin:0 auto;border-radius:50%}
+  #mc-gp-card .gp-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:35%;height:35%;border-radius:50%;background:radial-gradient(circle,#8e4c14,#391a06);border:3px solid #ffd564;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;text-align:center}
+  #mc-gp-card .gp-chef{font-size:28px;line-height:1}
+  #mc-gp-card .gp-st{font-size:10px;color:#ffd97d;margin-top:2px}
+  #mc-gp-card .gp-tm{font-size:13px;font-weight:800;color:#fff2bd}
+  #mc-gp-card .gp-door{position:absolute;left:50%;top:50%;width:24%;height:24%;margin:-12%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#6d3d14,#281305);border:2px solid #d49d35;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;transition:transform .12s,box-shadow .12s}
+  #mc-gp-card .gp-door .ic{font-size:21px;line-height:1}
+  #mc-gp-card .gp-door .ml{font-size:10px;font-weight:800;color:#ffe07d}
+  #mc-gp-card .gp-door .tg{position:absolute;top:-5px;right:-4px;background:#1d6cff;color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:999px;border:1px solid #fff3a1}
+  #mc-gp-card .gp-door.pick{border-color:#4df3ff;box-shadow:0 0 0 2px #4df3ff}
+  #mc-gp-card .gp-door.hit{border-color:#fff8c4;background:radial-gradient(circle,#ffe46b,#b85600);box-shadow:0 0 22px 6px #ffd000;transform:scale(1.16);z-index:4}
+  #mc-gp-card .gp-pop{display:none;position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:10;padding:8px 14px;border-radius:14px;background:linear-gradient(135deg,#fff099,#d97706);color:#261000;font-weight:900;font-size:15px;border:2px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.65);white-space:nowrap;pointer-events:none}
+  #mc-gp-card .gp-chips{display:flex;gap:5px;margin:10px 0 8px}
+  #mc-gp-card .gp-chip{flex:1;padding:6px 2px;border-radius:999px;border:1.5px solid #e0ad3b;background:#2c1607;color:#ffe8a3;font-size:11px;font-weight:800;cursor:pointer}
+  #mc-gp-card .gp-chip.on{background:linear-gradient(#ffe382,#c98300);color:#261200}
+  #mc-gp-card .gp-ft{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #mc-gp-card .gp-go{padding:9px 18px;border:0;border-radius:999px;background:linear-gradient(#38d16a,#17833b);color:#fff;font-weight:800;cursor:pointer}
+  #mc-gp-card .gp-his{display:flex;gap:5px;overflow-x:auto;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,213,100,.25)}
+  #mc-gp-card .gp-his span{background:#2f1808;border:1px solid #9d7021;border-radius:8px;padding:3px 7px;font-size:11px;white-space:nowrap}
+</style>
+
+<button id="mc-gp-fab" type="button" onclick="mcGpOpen(true)">Greedy ProMax</button>
+
+<div id="mc-gp-modal" onclick="if(event.target===this)mcGpOpen(false)">
+  <div id="mc-gp-card">
+    <div class="gp-hd">
+      <span>Greedy ProMax • 47094059</span>
+      <button class="gp-x" type="button" onclick="mcGpOpen(false)">✕</button>
+    </div>
+    <div class="gp-bar" id="mc-gp-bar"></div>
+    <div class="gp-pop" id="mc-gp-pop"></div>
+    <div class="gp-wheel" id="mc-gp-wheel">
+      <div class="gp-mid">
+        <div class="gp-chef">👨‍🍳</div>
+        <div class="gp-st" id="mc-gp-st">Chọn thời gian</div>
+        <div class="gp-tm"><span id="mc-gp-tm">28</span>s</div>
+      </div>
+    </div>
+    <div class="gp-chips" id="mc-gp-chips"></div>
+    <div class="gp-ft">
+      <div style="font-size:13px;font-weight:700">Xu: <span id="mc-gp-xu">35300</span></div>
+      <button class="gp-go" type="button" onclick="mcGpSpin()">Quay</button>
+    </div>
+    <div class="gp-his" id="mc-gp-his"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const DOORS=[["🍗","x25"],["🍖","x45"],["🥕","x5"],["🍎","x5"],["🥭","x5"],["🍓","x5"],["🍢","x10"],["🐟","x15"]];
+  const CHIPS=[10000,50000,500000,1000000,5000000];
+  let chip=10000,xu=35300,picked=new Map(),busy=false,tm=28;
+  const hist=[];
+  const fab=document.getElementById("mc-gp-fab"),modal=document.getElementById("mc-gp-modal"),
+        wheel=document.getElementById("mc-gp-wheel"),chipRow=document.getElementById("mc-gp-chips"),
+        hisEl=document.getElementById("mc-gp-his"),barEl=document.getElementById("mc-gp-bar"),
+        popEl=document.getElementById("mc-gp-pop"),stEl=document.getElementById("mc-gp-st");
+  const fmt=v=>v>=1e6?(v/1e6)+"M":(v/1e3)+"K";
+
+  function drawTags(){
+    wheel.querySelectorAll(".gp-door").for
+<!-- Greedy ProMax trọn gói sạch - MC King Boy (47094059) -->
+<style>
+  #mc-gp-dock{position:fixed;right:12px;bottom:76px;z-index:9990;width:82px;user-select:none;touch-action:pan-y}
+  #mc-gp-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;border:1.5px solid #f2c44d;background:linear-gradient(160deg,#4a2308,#1e0d03);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  #mc-gp-track::-webkit-scrollbar{display:none}
+  .mc-gp-slide{flex:0 0 100%;scroll-snap-align:start;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:#ffe699;font-family:system-ui,sans-serif;text-align:center}
+  .mc-gp-slide b{font-size:12px;line-height:1.15;text-shadow:0 1px 4px #000}
+  .mc-gp-slide small{font-size:9px;opacity:.9}
+  #mc-gp-dots{display:flex;justify-content:center;gap:3px;margin-top:4px}
+  #mc-gp-dots i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.35);font-style:normal}
+  #mc-gp-dots i.on{background:#ffd564;transform:scale(1.25)}
+
+  #mc-gp-modal{display:none;pointer-events:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:10px}
+  #mc-gp-modal.is-open{display:flex;pointer-events:auto}
+  #mc-gp-card{position:relative;width:100%;max-width:390px;background:radial-gradient(circle at 50% 35%,#5d2e0b,#221004 75%);color:#fff5d6;border:3px solid #f2c44d;border-radius:24px;padding:12px;font-family:system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.65)}
+  #mc-gp-card .gp-hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#ffe48f;margin-bottom:6px;font-size:14px}
+  #mc-gp-card .gp-x{width:30px;height:30px;border-radius:50%;border:1px solid #f2c44d;background:#3a1c08;color:#ffe48f;font-weight:700;cursor:pointer}
+  #mc-gp-card .gp-bar{display:flex;gap:5px;overflow-x:auto;padding:4px 8px;margin-bottom:8px;min-height:28px;align-items:center;background:rgba(20,9,2,.85);border:1px solid #c7932e;border-radius:999px}
+  #mc-gp-card .gp-bar span{font-size:13px;white-space:nowrap}
+  #mc-gp-card .gp-wheel{position:relative;width:100%;max-width:346px;aspect-ratio:1/1;margin:0 auto;border-radius:50%}
+  #mc-gp-card .gp-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:35%;height:35%;border-radius:50%;background:radial-gradient(circle,#8e4c14,#391a06);border:3px solid #ffd564;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;text-align:center}
+  #mc-gp-card .gp-chef{font-size:28px;line-height:1}
+  #mc-gp-card .gp-st{font-size:10px;color:#ffd97d;margin-top:2px}
+  #mc-gp-card .gp-tm{font-size:13px;font-weight:800;color:#fff2bd}
+  #mc-gp-card .gp-door{position:absolute;left:50%;top:50%;width:24%;height:24%;margin:-12%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#6d3d14,#281305);border:2px solid #d49d35;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;transition:transform .12s,box-shadow .12s}
+  #mc-gp-card .gp-door .ic{font-size:21px;line-height:1}
+  #mc-gp-card .gp-door .ml{font-size:10px;font-weight:800;color:#ffe07d}
+  #mc-gp-card .gp-door .tg{position:absolute;top:-5px;right:-4px;background:#1d6cff;color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:999px;border:1px solid #fff3a1}
+  #mc-gp-card .gp-door.pick{border-color:#4df3ff;box-shadow:0 0 0 2px #4df3ff}
+  #mc-gp-card .gp-door.hit{border-color:#fff8c4;background:radial-gradient(circle,#ffe46b,#b85600);box-shadow:0 0 22px 6px #ffd000;transform:scale(1.16);z-index:4}
+  #mc-gp-card .gp-pop{display:none;position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:10;padding:8px 14px;border-radius:14px;background:linear-gradient(135deg,#fff099,#d97706);color:#261000;font-weight:900;font-size:15px;border:2px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.65);white-space:nowrap;pointer-events:none}
+  #mc-gp-card .gp-chips{display:flex;gap:5px;margin:10px 0 8px}
+  #mc-gp-card .gp-chip{flex:1;padding:6px 2px;border-radius:999px;border:1.5px solid #e0ad3b;background:#2c1607;color:#ffe8a3;font-size:11px;font-weight:800;cursor:pointer}
+  #mc-gp-card .gp-chip.on{background:linear-gradient(#ffe382,#c98300);color:#261200}
+  #mc-gp-card .gp-ft{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #mc-gp-card .gp-go{padding:9px 18px;border:0;border-radius:999px;background:linear-gradient(#38d16a,#17833b);color:#fff;font-weight:800;cursor:pointer}
+  #mc-gp-card .gp-his{display:flex;gap:5px;overflow-x:auto;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,213,100,.25)}
+  #mc-gp-card .gp-his span{background:#2f1808;border:1px solid #9d7021;border-radius:8px;padding:3px 7px;font-size:11px;white-space:nowrap}
+</style>
+
+<div id="mc-gp-dock" aria-label="Thanh minigame">
+  <div id="mc-gp-track">
+    <div class="mc-gp-slide" onclick="mcGpOpen(true)"><b>Greedy</b><b>ProMax</b><small>8 cửa</small></div>
+    <div class="mc-gp-slide" onclick="mcGpOpen(true)"><b>MC King</b><b>Boy</b><small>47094059</small></div>
+  </div>
+  <div id="mc-gp-dots"><i class="on"></i><i></i></div>
+</div>
+
+<div id="mc-gp-modal" onclick="if(event.target===this)mcGpOpen(false)">
+  <div id="mc-gp-card">
+    <div class="gp-hd">
+      <span>MC King Boy • Greedy ProMax (47094059)</span>
+      <button class="gp-x" type="button" onclick="mcGpOpen(false)">✕</button>
+    </div>
+    <div class="gp-bar" id="mc-gp-bar"></div>
+    <div class="gp-pop" id="mc-gp-pop"></div>
+    <div class="gp-wheel" id="mc-gp-wheel">
+      <div class="gp-mid">
+        <div class="gp-chef">👨‍🍳</div>
+        <div class="gp-st" id="mc-gp-st">Chọn thời gian</div>
+        <div class="gp-tm"><span id="mc-gp-tm">28</span>s</div>
+      </div>
+    </div>
+    <div class="gp-chips" id="mc-gp-chips"></div>
+    <div class="gp-ft">
+      <div style="font-size:13px;font-weight:700">Xu: <span id="mc-gp-xu">35300</span></div>
+      <button class="gp-go" type="button" onclick="mcGpSpin()">Quay</button>
+    </div>
+    <div class="gp-his" id="mc-gp-his"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const ROOM_NAME="MC King Boy", ROOM_ID="47094059";
+  const DOORS=[["🍗","x25"],["🍖","x45"],["🥕","x5"],["🍎","x5"],["🥭","x5"],["🍓","x5"],["🍢","x10"],["🐟","x15"]];
+  const CHIPS=[10000,50000,500000,1000000,5000000];
+  let chip=10000,xu=35300,picked=new Map(),busy=false,tm=28;
+  const hist=[];
+
+  const dock=document.getElementById("mc-gp-dock"),track=document.getElementById("mc-gp-track"),
+        dots=[...document.querySelectorAll("#mc-gp-dots i")],modal=document.getElementById("mc-gp-modal"),
+        wheel=document.getElementById("mc-gp-wheel"),chipRow=document.getElementById("mc-gp-chips"),
+        hisEl=document.getElementById("mc-gp-his"),barEl=document.getElementById("mc-gp-bar"),
+        popEl=document.getElementById("mc-gp-pop"),stEl=document.getElementById("mc-gp-st");
+  const fmt=v=>v>=1e6?(v/1e6)+"M":(v/1e3)+"K";
+
+  track.addEventListener("scroll",()=>{
+    const idx=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
+    dots.forEach((d,i)=>d.classList.toggle("on",i===idx));
+  },{passive:true});
+
+  function drawTags(){
+    wheel.querySelectorAll(".gp-door").forEach((el,i)=>{
+      const old=el.querySelector(".tg");if(old)old.remove();
+      if(picked.has(i)){const t=document.createElement("span");t.className="tg";t.textContent=fmt(picked.get(i));el.appendChild(t)}
+    });
+  }
+
+  DOORS.forEach(([ic,ml],i)=>{
+    const rad=(i*360/DOORS.length-90)*Math.PI/180,r=36.5;
+    const el=document.createElement("div");
+    el.className="gp-door";
+    el.style.left=(50+r*Math.cos(rad))+"%";
+    el.style.top=(50+r*Math.sin(rad))+"%";
+    el.innerHTML=`<span class="ic">${ic}</span><span class="ml">${ml}</span>`;
+    el.onclick=()=>{if(busy)return;picked.has(i)?picked.delete(i):picked.set(i,chip);el.classList.toggle("pick",picked.has(i));drawTags()};
+    wheel.appendChild(el);
+  });
+
+  CHIPS.forEach((v,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="gp-chip"+(i===0?" on":"");b.textContent=fmt(v);
+    b.onclick=()=>{chip=v;chipRow.querySelectorAll(".gp-chip").forEach(x=>x.classList.remove("on"));b.classList.add("on")};
+    chipRow.appendChild(b);
+  });
+
+  setInterval(()=>{if(busy)return;tm=tm<=1?28:tm-1;document.getElementById("mc-gp-tm").textContent=tm;stEl.textContent=tm<=5?"Đang chờ kết quả":"Chọn thời gian"},1000);
+  window.mcGpOpen=o=>{modal.classList.toggle("is-open",!!o);syncDock()};
+
+  function syncDock(){
+    const txt=document.body.innerText||"";
+    const fruitOpen=txt.includes("Trái cây · Ví")&&txt.includes("Quay ngay");
+    dock.style.display=(fruitOpen||modal.classList.contains("is-open"))?"none":"block";
+  }
+  new MutationObserver(syncDock).observe(document.body,{childList:true,subtree:true,attributes:true});
+  setInterval(syncDock,500);
+
+  window.mcGpSpin=()=>{
+    if(busy)return;
+    const need=[...picked.values()].reduce((a,b)=>a+b,0)||chip;
+    if(xu<need)return alert("Không đủ xu mô phỏng!");
+    xu-=need;document.getElementById("mc-gp-xu").textContent=xu;busy=true;stEl.textContent="Đang chờ kết quả";
+    const doors=[...wheel.querySelectorAll(".gp-door")];doors.forEach(d=>d.classList.remove("hit"));
+    let step=0,max=24+Math.floor(Math.random()*12),idx=0;
+    const iv=setInterval(()=>{
+      doors.forEach(d=>d.classList.remove("hit"));idx=step%doors.length;doors[idx].classList.add("hit");step++;
+      if(step>=max){
+        clearInterval(iv);busy=false;
+        const mult=parseInt(DOORS[idx][1].slice(1),10),win=(picked.get(idx)||0)*mult;
+        if(win>0){xu+=win;document.getElementById("mc-gp-xu").textContent=xu}
+        popEl.textContent=win>0?`NỔ ${DOORS[idx][0]} ${DOORS[idx][1]} (+${win})`:`NỔ ${DOORS[idx][0]} ${DOORS[idx][1]}`;
+        popEl.style.display="block";setTimeout(()=>popEl.style.display="none",2200);
+        hist.unshift(`${DOORS[idx][0]} ${DOORS[idx][1]}`);if(hist.length>8)hist.pop();
+        hisEl.innerHTML=hist.map(h=>`<span>${h}</span>`).join("");
+        barEl.innerHTML=hist.slice(0,6).map(h=>`<span>${h.split(" ")[0]}</span>`).join("");
+        tm=28;stEl.textContent="Chọn thời gian";
+      }
+    },90);
+  };
+})();
+</script>
