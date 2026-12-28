@@ -2,343 +2,161 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MC King Boy · Haza Room</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MC King Boy — Room 47094059</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #1e2d44; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
-    .topbar { background: #eef2f7; color: #222; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
-    .wrap { padding: 14px; max-width: 540px; width: 100%; margin: 0 auto; flex: 1; }
-    .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .profile { display: flex; gap: 12px; align-items: center; }
-    .avatar { width: 62px; height: 62px; border-radius: 50%; background: #f2a900; border: 3px solid #ffd54f; display: grid; place-items: center; font-size: 28px; }
-    .badges { display: flex; gap: 6px; margin-top: 4px; }
-    .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #ff9800; color: #111; }
-    .actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-    button { border: 0; border-radius: 999px; padding: 7px 12px; font-weight: 600; cursor: pointer; background: rgba(255,255,255,0.2); color: #fff; }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    button:active:not(:disabled) { transform: scale(0.96); }
-    .seats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0; text-align: center; }
-    .seat { background: none; padding: 2px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; }
-    .seat-ring { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.35); display: grid; place-items: center; font-size: 20px; }
-    .seat.active .seat-ring { border-color: #ffd54f; box-shadow: 0 0 0 3px rgba(255,213,79,0.3); }
-    .wallet-card { background: #121829; border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
-    .btn-purple { background: #5b46e8; }
-    .btn-blue { background: #2c6bed; }
-    .btn-green { background: #1b8e5a; }
-    .btn-gold { background: linear-gradient(135deg, #ffb300, #ff6f00); color: #111; }
+    :root { --gold: #ffd54f; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      font-family: system-ui, -apple-system, sans-serif; color: #fff; overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, rgba(255,193,7,.22), transparent 45%),
+                  linear-gradient(180deg, #1b0d2e 0%, #3b1908 52%, #140b16 100%);
+    }
+    .room { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; padding: 10px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .host-pill { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,.45); border: 1px solid rgba(255,213,79,.4); padding: 4px 10px 4px 4px; border-radius: 999px; font-size: 12px; }
+    .host-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#ff5252,#ffd54f); display: grid; place-items: center; font-weight: 800; color: #1b0d2e; }
+    .top-actions { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .chip { border: 0; border-radius: 999px; padding: 6px 9px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.18); cursor: pointer; }
+    .chip.voice { background: linear-gradient(135deg,#e53935,#ff7043); border: 0; }
+    .banner-gift { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg,rgba(123,31,162,.85),rgba(255,143,0,.85)); border: 1px solid rgba(255,235,150,.7); border-radius: 999px; padding: 5px 10px; font-size: 12px; }
+    .banner-go { background: linear-gradient(180deg,#fff176,#ffa000); color: #3e1b00; border: 0; border-radius: 999px; padding: 4px 12px; font-weight: 900; cursor: pointer; }
+    .seats { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .seat-row { display: flex; justify-content: space-around; width: 100%; }
+    .seat { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 68px; cursor: pointer; }
+    .seat-ring { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.12); border: 2px solid rgba(255,213,79,.55); display: grid; place-items: center; font-size: 18px; }
+    .seat.host .seat-ring { width: 58px; height: 58px; border-color: #ffe082; }
+    .seat-name { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72px; }
+    .chat-tabs { display: flex; gap: 14px; margin-top: 8px; font-size: 13px; font-weight: 700; }
+    .chat-tabs span { color: rgba(255,255,255,.6); cursor: pointer; padding-bottom: 3px; }
+    .chat-tabs span.active { color: #fff; border-bottom: 2px solid var(--gold); }
+    .chat-stream { flex: 1; overflow-y: auto; margin-top: 6px; padding-right: 56px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .msg { align-self: flex-start; background: rgba(0,0,0,.48); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 5px 10px; max-width: 92%; }
+    .msg .who { color: #80deea; font-weight: 700; margin-right: 6px; }
+    .float-dock { position: absolute; right: 10px; bottom: 68px; display: flex; flex-direction: column; gap: 8px; }
+    .float-btn { width: 48px; height: 48px; border-radius: 14px; border: 1px solid rgba(255,213,79,.7); background: linear-gradient(145deg,#4a148c,#1a237e); color: #fff; font-size: 10px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+    .bottom-bar { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+    .say-input { flex: 1; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.2); color: #fff; border-radius: 999px; padding: 9px 12px; font-size: 13px; outline: none; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 16px; cursor: pointer; }
+    .gift-btn { width: 42px; height: 42px; border-radius: 50%; border: 0; background: linear-gradient(135deg,#ff4081,#ff9100); font-size: 20px; cursor: pointer; }
 
-    .section-title { text-align: center; font-size: 15px; font-weight: 700; margin: 6px 0 12px; }
-    .arcade-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 10px; }
-    .game-tile { background: none; padding: 2px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-    .game-icon { width: 68px; height: 68px; border-radius: 18px; display: grid; place-items: center; font-size: 32px; box-shadow: 0 6px 14px rgba(0,0,0,0.32); border: 2px solid rgba(255,255,255,0.18); }
-    .game-name { font-size: 11px; max-width: 82px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .overlay { display: none; position: fixed; inset: 0; z-index: 20; background: rgba(5,2,14,.78); align-items: flex-end; justify-content: center; }
+    .overlay.open { display: flex; }
+    .slot-machine { width: 100%; max-width: 440px; border-radius: 24px 24px 0 0; background: linear-gradient(180deg,#ffd54f 0%,#b87300 18%,#3c1278 24%,#1e093d 100%); padding: 10px 12px 14px; border-top: 3px solid #fff59d; }
+    .slot-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+    .round-pill { background: #140726; border: 2px solid #ffd54f; color: #ffeb3b; padding: 3px 12px; border-radius: 999px; font-weight: 900; font-size: 13px; }
+    .timer-pill { background: #b71c1c; border: 2px solid #ffeb3b; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 900; font-size: 12px; }
+    .close-x { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; background: #c62828; color: #fff; font-weight: 900; cursor: pointer; }
 
-    .chatlog { margin-top: 14px; background: rgba(0,0,0,0.28); border-radius: 12px; padding: 10px; max-height: 120px; overflow-y: auto; font-size: 13px; }
-
-    .bottom-result-bar { position: fixed; left: 0; right: 0; bottom: 56px; z-index: 120; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: linear-gradient(90deg,#1d1438,#2b1652 55%,#1b1536); border-top: 1px solid rgba(255,213,79,0.45); border-radius: 14px 14px 0 0; overflow-x: auto; white-space: nowrap; }
-    .bottom-result-bar .lbl { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: #ffd54f; }
-    .bottom-result-list { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; overflow-x: auto; }
-    .bottom-result-item { position: relative; flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 30% 30%,#3d2b6e,#17102c); display: grid; place-items: center; font-size: 16px; border: 1.5px solid rgba(255,213,79,0.55); }
-    .bottom-result-item.is-new { border-color: #00e676; box-shadow: 0 0 8px rgba(0,230,118,0.6); }
-    .bottom-result-item .tag-new { position: absolute; top: -7px; left: 50%; transform: translateX(-50%); background: #00e676; color: #0b1320; font-size: 8px; font-weight: 900; padding: 0 4px; border-radius: 999px; line-height: 1.2; }
-
-    .chatbar { position: sticky; bottom: 0; background: #162032; padding: 10px 14px; display: flex; gap: 8px; z-index: 130; }
-    .chatbar input { flex: 1; border: 0; border-radius: 999px; padding: 10px 14px; background: #2c3c56; color: #fff; outline: none; }
-
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.74); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 99; }
-    .modal-bg.open { display: flex; }
-    #gameModal.open { align-items: flex-start; padding-top: 76px; background: rgba(0,0,0,0.45); }
-    .modal-box { position: relative; width: 100%; max-width: 420px; background: #182038; border: 2px solid #ffd54f; border-radius: 20px; padding: 14px; overflow: hidden; }
-    #gameModal .modal-box { max-height: 60vh; overflow-y: auto; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .timer-pill { background: #0f1424; border: 1.5px solid #ffd54f; color: #ffd54f; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
-    .timer-pill.urgent { background: #b71c1c; color: #fff; border-color: #ff8a80; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12px; opacity: 0.85; margin-bottom: 4px; }
-    .field input, .field select { width: 100%; border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 9px 12px; background: #0f1424; color: #fff; outline: none; }
-    .friend-row { background: #243054; border-radius: 12px; padding: 9px 11px; margin-bottom: 8px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
-
-    .hist-card { background: linear-gradient(180deg,#8fa2ff,#6b8cff); border-radius: 16px; padding: 12px; margin-bottom: 12px; color: #fff; box-shadow: 0 6px 16px rgba(0,0,0,0.28); }
-    .hist-top { display: flex; justify-content: space-between; font-weight: 800; font-size: 13px; }
-    .hist-prize { font-weight: 700; font-size: 13px; margin: 4px 0 8px; }
-    .hist-head, .hist-row { display: grid; grid-template-columns: 1.1fr 1fr 1fr; align-items: center; text-align: center; font-size: 12px; gap: 6px; }
-    .hist-head { opacity: 0.92; margin-bottom: 6px; font-weight: 600; }
-    .hist-row { background: rgba(255,255,255,0.26); border-radius: 10px; padding: 6px; margin-bottom: 5px; font-weight: 800; }
-    .hist-coin-win { color: #fff59d; }
-
-    .slot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
-    .slot-cell { background: #243054; border: 2px solid transparent; border-radius: 14px; padding: 8px 4px; text-align: center; cursor: pointer; }
-    .slot-cell .icon { font-size: 24px; display: block; }
-    .slot-cell .mult { font-size: 11px; color: #ffd54f; font-weight: 700; }
-    .slot-cell .bet-amt { font-size: 10px; background: #e91e63; color: #fff; border-radius: 999px; padding: 1px 6px; display: inline-block; margin-top: 3px; min-height: 15px; }
-    .slot-cell.selected { border-color: #4fc3f7; background: #2d3e6e; }
-    .slot-cell.running { border-color: #ffd54f; background: #5a4612; transform: scale(1.05); }
-    .slot-cell.win { border-color: #00e676; background: #145a32; transform: scale(1.08); }
-    .chips { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
-    .chip { flex: 1; font-size: 12px; padding: 6px 4px; background: #2d3b66; }
-    .chip.active { background: #ffd54f; color: #111; }
-    .game-status { text-align: center; font-size: 13px; color: #ffd54f; min-height: 20px; margin-bottom: 8px; }
-    .game-actions { display: flex; gap: 8px; }
-    .game-actions button { flex: 1; padding: 10px; font-size: 14px; }
-
-    .win-banner { position: absolute; inset: 0; background: rgba(10, 15, 28, 0.9); display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; z-index: 20; }
+    .win-banner {
+      display: none; align-items: center; justify-content: center; gap: 8px;
+      margin-bottom: 8px; padding: 7px 12px; border-radius: 14px;
+      background: linear-gradient(90deg, #00c853, #ffd54f, #ff6d00);
+      color: #140726; font-weight: 900; font-size: 14px;
+    }
     .win-banner.show { display: flex; }
-    .win-fruit { font-size: 62px; }
-    .win-score { font-size: 32px; font-weight: 900; color: #00e676; margin: 8px 0 4px; }
-    .win-score.lose { color: #ff8a80; font-size: 24px; }
-    .win-sub { font-size: 14px; color: #ffd54f; margin-bottom: 14px; }
+    .win-banner.spinning-state { background: linear-gradient(90deg, #311b92, #6a1b9a, #ff8f00); color: #fff; }
+    .win-banner .big-fruit { font-size: 24px; line-height: 1; }
 
-    .gift-ticker-stack{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-    .gift-ticker{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,#5b2c83,#8e44ad 55%,#c58b2a);box-shadow:0 4px 12px rgba(0,0,0,.28);font-size:12px;font-weight:700}
-    .gift-ticker.gold{background:linear-gradient(90deg,#8d4916,#c87d1c 55%,#f0b429);color:#fff}
-    .gift-ticker .go-pill{background:#ffb300;color:#1b1200;padding:4px 12px;border-radius:999px;font-weight:900;font-size:12px;flex:0 0 auto}
-    .gift-promo{margin:10px 0;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,#b86414,#e89b25);color:#fff;font-size:12px;font-weight:800;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.25)}
-    .gift-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:flex-end;justify-content:center;z-index:150}
-    .gift-modal-bg.open{display:flex}
-    .gift-sheet{width:100%;max-width:540px;background:#12151c;border-top:2px solid rgba(255,213,79,.45);border-radius:20px 20px 0 0;padding:12px 12px 16px;color:#fff;max-height:78vh;display:flex;flex-direction:column}
-    .gift-tabs{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:8px;margin-bottom:10px;overflow-x:auto}
-    .gift-tab{background:none;color:#aeb6c7;padding:5px 8px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
-    .gift-tab.active{color:#26e6a8;background:rgba(38,230,168,.12)}
-    .gift-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;overflow-y:auto;padding-right:2px;flex:1}
-    .gift-card{position:relative;background:#1b202c;border:1.5px solid transparent;border-radius:14px;padding:10px 4px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
-    .gift-card.active{border-color:#26e6a8;background:#222b3d}
-    .gift-badge-new{position:absolute;top:0;right:0;background:#ff3b5c;color:#fff;font-size:9px;font-weight:900;padding:2px 5px;border-radius:0 12px 0 8px}
-    .gift-emoji{font-size:30px;line-height:1.1}
-    .gift-name{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-    .gift-price{font-size:10px;color:#cfd6e4}
-    .gift-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
-    .gift-wallet{font-size:13px;font-weight:800;color:#ffd54f}
-    .gift-controls{display:flex;align-items:center;gap:8px}
-    .gift-qty{background:#232938;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 10px;font-weight:700}
-    .gift-send{background:#00c878;color:#062116;font-weight:900;padding:8px 18px;border-radius:999px}
+    .slot-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+    .slot-cell { background: linear-gradient(180deg,#5e2ca5,#2b1055); border: 2px solid #b388ff; border-radius: 14px; padding: 8px 4px; text-align: center; cursor: pointer; position: relative; }
+    .slot-cell.active { border-color: #ffeb3b; box-shadow: 0 0 12px #ffeb3b; }
+    .slot-cell.winner { border-color: #00e676; background: linear-gradient(180deg,#00695c,#1b5e20); box-shadow: 0 0 18px #00e676; transform: scale(1.03); }
+    .slot-cell .ico { font-size: 28px; display: block; }
+    .slot-cell .mult { display: inline-block; margin-top: 2px; font-size: 11px; font-weight: 900; color: #69f0ae; background: rgba(0,0,0,.45); padding: 1px 7px; border-radius: 999px; }
+    .slot-cell .bet-badge { position: absolute; top: 4px; right: 4px; background: #ff6d00; color: #fff; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px; display: none; }
+    .slot-cell.has-bet .bet-badge { display: inline-block; }
+    .slot-cell .win-badge { position: absolute; top: 4px; left: 4px; background: #00e676; color: #00251a; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 999px; display: none; }
+    .slot-cell.winner .win-badge { display: inline-block; }
+    .slot-center { background: radial-gradient(circle,#4a148c,#180630); border: 2px solid #ffd54f; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .slot-num { font-size: 26px; font-weight: 900; color: #ffeb3b; line-height: 1; }
+    .slot-hit { font-size: 11px; font-weight: 800; color: #69f0ae; min-height: 14px; }
+    .slot-spin-mini { border: 0; border-radius: 999px; padding: 4px 12px; background: linear-gradient(180deg,#66bb6a,#2e7d32); color: #fff; font-weight: 800; font-size: 11px; cursor: pointer; }
+    .chip-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 10px; }
+    .chip-btn { border: 0; border-radius: 999px; padding: 9px 4px; font-weight: 900; font-size: 13px; cursor: pointer; color: #fff; }
+    .chip-btn:nth-child(1) { background: #2e7d32; }
+    .chip-btn:nth-child(2) { background: #e65100; }
+    .chip-btn:nth-child(3) { background: #b71c1c; }
+    .chip-btn:nth-child(4) { background: #f57f17; color: #2b1200; }
+    .chip-btn.selected { outline: 3px solid #fff; }
+    .slot-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .slot-actions button { flex: 1; border: 0; border-radius: 10px; padding: 7px; font-weight: 800; color: #fff; background: rgba(255,255,255,.16); cursor: pointer; }
+    .wallet-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .wallet-box { background: linear-gradient(180deg,#1e88e5,#0d47a1); border: 2px solid #90caf9; border-radius: 12px; padding: 6px 10px; text-align: center; position: relative; }
+    .wallet-box small { display: block; font-size: 11px; color: #e3f2fd; }
+    .wallet-box strong { font-size: 14px; color: #ffeb3b; }
+    .plus-btn {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff;
+      background: #00c853; color: #fff; font-weight: 900; font-size: 16px; line-height: 1; cursor: pointer;
+    }
+    .result-strip {
+      margin-top: 8px; background: rgba(0,0,0,.55); border-radius: 999px;
+      padding: 5px 10px; display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer;
+    }
+    .result-strip .tag { background: #2e7d32; padding: 2px 7px; border-radius: 999px; font-weight: 800; }
+    .result-strip .items { display: flex; gap: 6px; overflow-x: auto; flex: 1; }
+    .result-strip .more { color: #ffd54f; font-weight: 800; white-space: nowrap; }
+
+    .history-panel {
+      width: 100%; max-width: 440px; height: 78vh;
+      border-radius: 26px 26px 0 0;
+      background: linear-gradient(180deg, #8e6cf5 0%, #b39ddb 22%, #9a7ef0 100%);
+      border-top: 3px solid #e1bee7;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .history-top { padding: 12px 14px 10px; background: linear-gradient(180deg, #7c5ce6, #8f72eb); }
+    .history-title { text-align: center; font-weight: 900; font-size: 15px; margin-bottom: 10px; }
+    .history-bar { display: flex; justify-content: space-between; align-items: center; }
+    .btn-clear-hist, .btn-close-hist {
+      border: 0; border-radius: 999px; padding: 6px 14px;
+      color: #fff; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .btn-clear-hist { background: #2f2a44; }
+    .btn-close-hist { background: #4e466b; }
+    .history-body { flex: 1; overflow-y: auto; padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .round-card { background: linear-gradient(180deg, #7388e6, #6579d6); border-radius: 18px; padding: 12px; box-shadow: 0 6px 16px rgba(32, 24, 77, .28); }
+    .round-card-head { display: flex; justify-content: space-between; align-items: flex-start; font-size: 13px; font-weight: 800; }
+    .round-card-sub { margin-top: 4px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .round-cols { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 11px; color: #e8ecff; font-weight: 700; padding: 0 6px; }
+    .round-cols span:nth-child(2), .round-cols span:nth-child(3) { text-align: center; }
+    .bet-row { margin-top: 6px; background: rgba(145, 178, 255, .62); border-radius: 12px; padding: 7px 10px; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; font-size: 13px; font-weight: 900; }
+    .bet-row .fruit-cell { font-size: 22px; }
+    .bet-row .coin-cell, .bet-row .reward-cell { text-align: center; color: #fff8e1; }
+    .history-empty { text-align: center; padding: 40px 16px; font-size: 14px; font-weight: 700; color: #f3e5f5; }
+
+    .topup-box { width: 92%; max-width: 340px; margin: auto; background: #1c1033; border: 2px solid #ffd54f; border-radius: 18px; padding: 14px; }
+    .topup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .topup-grid button { border: 0; border-radius: 12px; padding: 10px; font-weight: 900; background: linear-gradient(180deg,#ffd54f,#ff8f00); color: #261200; cursor: pointer; }
+
+    .rocket-panel { width: 100%; max-width: 440px; border-radius: 24px 24px 0 0; background: linear-gradient(180deg,#142850,#070b19); border-top: 2px solid #4fc3f7; padding: 14px; }
+    .fire-btn { margin-top: 12px; width: 100%; border: 0; border-radius: 12px; padding: 11px; background: linear-gradient(90deg,#ff6d00,#ff1744); color: #fff; font-weight: 900; font-size: 15px; cursor: pointer; }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <span>&lt;/&gt; MC King Boy · Haza Room</span>
-    <span style="font-size:11px;padding:3px 8px;border-radius:999px;background:#1b8e5a;color:#fff;">11 Game · 8 Cửa</span>
-  </div>
-  <div class="wrap">
-    <div class="header">
-      <div class="profile">
-        <div class="avatar">👑</div>
+  <div class="room">
+    <div class="top-bar">
+      <div class="host-pill">
+        <div class="host-avatar">KB</div>
         <div>
-          <div style="font-size:19px;font-weight:700;"><span id="hostName">MC King Boy</span> <span class="badge" id="statusBadge" style="background:#546e7a;color:#fff;">Offline</span></div>
-          <div style="font-size:12px;opacity:0.9;">ID:101031194 · P:<span id="roomId">47094059</span></div>
-          <div class="badges"><span class="badge">KING</span><span class="badge" id="vipBadge" style="background:#ffb300;">SVIP9</span></div>
+          <div style="font-weight:800;">MC King Boy</div>
+          <div style="font-size:10px;color:#ffd54f;">ID: 47094059 · 👥 16</div>
         </div>
       </div>
-      <div class="actions"><button id="btnInvite">Mời</button><button id="btnProfile">Cá nhân</button><button id="btnChangeId">Đổi ID</button></div>
+      <div class="top-actions">
+        <button type="button" class="chip voice" id="btnVoiceRoom">🎙️ Voice</button>
+        <button type="button" class="chip" id="btnOpenSlot">🍎 Cược</button>
+        <button type="button" class="chip" id="btnOpenHistory">📜 Lịch sử</button>
+        <button type="button" class="chip" id="btnOpenRocket">🚀</button>
+        <button type="button" class="chip" id="btnInvite">🔗 Mời</button>
+      </div>
     </div>
-    <div class="seats" id="seats"></div>
-    <div class="wallet-card">
-      <div>🏆 Ví <strong id="balanceExact">360.200.000</strong> (<span id="balanceShort">360.2M</span>)</div>
-      <div style="display:flex;gap:6px;"><button class="btn-purple" id="btnHistory">Lịch sử</button><button class="btn-gold" id="btnGo">+500K</button></div>
-    </div>
-    <div class="section-title">Trò chơi</div>
-    <div class="arcade-grid" id="arcadeGrid"></div>
-    <div class="chatlog" id="chatlog">Sẵn sàng — 11 trò chơi, tự chạy vòng &amp; tách kết quả từng game.</div>
-  </div>
-  <div class="bottom-result-bar" id="bottomResultBar"><span class="lbl" id="bottomResultLbl">Kết quả</span><div class="bottom-result-list" id="bottomResultList"></div></div>
-  <form class="chatbar" id="chatForm"><input id="chatInput" placeholder="Say Hi" autocomplete="off" /><button type="submit" class="btn-blue">Gửi</button></form>
-  <div class="modal-bg" id="profileModal"><div class="modal-box"><div class="modal-head"><strong>👤 Hồ sơ cá nhân</strong><button id="btnCloseProfile" style="padding:4px 10px;">Đóng</button></div><div class="field"><label>Tên hiển thị</label><input id="inputHostName" /></div><div class="field"><label>Trạng thái</label><select id="selectStatus"><option value="Offline">Offline</option><option value="Online">Online</option><option value="Đang hát">Đang hát</option></select></div><div class="field"><label>Hạng / VIP</label><input id="inputVip" /></div><div style="display:flex;gap:8px;margin-top:12px;"><button class="btn-green" id="btnTopupProfile" style="flex:1;padding:10px;">+10M vào ví</button><button class="btn-gold" id="btnSaveProfile" style="flex:1;padding:10px;">Lưu hồ sơ</button></div></div></div>
-  <div class="modal-bg" id="inviteModal"><div class="modal-box"><div class="modal-head"><strong>🤝 Mời bạn bè vào phòng</strong><button id="btnCloseInvite" style="padding:4px 10px;">Đóng</button></div><div class="field"><label>Link mời phòng</label><input id="inviteLinkInput" readonly /></div><div style="display:flex;gap:8px;margin-bottom:12px;"><button class="btn-blue" id="btnCopyInvite" style="flex:1;padding:9px;">Copy link</button><button class="btn-gold" id="btnShareInvite" style="flex:1;padding:9px;">Gửi vào chat</button></div><div id="friendsList"></div></div></div>
-  <div class="modal-bg" id="historyModal"><div class="modal-box"><div class="modal-head"><strong>📜 Hồ sơ của tôi</strong><button id="btnCloseHistory" style="padding:4px 10px;">Đóng</button></div><div id="historyList" style="max-height:300px;overflow-y:auto;"></div><button id="btnClearHistory" style="width:100%;padding:9px;background:#8e24aa;margin-top:10px;">Xóa lịch sử</button></div></div>
-  <div class="modal-bg" id="gameModal"><div class="modal-box"><div class="modal-head"><strong id="gameTitle">🍒 Fruit And Vege</strong><span class="timer-pill" id="timerPill">30s</span><button id="btnCloseGame" style="padding:4px 10px;">Đóng</button></div><div style="font-size:13px;opacity:0.9;">Ví: <strong id="modalBalance">360.200.000</strong></div><div class="slot-grid" id="slotGrid"></div><div class="chips"><button class="chip active" data-val="1000000">1M</button><button class="chip" data-val="5000000">5M</button><button class="chip" data-val="10000000">10M</button><button class="chip" data-val="50000000">50M</button></div><div class="game-status" id="gameStatus">Chọn mức cược rồi bấm vào cửa muốn đặt</div><div class="game-actions"><button id="btnClearBet">Đặt lại</button><button class="btn-gold" id="btnSpin">Quay ngay</button></div><div class="win-banner" id="winBanner"><div class="win-fruit" id="winIcon">👑</div><div class="win-score" id="winScore">+0</div><div class="win-sub" id="winSub">Vòng mới sau 3s...</div><button class="btn-gold" id="btnNextRound">Vào vòng mới</button></div></div></div>
-  <div class="gift-modal-bg" id="giftModal"><div class="gift-sheet"><div class="gift-tabs" id="giftTabs"><button type="button" class="gift-tab active" data-tab="Quà">Quà</button><button type="button" class="gift-tab" data-tab="Hoạt động">Hoạt động</button><button type="button" class="gift-tab" data-tab="PK">PK</button><button type="button" class="gift-tab" data-tab="May mắn">May mắn</button><button type="button" class="gift-tab" data-tab="Tùy chỉnh">Tùy chỉnh</button><button type="button" class="gift-tab" id="btnCloseGift">✕</button></div><div class="gift-grid" id="giftGrid"></div><div class="gift-footer"><div class="gift-wallet" id="giftWallet">🪙 0 &gt;</div><div class="gift-controls"><select class="gift-qty" id="giftQty"><option value="1">1</option><option value="10">10</option><option value="66">66</option><option value="99">99</option><option value="520">520</option></select><button type="button" class="gift-send" id="btnSendGift">Gửi</button></div></div></div></div>
-  <script>
-    const ROUND_SECONDS = 30, params = new URLSearchParams(location.search);
-    const state = { hostName: params.get("host") || "MC King Boy", status: "Offline", vip: "SVIP9", roomId: params.get("room") || "47094059", balance: 360200000, activeSeat: 1, history: [], resultsByGame: {}, roundByGame: {}, roundCounter: 1480, chip: 1000000, bets: {}, spinning: false, timeLeft: ROUND_SECONDS, roundTimeout: null, spinCooldownUntil: 0, invited: {}, currentGameId: "fruit", lastTick: Date.now() };
-    const opts8 = (a) => a.map(([id, icon, name, mult]) => ({ id, icon, name, mult }));
-    const gamesCatalog = [
-      { id: "fruit", name: "Fruit And Vege", icon: "🍓", bg: "linear-gradient(135deg,#ff5252,#ff9800)", options: opts8([["cherry","🍒","Cherry",5],["orange","🍊","Cam",5],["lemon","🍋","Chanh",5],["apple","🍎","Táo",5],["melon","🍉","Dưa",10],["grape","🍇","Nho",15],["berry","🍓","Dâu",25],["crown","👑","Vương",45]]) },
-      { id: "racing", name: "Speed Racing", icon: "🏎️", bg: "linear-gradient(135deg,#00b0ff,#3d5afe)", options: opts8([["red","🚗","Đỏ",3],["blue","🚙","Xanh",3],["green","🚕","Lục",4],["white","🚐","Trắng",5],["gold","🏎️","Vàng",10],["drift","💨","Drift",15],["nitro","⚡","Nitro",25],["turbo","🏁","Đích",45]]) },
-      { id: "roulette", name: "Roulette", icon: "🎡", bg: "linear-gradient(135deg,#37474f,#d84315)", options: opts8([["red","🔴","Đỏ",3],["black","⚫","Đen",3],["odd","1️⃣","Lẻ",4],["even","2️⃣","Chẵn",4],["mid","🎯","Giữa",10],["green","🟢","0 Xanh",15],["vip","💎","VIP",25],["jack","🎰","Jack",45]]) },
-      { id: "lucky777", name: "Lucky777", icon: "🎰", bg: "linear-gradient(135deg,#ff1744,#ff9100)", options: opts8([["cherry","🍒","Cherry",4],["bell","🔔","Chuông",5],["bar1","📊","BAR",6],["bar2","🧧","2X",8],["diamond","💎","Kim",12],["star","⭐","Sao",18],["seven","7️⃣","777",30],["jackpot","💰","Nổ",50]]) },
-      { id: "superace", name: "Super Ace", icon: "🃏", bg: "linear-gradient(135deg,#2979ff,#aa00ff)", options: opts8([["spade","♠️","Bích",4],["heart","♥️","Cơ",4],["club","♣️","Nhép",5],["diamond","♦️","Rô",5],["ten","🔟","10",10],["king","🤴","K",15],["ace","🅰️","Át",25],["joker","🃏","Joker",45]]) },
-      { id: "dragontiger", name: "DragonTiger", icon: "🐉", bg: "linear-gradient(135deg,#d50000,#ffab00)", options: opts8([["dragon","🐉","Rồng",3],["tiger","🐅","Hổ",3],["d_red","🧧","Rồng Đỏ",5],["t_red","🧡","Hổ Đỏ",5],["tie","⚔️","Hòa",10],["pair","🔥","Đôi",15],["flame","🌋","Lửa",25],["king","👑","Thần",45]]) },
-      { id: "mahjong", name: "Mahjong", icon: "🀄", bg: "linear-gradient(135deg,#00c853,#ffd600)", options: opts8([["wan","🀇","Vạn",4],["bamboo","🎋","Sách",5],["dot","⚪","Văn",5],["wind","🍃","Gió",6],["gold","🪙","Hu",12],["jade","🟩","Ngọc",18],["dragon","🀄","Phát",30],["royal","🏮","Đỉnh",50]]) },
-      { id: "fishing", name: "RoyalFishing", icon: "🐙", bg: "linear-gradient(135deg,#0091ea,#00e5ff)", options: opts8([["fish","🐠","Cá Nhỏ",3],["crab","🦀","Cua",4],["shrimp","🦐","Tôm",5],["turtle","🐢","Rùa",6],["shark","🦈","Cá Mập",12],["whale","🐋","Cá Voi",18],["octopus","🐙","Bạch Tuộc",30],["pearl","🐚","Ngọc",50]]) },
-      { id: "fortune", name: "FortuneLucky", icon: "🧧", bg: "linear-gradient(135deg,#c62828,#ffb300)", options: opts8([["coin","🪙","Kim",4],["peach","🍑","Đào",5],["fan","🪭","Quạt",5],["drum","🥁","Trống",6],["env","🧧","Lì Xì",12],["god","🏮","Tài",18],["ingot","🏆","Thỏi",30],["dragon","🐲","Phúc",50]]) },
-      { id: "greedycat", name: "GreedyCat", icon: "🐱", bg: "linear-gradient(135deg,#ff7043,#ffee58)", options: opts8([["fish","🐟","Cá",4],["milk","🥛","Sữa",5],["bone","🍖","Thịt",5],["mouse","🐭","Chuột",6],["yarn","🧶","Len",12],["bell","🔔","Chuông",18],["cat","🐱","Mèo",30],["goldcat","🐈","Mèo Vàng",50]]) },
-      { id: "herochest", name: "HeroChest", icon: "🧰", bg: "linear-gradient(135deg,#6d4c41,#ffd54f)", options: opts8([["wood","📦","Rương",4],["shield","🛡️","Khiên",5],["bow","🏹","Cung",5],["potion","🧪","Bình",6],["gem","💎","Đá",12],["sword","⚔️","Kiếm",18],["chest","👑","Báu Vật",30],["relic","🧰","Thần Khí",50]]) }
-    ];
-    const friends = [{ id:"f1",name:"Minh Đam Mê",seat:"No.2" },{ id:"f2",name:"Khánh Ballad",seat:"No.3" },{ id:"f3",name:"Lan AGC",seat:"No.4" },{ id:"f4",name:"Tuấn PK",seat:"No.5" }];
-    const GIFTS = [
-      { id:"dragon_cactus",name:"Xương rồng ho...",icon:"🌵",price:1000,tab:"Quà",isNew:false },{ id:"flag",name:"Quốc Kỳ",icon:"🇻🇳",price:200000,tab:"Quà",isNew:false },{ id:"new_year",name:"Năm Mới",icon:"🎆",price:200000,tab:"Hoạt động",isNew:true },{ id:"butterfly",name:"Butterfly",icon:"🦋",price:999999,tab:"Quà",isNew:true },
-      { id:"crown",name:"crown",icon:"👑",price:999999,tab:"PK",isNew:false },{ id:"car",name:"Xe Vườn Ánh B...",icon:"🚗",price:1400000,tab:"May mắn",isNew:true },{ id:"ny_wish",name:"Chúc Mừng Nă...",icon:"🥂",price:1600000,tab:"Hoạt động",isNew:false },{ id:"sock",name:"Tất Giáng Sinh",icon:"🧦",price:1999999,tab:"Hoạt động",isNew:true },
-      { id:"dragon",name:"Rồng",icon:"🐉",price:2000000,tab:"PK",isNew:true },{ id:"fox",name:"Hồ ly",icon:"🦊",price:2000000,tab:"May mắn",isNew:false },{ id:"balloon",name:"Bóng yêu",icon:"🎈",price:0,tab:"Tùy chỉnh",isNew:false },{ id:"swan",name:"Swan",icon:"🦢",price:3000000,tab:"Quà",isNew:false }
-    ];
-    const $ = (id) => document.getElementById(id);
-    const fmt = (n) => Number(n || 0).toLocaleString("vi-VN");
-    const getCurrentGame = () => gamesCatalog.find((g) => g.id === state.currentGameId) || gamesCatalog[0];
-    const logMsg = (t) => { const d = document.createElement("div"); d.textContent = `[${new Date().toLocaleTimeString("vi-VN")}] ${t}`; $("chatlog").prepend(d); };
-    const ensureGamesInit = () => gamesCatalog.forEach((g, i) => { state.roundByGame[g.id] ||= { roundNo:(state.roundCounter||1480)+i, elapsed:(i*3)%ROUND_SECONDS }; state.resultsByGame[g.id] ||= []; });
-    const saveRoomState = () => { try { localStorage.setItem("mckb_room_"+state.roomId, JSON.stringify({ hostName:state.hostName,status:state.status,vip:state.vip,balance:state.balance,activeSeat:state.activeSeat,invited:state.invited,history:state.history.slice(0,40),resultsByGame:state.resultsByGame,roundByGame:state.roundByGame,roundCounter:state.roundCounter,lastTick:Date.now() })); } catch(_){} };
-    function loadRoomState(){ try{ const s=JSON.parse(localStorage.getItem("mckb_room_"+state.roomId)||"null"); if(s) Object.assign(state,{ hostName:s.hostName||state.hostName,status:s.status||state.status,vip:s.vip||state.vip,balance:typeof s.balance==="number"?s.balance:state.balance,activeSeat:s.activeSeat||state.activeSeat,invited:s.invited||state.invited,history:Array.isArray(s.history)?s.history:state.history,resultsByGame:s.resultsByGame||state.resultsByGame,roundByGame:s.roundByGame||state.roundByGame,roundCounter:typeof s.roundCounter==="number"?s.roundCounter:state.roundCounter,lastTick:typeof s.lastTick==="number"?s.lastTick:state.lastTick }); }catch(_){} ensureGamesInit(); }
-    function advanceAutoRounds(d){ if(d<=0)return; const cap=Math.min(d,3600); gamesCatalog.forEach((g)=>{ const r=state.roundByGame[g.id]; if(!r)return; let t=(Number(r.elapsed)||0)+cap; while(t>=ROUND_SECONDS){ t-=ROUND_SECONDS; r.roundNo=(Number(r.roundNo)||1480)+1; const pick=g.options[Math.floor(Math.random()*g.options.length)]; state.resultsByGame[g.id]=[{icon:pick.icon,name:pick.name},...(state.resultsByGame[g.id]||[])].slice(0,14); } r.elapsed=t; }); state.lastTick=Date.now(); }
-    function renderBottomResults(){ const g=getCurrentGame(), r=state.roundByGame[g.id]||{roundNo:1480,elapsed:0}, left=Math.max(1,ROUND_SECONDS-Math.floor(r.elapsed||0)), list=state.resultsByGame[g.id]||[]; $("bottomResultLbl").textContent=`Vòng #${r.roundNo} · ${g.name} (${left}s)`; $("bottomResultList").innerHTML=list.length?list.slice(0,14).map((x,i)=>`<div class="bottom-result-item ${i===0?"is-new":""}">${i===0?'<span class="tag-new">new</span>':""}<span>${x.icon}</span></div>`).join(""):'<span style="opacity:.75;font-size:12px;">Đang chạy vòng đầu...</span>'; }
-    function renderProfile(){ $("hostName").textContent=state.hostName; $("roomId").textContent=state.roomId; $("vipBadge").textContent=state.vip; const b=$("statusBadge"); b.textContent=state.status; b.style.background=state.status==="Offline"?"#546e7a":"#2e7d32"; }
-    function renderWallet(){ $("balanceExact").textContent=fmt(state.balance); $("modalBalance").textContent=fmt(state.balance); $("balanceShort").textContent=(state.balance/1e6).toFixed(1)+"M"; }
-    function renderTimer(){ $("timerPill").textContent=`${state.timeLeft}s`; $("timerPill").classList.toggle("urgent",state.timeLeft<=5); }
-    function renderSeats(){ const box=$("seats"); box.innerHTML=""; for(let i=1;i<=10;i++){ const btn=document.createElement("button"); btn.className="seat"+(state.activeSeat===i?" active":""); const label=i===1?state.hostName:(state.invited[i]||String(i)); btn.innerHTML=`<div class="seat-ring">${i===1?"👑":(state.invited[i]?"🎤":"🎙️")}</div><span>${label}</span>`; btn.onclick=()=>{state.activeSeat=i;saveRoomState();renderSeats();}; box.appendChild(btn); } }
-    function renderArcade(){ const grid=$("arcadeGrid"); grid.innerHTML=""; gamesCatalog.forEach((g)=>{ const t=document.createElement("button"); t.className="game-tile"; t.innerHTML=`<div class="game-icon" style="background:${g.bg};">${g.icon}</div><div class="game-name">${g.name}</div>`; t.onclick=()=>openGame(g.id); grid.appendChild(t); }); }
-    function renderSlots(hi=-1,wi=-1){ const g=getCurrentGame(), grid=$("slotGrid"); grid.innerHTML=""; g.options.forEach((o,i)=>{ const bet=state.bets[o.id]||0, el=document.createElement("div"); el.className="slot-cell"+(bet>0?" selected":"")+(i===hi?" running":"")+(i===wi?" win":""); el.innerHTML=`<span class="icon">${o.icon}</span><div class="mult">x${o.mult}</div><div class="bet-amt">${bet>0?(bet/1e6)+"M":"-"}</div>`; el.onclick=()=>{ if(state.spinning||$("winBanner").classList.contains("show"))return; if(state.balance<state.chip){$("gameStatus").textContent="Không đủ số dư!";return;} state.balance-=state.chip; state.bets[o.id]=(state.bets[o.id]||0)+state.chip; saveRoomState(); renderWallet(); renderSlots(); $("gameStatus").textContent=`Đã cược ${(state.bets[o.id]/1e6)}M vào ${o.icon} ${o.name}`; }; grid.appendChild(el); }); }
-    function setGameLocked(l){ $("btnSpin").disabled=$("btnClearBet").disabled=$("btnCloseGame").disabled=l; document.querySelectorAll(".chip").forEach(b=>b.disabled=l); }
-    function startNewRound(){ clearTimeout(state.roundTimeout); $("winBanner").classList.remove("show"); state.bets={}; state.spinning=false; state.timeLeft=ROUND_SECONDS; setGameLocked(false); renderTimer(); renderSlots(); }
-    function openGame(id){ if(state.spinning)return; clearTimeout(state.roundTimeout); $("winBanner").classList.remove("show"); state.currentGameId=id; state.bets={}; state.timeLeft=ROUND_SECONDS; const g=getCurrentGame(); $("gameTitle").textContent=`${g.icon} ${g.name} (8 cửa)`; setGameLocked(false); renderWallet(); renderTimer(); renderSlots(); renderBottomResults(); $("gameModal").classList.add("open"); }
-    function spinRound(auto=false){ if(state.spinning||$("winBanner").classList.contains("show"))return; const g=getCurrentGame(), totalBet=Object.values(state.bets).reduce((a,b)=>a+b,0); if(totalBet<=0&&!auto){$("gameStatus").textContent="Hãy bấm vào ít nhất 1 cửa!";return;} state.spinning=true; state.timeLeft=0; setGameLocked(true); renderTimer(); const winIdx=Math.floor(Math.random()*g.options.length); let step=0, total=16+winIdx; const tm=setInterval(()=>{ renderSlots(step%g.options.length,-1); if(step>=total){ clearInterval(tm); const w=g.options[winIdx], reward=(state.bets[w.id]||0)*w.mult, r=state.roundByGame[g.id]; r.roundNo=(Number(r.roundNo)||1480)+1; r.elapsed=0; state.resultsByGame[g.id]=[{icon:w.icon,name:w.name},...(state.resultsByGame[g.id]||[])].slice(0,14); renderBottomResults(); const rows=Object.entries(state.bets).filter(([,v])=>v>0).map(([id,bet])=>{const o=g.options.find(x=>x.id===id);return{icon:o?o.icon:id,bet,payout:id===w.id?bet*w.mult:0};}); if(reward>0){state.balance+=reward;logMsg(`[${g.name}] Trúng ${w.icon}: +${fmt(reward)}`);} if(rows.length){const now=new Date();state.history.unshift({roundNo:r.roundNo,time:`${now.toISOString().slice(0,10)} ${now.toTimeString().slice(0,8)}`,gameName:g.name,winnerIcon:w.icon,rows});state.history=state.history.slice(0,40);} state.spinning=false; state.spinCooldownUntil=Date.now()+1200; setGameLocked(false); saveRoomState(); renderWallet(); renderSlots(-1,winIdx); $("winIcon").textContent=w.icon; $("winScore").className="win-score"+(reward>0?"":" lose"); $("winScore").textContent=reward>0?`+${fmt(reward)}`:(totalBet>0?`-${fmt(totalBet)}`:"KHÔNG CƯỢC"); $("winSub").textContent=`${g.name}: Về ${w.name} (x${w.mult})`; $("winBanner").classList.add("show"); state.roundTimeout=setTimeout(startNewRound,3000); } step++; },85); }
-    setInterval(()=>{ advanceAutoRounds(1); renderBottomResults(); if($("gameModal").classList.contains("open")&&!state.spinning&&!$("winBanner").classList.contains("show")){ if(state.timeLeft>1){state.timeLeft--;renderTimer();}else spinRound(true); } },1000);
-    document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{if(!state.spinning){document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");state.chip=Number(b.dataset.val);}});
-    $("btnClearBet").onclick=()=>{if(!state.spinning){state.balance+=Object.values(state.bets).reduce((a,b)=>a+b,0);state.bets={};saveRoomState();renderWallet();renderSlots();}};
-    $("btnSpin").onclick=()=>spinRound(false); $("btnNextRound").onclick=startNewRound; $("btnCloseGame").onclick=()=>{if(!state.spinning)$("gameModal").classList.remove("open");};
-    $("btnProfile").onclick=()=>{$("inputHostName").value=state.hostName;$("selectStatus").value=state.status;$("inputVip").value=state.vip;$("profileModal").classList.add("open");};
-    $("btnCloseProfile").onclick=()=>$("profileModal").classList.remove("open");
-    $("btnSaveProfile").onclick=()=>{state.hostName=$("inputHostName").value.trim()||"MC King Boy";state.status=$("selectStatus").value;state.vip=$("inputVip").value.trim()||"SVIP9";saveRoomState();renderProfile();renderSeats();$("profileModal").classList.remove("open");};
-    $("btnTopupProfile").onclick=()=>{state.balance+=10000000;saveRoomState();renderWallet();};
-    $("btnInvite").onclick=()=>{$("inviteLinkInput").value=`${location.href.split("?")[0]}?room=${encodeURIComponent(state.roomId)}`;const box=$("friendsList");box.innerHTML="";friends.forEach((f,i)=>{const s=i+2,j=state.invited[s]===f.name,row=document.createElement("div");row.className="friend-row";row.innerHTML=`<div><strong>${f.name}</strong> (${f.seat})</div><button class="${j?"btn-green":"btn-blue"}">${j?"Đã vào":"Mời vào"}</button>`;row.querySelector("button").onclick=()=>{state.invited[s]=f.name;saveRoomState();renderSeats();$("btnInvite").click();};box.appendChild(row);});$("inviteModal").classList.add("open");};
-    $("btnCloseInvite").onclick=()=>$("inviteModal").classList.remove("open");
-    $("btnCopyInvite").onclick=async()=>{try{await navigator.clipboard.writeText($("inviteLinkInput").value);}catch(_){}logMsg("Đã copy link mời.");};
-    $("btnShareInvite").onclick=()=>{logMsg(`Mời vào phòng P:${state.roomId}: ${$("inviteLinkInput").value}`);$("inviteModal").classList.remove("open");};
-    $("btnHistory").onclick=()=>{$("historyList").innerHTML=state.history.length?state.history.map(h=>`<div class="hist-card"><div class="hist-top"><span>Vòng ${h.roundNo}</span><span>${h.time}</span></div><div class="hist-prize">Kết quả ${h.winnerIcon} (${h.gameName})</div>${(h.rows||[]).map(r=>`<div class="hist-row"><span>${r.icon}</span><span>🪙 ${fmt(r.bet)}</span><span>🪙 ${fmt(r.payout)}</span></div>`).join("")}</div>`).join(""):'<div style="opacity:.75;">Chưa có ván đánh nào.</div>';$("historyModal").classList.add("open");};
-    $("btnCloseHistory").onclick=()=>$("historyModal").classList.remove("open"); $("btnClearHistory").onclick=()=>{state.history=[];$("historyList").innerHTML="";saveRoomState();};
-    $("btnChangeId").onclick=()=>{const n=prompt("Nhập Room ID mới:",state.roomId);if(n&&n.trim()){state.roomId=n.trim();loadRoomState();renderProfile();renderWallet();renderSeats();renderBottomResults();}};
-    $("btnGo").onclick=()=>{state.balance+=500000;saveRoomState();renderWallet();logMsg("Nhận quà +500.000.");};
-    $("chatForm").onsubmit=(e)=>{e.preventDefault();const i=$("chatInput");if(i.value.trim()){logMsg(`${state.hostName}: ${i.value.trim()}`);i.value="";}};
-    let activeGiftTab="Quà",selectedGiftId=GIFTS[0].id;
-    function ensureGiftEntryUI(){const a=document.querySelector(".actions");if(a&&!$("btnOpenGift")){const b=document.createElement("button");b.type="button";b.id="btnOpenGift";b.className="btn-green";b.textContent="Quà";b.onclick=openGiftModal;a.prepend(b);}const s=$("seats");if(s&&!$("giftTickerStack")){const st=document.createElement("div");st.className="gift-ticker-stack";st.id="giftTickerStack";st.innerHTML=`<div class="gift-ticker"><span>🐉 <strong>Ti Ti</strong> Gửi 🪙 <strong>An An</strong> · x1</span><button type="button" class="go-pill" data-open-gift="1">Go</button></div><div class="gift-ticker gold"><span>🪙 <strong>Jenny</strong> · 750000 in Greedy ProM</span><button type="button" class="go-pill" data-open-gift="1">Go</button></div>`;s.after(st);const p=document.createElement("div");p.className="gift-promo";p.textContent="🍒 Gửi quà may mắn và nhận giải thưởng lớn";st.after(p);st.querySelectorAll("[data-open-gift]").forEach(x=>x.onclick=openGiftModal);}}
-    function renderGiftGrid(){const list=activeGiftTab==="Quà"?GIFTS:GIFTS.filter(g=>g.tab===activeGiftTab||g.tab==="Quà");if(!list.some(g=>g.id===selectedGiftId)&&list[0])selectedGiftId=list[0].id;$("giftGrid").innerHTML=list.map(g=>`<button type="button" class="gift-card ${g.id===selectedGiftId?"active":""}" data-id="${g.id}">${g.isNew?'<span class="gift-badge-new">NEW</span>':""}<span class="gift-emoji">${g.icon}</span><span class="gift-name">${g.name}</span><span class="gift-price">${g.price===0?"miễn phí":"🪙 "+fmt(g.price)}</span></button>`).join("");$("giftGrid").querySelectorAll(".gift-card").forEach(c=>c.onclick=()=>{selectedGiftId=c.dataset.id;renderGiftGrid();});$("giftWallet").textContent=`🪙 ${fmt(state.balance)} >`;}
-    function openGiftModal(){renderGiftGrid();$("giftModal").classList.add("open");}
-    $("giftTabs").onclick=(e)=>{const b=e.target.closest(".gift-tab");if(!b)return;if(b.id==="btnCloseGift"){$("giftModal").classList.remove("open");return;}activeGiftTab=b.dataset.tab;document.querySelectorAll("#giftTabs .gift-tab[data-tab]").forEach(t=>t.classList.toggle("active",t.dataset.tab===activeGiftTab));renderGiftGrid();};
-    $("giftModal").onclick=(e)=>{if(e.target===$("giftModal"))$("giftModal").classList.remove("open");};
-    $("btnSendGift").onclick=()=>{const g=GIFTS.find(x=>x.id===selectedGiftId)||GIFTS[0],q=Math.max(1,Number($("giftQty").value)||1),total=g.price*q;if(state.balance<total){logMsg("Không đủ xu để gửi quà.");return;}state.balance-=total;saveRoomState();renderWallet();logMsg(`${state.hostName} gửi ${g.icon} ${g.name} x${q} tới ghế #${state.activeSeat}${total>0?` (-${fmt(total)})`:" (miễn phí)"}`);renderGiftGrid();};
-    loadRoomState(); const missed=Math.floor((Date.now()-(Number(state.lastTick)||Date.now()))/1000); if(missed>0)advanceAutoRounds(missed); ensureGiftEntryUI(); renderProfile(); renderWallet(); renderTimer(); renderSeats(); renderArcade(); renderBottomResults();
-  </script>
-</body>
-</html>
-  <script>
-    const ROUND_SECONDS = 30, params = new URLSearchParams(location.search);
-    const state = { hostName: params.get("host") || "MC King Boy", status: "Offline", vip: "SVIP9", roomId: params.get("room") || "47094059", balance: 360200000, activeSeat: 1, history: [], resultsByGame: {}, roundByGame: {}, roundCounter: 1480, chip: 1000000, bets: {}, spinning: false, timeLeft: ROUND_SECONDS, roundTimeout: null, spinCooldownUntil: 0, invited: {}, currentGameId: "fruit", lastTick: Date.now() };
-    const opts8 = (a) => a.map(([id, icon, name, mult]) => ({ id, icon, name, mult }));
-    const gamesCatalog = [
-      { id: "fruit", name: "Fruit And Vege", icon: "🍓", bg: "linear-gradient(135deg,#ff5252,#ff9800)", options: opts8([["cherry","🍒","Cherry",5],["orange","🍊","Cam",5],["lemon","🍋","Chanh",5],["apple","🍎","Táo",5],["melon","🍉","Dưa",10],["grape","🍇","Nho",15],["berry","🍓","Dâu",25],["crown","👑","Vương",45]]) },
-      { id: "racing", name: "Speed Racing", icon: "🏎️", bg: "linear-gradient(135deg,#00b0ff,#3d5afe)", options: opts8([["red","🚗","Đỏ",3],["blue","🚙","Xanh",3],["green","🚕","Lục",4],["white","🚐","Trắng",5],["gold","🏎️","Vàng",10],["drift","💨","Drift",15],["nitro","⚡","Nitro",25],["turbo","🏁","Đích",45]]) },
-      { id: "roulette", name: "Roulette", icon: "🎡", bg: "linear-gradient(135deg,#37474f,#d84315)", options: opts8([["red","🔴","Đỏ",3],["black","⚫","Đen",3],["odd","1️⃣","Lẻ",4],["even","2️⃣","Chẵn",4],["mid","🎯","Giữa",10],["green","🟢","0 Xanh",15],["vip","💎","VIP",25],["jack","🎰","Jack",45]]) },
-      { id: "lucky777", name: "Lucky777", icon: "🎰", bg: "linear-gradient(135deg,#ff1744,#ff9100)", options: opts8([["cherry","🍒","Cherry",4],["bell","🔔","Chuông",5],["bar1","📊","BAR",6],["bar2","🧧","2X",8],["diamond","💎","Kim",12],["star","⭐","Sao",18],["seven","7️⃣","777",30],["jackpot","💰","Nổ",50]]) },
-      { id: "superace", name: "Super Ace", icon: "🃏", bg: "linear-gradient(135deg,#2979ff,#aa00ff)", options: opts8([["spade","♠️","Bích",4],["heart","♥️","Cơ",4],["club","♣️","Nhép",5],["diamond","♦️","Rô",5],["ten","🔟","10",10],["king","🤴","K",15],["ace","🅰️","Át",25],["joker","🃏","Joker",45]]) },
-      { id: "dragontiger", name: "DragonTiger", icon: "🐉", bg: "linear-gradient(135deg,#d50000,#ffab00)", options: opts8([["dragon","🐉","Rồng",3],["tiger","🐅","Hổ",3],["d_red","🧧","Rồng Đỏ",5],["t_red","🧡","Hổ Đỏ",5],["tie","⚔️","Hòa",10],["pair","🔥","Đôi",15],["flame","🌋","Lửa",25],["king","👑","Thần",45]]) },
-      { id: "mahjong", name: "Mahjong", icon: "🀄", bg: "linear-gradient(135deg,#00c853,#ffd600)", options: opts8([["wan","🀇","Vạn",4],["bamboo","🎋","Sách",5],["dot","⚪","Văn",5],["wind","🍃","Gió",6],["gold","🪙","Hu",12],["jade","🟩","Ngọc",18],["dragon","🀄","Phát",30],["royal","🏮","Đỉnh",50]]) },
-      { id: "fishing", name: "RoyalFishing", icon: "🐙", bg: "linear-gradient(135deg,#0091ea,#00e5ff)", options: opts8([["fish","🐠","Cá Nhỏ",3],["crab","🦀","Cua",4],["shrimp","🦐","Tôm",5],["turtle","🐢","Rùa",6],["shark","🦈","Cá Mập",12],["whale","🐋","Cá Voi",18],["octopus","🐙","Bạch Tuộc",30],["pearl","🐚","Ngọc",50]]) },
-      { id: "fortune", name: "FortuneLucky", icon: "🧧", bg: "linear-gradient(135deg,#c62828,#ffb300)", options: opts8([["coin","🪙","Kim",4],["peach","🍑","Đào",5],["fan","🪭","Quạt",5],["drum","🥁","Trống",6],["env","🧧","Lì Xì",12],["god","🏮","Tài",18],["ingot","🏆","Thỏi",30],["dragon","🐲","Phúc",50]]) },
-      { id: "greedycat", name: "GreedyCat", icon: "🐱", bg: "linear-gradient(135deg,#ff7043,#ffee58)", options: opts8([["fish","🐟","Cá",4],["milk","🥛","Sữa",5],["bone","🍖","Thịt",5],["mouse","🐭","Chuột",6],["yarn","🧶","Len",12],["bell","🔔","Chuông",18],["cat","🐱","Mèo",30],["goldcat","🐈","Mèo Vàng",50]]) },
-      { id: "herochest", name: "HeroChest", icon: "🧰", bg: "linear-gradient(135deg,#6d4c41,#ffd54f)", options: opts8([["wood","📦","Rương",4],["shield","🛡️","Khiên",5],["bow","🏹","Cung",5],["potion","🧪","Bình",6],["gem","💎","Đá",12],["sword","⚔️","Kiếm",18],["chest","👑","Báu Vật",30],["relic","🧰","Thần Khí",50]]) }
-    ];
-    const friends = [{ id:"f1",name:"Minh Đam Mê",seat:"No.2" },{ id:"f2",name:"Khánh Ballad",seat:"No.3" },{ id:"f3",name:"Lan AGC",seat:"No.4" },{ id:"f4",name:"Tuấn PK",seat:"No.5" }];
-    const GIFTS = [
-      { id:"dragon_cactus",name:"Xương rồng ho...",icon:"🌵",price:1000,tab:"Quà",isNew:false },{ id:"flag",name:"Quốc Kỳ",icon:"🇻🇳",price:200000,tab:"Quà",isNew:false },{ id:"new_year",name:"Năm Mới",icon:"🎆",price:200000,tab:"Hoạt động",isNew:true },{ id:"butterfly",name:"Butterfly",icon:"🦋",price:999999,tab:"Quà",isNew:true },
-      { id:"crown",name:"crown",icon:"👑",price:999999,tab:"PK",isNew:false },{ id:"car",name:"Xe Vườn Ánh B...",icon:"🚗",price:1400000,tab:"May mắn",isNew:true },{ id:"ny_wish",name:"Chúc Mừng Nă...",icon:"🥂",price:1600000,tab:"Hoạt động",isNew:false },{ id:"sock",name:"Tất Giáng Sinh",icon:"🧦",price:1999999,tab:"Hoạt động",isNew:true },
-      { id:"dragon",name:"Rồng",icon:"🐉",price:2000000,tab:"PK",isNew:true },{ id:"fox",name:"Hồ ly",icon:"🦊",price:2000000,tab:"May mắn",isNew:false },{ id:"balloon",name:"Bóng yêu",icon:"🎈",price:0,tab:"Tùy chỉnh",isNew:false },{ id:"swan",name:"Swan",icon:"🦢",price:3000000,tab:"Quà",isNew:false }
-    ];
-    const $ = (id) => document.getElementById(id);
-    const fmt = (n) => Number(n || 0).toLocaleString("vi-VN");
-    const getCurrentGame = () => gamesCatalog.find((g) => g.id === state.currentGameId) || gamesCatalog[0];
-    const logMsg = (t) => { const d = document.createElement("div"); d.textContent = `[${new Date().toLocaleTimeString("vi-VN")}] ${t}`; $("chatlog").prepend(d); };
-    const ensureGamesInit = () => gamesCatalog.forEach((g, i) => { state.roundByGame[g.id] ||= { roundNo:(state.roundCounter||1480)+i, elapsed:(i*3)%ROUND_SECONDS }; state.resultsByGame[g.id] ||= []; });
-    const saveRoomState = () => { try { localStorage.setItem("mckb_room_"+state.roomId, JSON.stringify({ hostName:state.hostName,status:state.status,vip:state.vip,balance:state.balance,activeSeat:state.activeSeat,invited:state.invited,history:state.history.slice(0,40),resultsByGame:state.resultsByGame,roundByGame:state.roundByGame,roundCounter:state.roundCounter,lastTick:Date.now() })); } catch(_){} };
-    function loadRoomState(){ try{ const s=JSON.parse(localStorage.getItem("mckb_room_"+state.roomId)||"null"); if(s) Object.assign(state,{ hostName:s.hostName||state.hostName,status:s.status||state.status,vip:s.vip||state.vip,balance:typeof s.balance==="number"?s.balance:state.balance,activeSeat:s.activeSeat||state.activeSeat,invited:s.invited||state.invited,history:Array.isArray(s.history)?s.history:state.history,resultsByGame:s.resultsByGame||state.resultsByGame,roundByGame:s.roundByGame||state.roundByGame,roundCounter:typeof s.roundCounter==="number"?s.roundCounter:state.roundCounter,lastTick:typeof s.lastTick==="number"?s.lastTick:state.lastTick }); }catch(_){} ensureGamesInit(); }
-    function advanceAutoRounds(d){ if(d<=0)return; const cap=Math.min(d,3600); gamesCatalog.forEach((g)=>{ const r=state.roundByGame[g.id]; if(!r)return; let t=(Number(r.elapsed)||0)+cap; while(t>=ROUND_SECONDS){ t-=ROUND_SECONDS; r.roundNo=(Number(r.roundNo)||1480)+1; const pick=g.options[Math.floor(Math.random()*g.options.length)]; state.resultsByGame[g.id]=[{icon:pick.icon,name:pick.name},...(state.resultsByGame[g.id]||[])].slice(0,14); } r.elapsed=t; }); state.lastTick=Date.now(); }
-    function renderBottomResults(){ const g=getCurrentGame(), r=state.roundByGame[g.id]||{roundNo:1480,elapsed:0}, left=Math.max(1,ROUND_SECONDS-Math.floor(r.elapsed||0)), list=state.resultsByGame[g.id]||[]; $("bottomResultLbl").textContent=`Vòng #${r.roundNo} · ${g.name} (${left}s)`; $("bottomResultList").innerHTML=list.length?list.slice(0,14).map((x,i)=>`<div class="bottom-result-item ${i===0?"is-new":""}">${i===0?'<span class="tag-new">new</span>':""}<span>${x.icon}</span></div>`).join(""):'<span style="opacity:.75;font-size:12px;">Đang chạy vòng đầu...</span>'; }
-    function renderProfile(){ $("hostName").textContent=state.hostName; $("roomId").textContent=state.roomId; $("vipBadge").textContent=state.vip; const b=$("statusBadge"); b.textContent=state.status; b.style.background=state.status==="Offline"?"#546e7a":"#2e7d32"; }
-    function renderWallet(){ $("balanceExact").textContent=fmt(state.balance); $("modalBalance").textContent=fmt(state.balance); $("balanceShort").textContent=(state.balance/1e6).toFixed(1)+"M"; }
-    function renderTimer(){ $("timerPill").textContent=`${state.timeLeft}s`; $("timerPill").classList.toggle("urgent",state.timeLeft<=5); }
-    function renderSeats(){ const box=$("seats"); box.innerHTML=""; for(let i=1;i<=10;i++){ const btn=document.createElement("button"); btn.className="seat"+(state.activeSeat===i?" active":""); const label=i===1?state.hostName:(state.invited[i]||String(i)); btn.innerHTML=`<div class="seat-ring">${i===1?"👑":(state.invited[i]?"🎤":"🎙️")}</div><span>${label}</span>`; btn.onclick=()=>{state.activeSeat=i;saveRoomState();renderSeats();}; box.appendChild(btn); } }
-    function renderArcade(){ const grid=$("arcadeGrid"); grid.innerHTML=""; gamesCatalog.forEach((g)=>{ const t=document.createElement("button"); t.className="game-tile"; t.innerHTML=`<div class="game-icon" style="background:${g.bg};">${g.icon}</div><div class="game-name">${g.name}</div>`; t.onclick=()=>openGame(g.id); grid.appendChild(t); }); }
-    function renderSlots(hi=-1,wi=-1){ const g=getCurrentGame(), grid=$("slotGrid"); grid.innerHTML=""; g.options.forEach((o,i)=>{ const bet=state.bets[o.id]||0, el=document.createElement("div"); el.className="slot-cell"+(bet>0?" selected":"")+(i===hi?" running":"")+(i===wi?" win":""); el.innerHTML=`<span class="icon">${o.icon}</span><div class="mult">x${o.mult}</div><div class="bet-amt">${bet>0?(bet/1e6)+"M":"-"}</div>`; el.onclick=()=>{ if(state.spinning||$("winBanner").classList.contains("show"))return; if(state.balance<state.chip){$("gameStatus").textContent="Không đủ số dư!";return;} state.balance-=state.chip; state.bets[o.id]=(state.bets[o.id]||0)+state.chip; saveRoomState(); renderWallet(); renderSlots(); $("gameStatus").textContent=`Đã cược ${(state.bets[o.id]/1e6)}M vào ${o.icon} ${o.name}`; }; grid.appendChild(el); }); }
-    function setGameLocked(l){ $("btnSpin").disabled=$("btnClearBet").disabled=$("btnCloseGame").disabled=l; document.querySelectorAll(".chip").forEach(b=>b.disabled=l); }
-    function startNewRound(){ clearTimeout(state.roundTimeout); $("winBanner").classList.remove("show"); state.bets={}; state.spinning=false; state.timeLeft=ROUND_SECONDS; setGameLocked(false); renderTimer(); renderSlots(); }
-    function openGame(id){ if(state.spinning)return; clearTimeout(state.roundTimeout); $("winBanner").classList.remove("show"); state.currentGameId=id; state.bets={}; state.timeLeft=ROUND_SECONDS; const g=getCurrentGame(); $("gameTitle").textContent=`${g.icon} ${g.name} (8 cửa)`; setGameLocked(false); renderWallet(); renderTimer(); renderSlots(); renderBottomResults(); $("gameModal").classList.add("open"); }
-    function spinRound(auto=false){ if(state.spinning||$("winBanner").classList.contains("show"))return; const g=getCurrentGame(), totalBet=Object.values(state.bets).reduce((a,b)=>a+b,0); if(totalBet<=0&&!auto){$("gameStatus").textContent="Hãy bấm vào ít nhất 1 cửa!";return;} state.spinning=true; state.timeLeft=0; setGameLocked(true); renderTimer(); const winIdx=Math.floor(Math.random()*g.options.length); let step=0, total=16+winIdx; const tm=setInterval(()=>{ renderSlots(step%g.options.length,-1); if(step>=total){ clearInterval(tm); const w=g.options[winIdx], reward=(state.bets[w.id]||0)*w.mult, r=state.roundByGame[g.id]; r.roundNo=(Number(r.roundNo)||1480)+1; r.elapsed=0; state.resultsByGame[g.id]=[{icon:w.icon,name:w.name},...(state.resultsByGame[g.id]||[])].slice(0,14); renderBottomResults(); const rows=Object.entries(state.bets).filter(([,v])=>v>0).map(([id,bet])=>{const o=g.options.find(x=>x.id===id);return{icon:o?o.icon:id,bet,payout:id===w.id?bet*w.mult:0};}); if(reward>0){state.balance+=reward;logMsg(`[${g.name}] Trúng ${w.icon}: +${fmt(reward)}`);} if(rows.length){const now=new Date();state.history.unshift({roundNo:r.roundNo,time:`${now.toISOString().slice(0,10)} ${now.toTimeString().slice(0,8)}`,gameName:g.name,winnerIcon:w.icon,rows});state.history=state.history.slice(0,40);} state.spinning=false; state.spinCooldownUntil=Date.now()+1200; setGameLocked(false); saveRoomState(); renderWallet(); renderSlots(-1,winIdx); $("winIcon").textContent=w.icon; $("winScore").className="win-score"+(reward>0?"":" lose"); $("winScore").textContent=reward>0?`+${fmt(reward)}`:(totalBet>0?`-${fmt(totalBet)}`:"KHÔNG CƯỢC"); $("winSub").textContent=`${g.name}: Về ${w.name} (x${w.mult})`; $("winBanner").classList.add("show"); state.roundTimeout=setTimeout(startNewRound,3000); } step++; },85); }
-    setInterval(()=>{ advanceAutoRounds(1); renderBottomResults(); if($("gameModal").classList.contains("open")&&!state.spinning&&!$("winBanner").classList.contains("show")){ if(state.timeLeft>1){state.timeLeft--;renderTimer();}else spinRound(true); } },1000);
-    document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{if(!state.spinning){document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");state.chip=Number(b.dataset.val);}});
-    $("btnClearBet").onclick=()=>{if(!state.spinning){state.balance+=Object.values(state.bets).reduce((a,b)=>a+b,0);state.bets={};saveRoomState();renderWallet();renderSlots();}};
-    $("btnSpin").onclick=()=>spinRound(false); $("btnNextRound").onclick=startNewRound; $("btnCloseGame").onclick=()=>{if(!state.spinning)$("gameModal").classList.remove("open");};
-    $("btnProfile").onclick=()=>{$("inputHostName").value=state.hostName;$("selectStatus").value=state.status;$("inputVip").value=state.vip;$("profileModal").classList.add("open");};
-    $("btnCloseProfile").onclick=()=>$("profileModal").classList.remove("open");
-    $("btnSaveProfile").onclick=()=>{state.hostName=$("inputHostName").value.trim()||"MC King Boy";state.status=$("selectStatus").value;state.vip=$("inputVip").value.trim()||"SVIP9";saveRoomState();renderProfile();renderSeats();$("profileModal").classList.remove("open");};
-    $("btnTopupProfile").onclick=()=>{state.balance+=10000000;saveRoomState();renderWallet();};
-    $("btnInvite").onclick=()=>{$("inviteLinkInput").value=`${location.href.split("?")[0]}?room=${encodeURIComponent(state.roomId)}`;const box=$("friendsList");box.innerHTML="";friends.forEach((f,i)=>{const s=i+2,j=state.invited[s]===f.name,row=document.createElement("div");row.className="friend-row";row.innerHTML=`<div><strong>${f.name}</strong> (${f.seat})</div><button class="${j?"btn-green":"btn-blue"}">${j?"Đã vào":"Mời vào"}</button>`;row.querySelector("button").onclick=()=>{state.invited[s]=f.name;saveRoomState();renderSeats();$("btnInvite").click();};box.appendChild(row);});$("inviteModal").classList.add("open");};
-    $("btnCloseInvite").onclick=()=>$("inviteModal").classList.remove("open");
-    $("btnCopyInvite").onclick=async()=>{try{await navigator.clipboard.writeText($("inviteLinkInput").value);}catch(_){}logMsg("Đã copy link mời.");};
-    $("btnShareInvite").onclick=()=>{logMsg(`Mời vào phòng P:${state.roomId}: ${$("inviteLinkInput").value}`);$("inviteModal").classList.remove("open");};
-    $("btnHistory").onclick=()=>{$("historyList").innerHTML=state.history.length?state.history.map(h=>`<div class="hist-card"><div class="hist-top"><span>Vòng ${h.roundNo}</span><span>${h.time}</span></div><div class="hist-prize">Kết quả ${h.winnerIcon} (${h.gameName})</div>${(h.rows||[]).map(r=>`<div class="hist-row"><span>${r.icon}</span><span>🪙 ${fmt(r.bet)}</span><span>🪙 ${fmt(r.payout)}</span></div>`).join("")}</div>`).join(""):'<div style="opacity:.75;">Chưa có ván đánh nào.</div>';$("historyModal").classList.add("open");};
-    $("btnCloseHistory").onclick=()=>$("historyModal").classList.remove("open"); $("btnClearHistory").onclick=()=>{state.history=[];$("historyList").innerHTML="";saveRoomState();};
-    $("btnChangeId").onclick=()=>{const n=prompt("Nhập Room ID mới:",state.roomId);if(n&&n.trim()){state.roomId=n.trim();loadRoomState();renderProfile();renderWallet();renderSeats();renderBottomResults();}};
-    $("btnGo").onclick=()=>{state.balance+=500000;saveRoomState();renderWallet();logMsg("Nhận quà +500.000.");};
-    $("chatForm").onsubmit=(e)=>{e.preventDefault();const i=$("chatInput");if(i.value.trim()){logMsg(`${state.hostName}: ${i.value.trim()}`);i.value="";}};
-    let activeGiftTab="Quà",selectedGiftId=GIFTS[0].id;
-    function ensureGiftEntryUI(){const a=document.querySelector(".actions");if(a&&!$("btnOpenGift")){const b=document.createElement("button");b.type="button";b.id="btnOpenGift";b.className="btn-green";b.textContent="Quà";b.onclick=openGiftModal;a.prepend(b);}const s=$("seats");if(s&&!$("giftTickerStack")){const st=document.createElement("div");st.className="gift-ticker-stack";st.id="giftTickerStack";st.innerHTML=`<div class="gift-ticker"><span>🐉 <strong>Ti Ti</strong> Gửi 🪙 <strong>An An</strong> · x1</span><button type="button" class="go-pill" data-open-gift="1">Go</button></div><div class="gift-ticker gold"><span>🪙 <strong>Jenny</strong> · 750000 in Greedy ProM</span><button type="button" class="go-pill" data-open-gift="1">Go</button></div>`;s.after(st);const p=document.createElement("div");p.className="gift-promo";p.textContent="🍒 Gửi quà may mắn và nhận giải thưởng lớn";st.after(p);st.querySelectorAll("[data-open-gift]").forEach(x=>x.onclick=openGiftModal);}}
-    function renderGiftGrid(){const list=activeGiftTab==="Quà"?GIFTS:GIFTS.filter(g=>g.tab===activeGiftTab||g.tab==="Quà");if(!list.some(g=>g.id===selectedGiftId)&&list[0])selectedGiftId=list[0].id;$("giftGrid").innerHTML=list.map(g=>`<button type="button" class="gift-card ${g.id===selectedGiftId?"active":""}" data-id="${g.id}">${g.isNew?'<span class="gift-badge-new">NEW</span>':""}<span class="gift-emoji">${g.icon}</span><span class="gift-name">${g.name}</span><span class="gift-price">${g.price===0?"miễn phí":"🪙 "+fmt(g.price)}</span></button>`).join("");$("giftGrid").querySelectorAll(".gift-card").forEach(c=>c.onclick=()=>{selectedGiftId=c.dataset.id;renderGiftGrid();});$("giftWallet").textContent=`🪙 ${fmt(state.balance)} >`;}
-    function openGiftModal(){renderGiftGrid();$("giftModal").classList.add("open");}
-    $("giftTabs").onclick=(e)=>{const b=e.target.closest(".gift-tab");if(!b)return;if(b.id==="btnCloseGift"){$("giftModal").classList.remove("open");return;}activeGiftTab=b.dataset.tab;document.querySelectorAll("#giftTabs .gift-tab[data-tab]").forEach(t=>t.classList.toggle("active",t.dataset.tab===activeGiftTab));renderGiftGrid();};
-    $("giftModal").onclick=(e)=>{if(e.target===$("giftModal"))$("giftModal").classList.remove("open");};
-    $("btnSendGift").onclick=()=>{const g=GIFTS.find(x=>x.id===selectedGiftId)||GIFTS[0],q=Math.max(1,Number($("giftQty").value)||1),total=g.price*q;if(state.balance<total){logMsg("Không đủ xu để gửi quà.");return;}state.balance-=total;saveRoomState();renderWallet();logMsg(`${state.hostName} gửi ${g.icon} ${g.name} x${q} tới ghế #${state.activeSeat}${total>0?` (-${fmt(total)})`:" (miễn phí)"}`);renderGiftGrid();};
-    loadRoomState(); const missed=Math.floor((Date.now()-(Number(state.lastTick)||Date.now()))/1000); if(missed>0)advanceAutoRounds(missed); ensureGiftEntryUI(); renderProfile(); renderWallet(); renderTimer(); renderSeats(); renderArcade(); renderBottomResults();
-  </script>
-</body>
-</html>
-/* Hiệu ứng gửi quà nhẹ */
-.gift-banner{position:fixed;top:64px;left:50%;transform:translate(-50%,-16px);z-index:9998;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:linear-gradient(90deg,#1a1f36,#3b1d5e 60%,#7b1fa2);border:1px solid rgba(255,213,79,.75);color:#fff;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:all .35s ease}
-.gift-banner.show{opacity:1;transform:translate(-50%,0)}
-.gift-banner.vip{background:linear-gradient(90deg,#4a148c,#c62828 55%,#f57f17);box-shadow:0 0 22px rgba(255,193,7,.6)}
-.gift-burst{position:fixed;inset:0;pointer-events:none;z-index:9997;overflow:hidden}
-.gift-particle{position:absolute;top:-32px;font-size:24px;animation:giftFall 1.8s ease-in forwards;filter:drop-shadow(0 0 6px rgba(255,215,0,.7))}
-@keyframes giftFall{0%{transform:translateY(0) scale(.8) rotate(0deg);opacity:1}100%{transform:translateY(75vh) scale(1.15) rotate(220deg);opacity:0}}
-.gift-card.active{box-shadow:0 0 0 2px #ffd54f,0 0 14px rgba(255,213,79,.45);transform:scale(1.03);transition:transform .18s ease}
-/* Gọi hiệu ứng nhẹ mỗi khi bấm Gửi quà */
-function playGiftFX(g, qty){
-  let b = document.getElementById("giftBanner");
-  if(!b){ b = document.createElement("div"); b.id = "giftBanner"; b.className = "gift-banner"; document.body.appendChild(b); }
-  const isVip = g.price >= 3000000;
-  b.className = "gift-banner" + (isVip ? " vip" : "");
-  b.innerHTML = `<span style="font-size:20px">${g.icon}</span><span><strong>${state.hostName}</strong> gửi <strong>${g.name}</strong> ×${qty}</span>`;
-  requestAnimationFrame(()=>b.classList.add("show"));
-  clearTimeout(window._giftBannerT);
-  window._giftBannerT = setTimeout(()=>b.classList.remove("show"), 2800);
 
-  if(isVip){
-    const box = document.createElement("div");
-    box.className = "gift-burst";
-    for(let i=0;i<12;i++){
-      const s = document.createElement("span");
-      s.className = "gift-particle";
-      s.textContent = i % 3 === 0 ? "✨" : g.icon;
-      s.style.left = (8 + Math.random()*84) + "%";
-      s.style.animationDelay = (Math.random()*0.45) + "s";
-      box.appendChild(s);
-    }
-    document.body.appendChild(box);
-    setTimeout(()=>box.remove(), 2200);
-  }
-}
-playGiftFX(g, q);
-/* Sự kiện Tên lửa nâng cấp */
-.rocket-bg{position:fixed;inset:0;background:rgba(4,9,24,.82);z-index:9995;display:none;align-items:center;justify-content:center;padding:10px}
-.rocket-bg.open{display:flex}
-.rocket-panel{width:100%;max-width:440px;max-height:92vh;overflow-y:auto;border-radius:18px;padding:14px;background:radial-gradient(circle at top,#1c3b8a,#0b132b 65%);border:1px solid rgba(79,195,247,.55);color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.65)}
-.rocket-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.rocket-stage{position:relative;display:grid;grid-template-columns:68px 1fr 26px;gap:8px;align-items:center;padding:12px 6px;border-radius:14px;background:rgba(10,25,60,.65);border:1px solid rgba(100,181,246,.3)}
-.rocket-lv-list{display:flex;flex-direction:column;gap:8px}
-.rocket-lv-btn{padding:6px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#102048;color:#fff;font-size:11px;cursor:pointer;text-align:center}
-.rocket-lv-btn.active{border-color:#ffd54f;box-shadow:0 0 12px rgba(255,213,79,.6)}
-.rocket-ship-wrap{text-align:center}
-.rocket-ship{font-size:78px;display:inline-block;filter:drop-shadow(0 0 18px rgba(118,255,3,.65));transition:transform .25s ease}
-.rocket-ship.launch{animation:rocketFly 1.1s ease-in forwards}
-@keyframes rocketFly{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-220px) scale(1.25);opacity:0}}
-.rocket-bar-wrap{height:180px;width:18px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;display:flex;align-items:flex-end;margin:0 auto}
-.rocket-bar-fill{width:100%;height:0%;background:linear-gradient(180deg,#00e5ff,#2979ff,#76ff03);transition:height .3s ease}
-.rocket-cd{text-align:center;margin:10px 0;font-size:12px;color:#b3e5fc}
-.rocket-rewards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
-.rocket-rw-card{background:#12234d;border:1px solid rgba(129,212,250,.35);border-radius:10px;padding:6px;text-align:center;font-size:11px}
-.rocket-actions{display:flex;gap:8px;margin-top:10px}
-.rocket-actions button{flex:1;padding:10px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
+    <div class="banner-gift">
+      <div>🎁 <b>Sang</b> gửi 🍏🍊🍋 x7</div>
+      <button type="button" class="banner-go" id="btnBannerGo">Go</button>
+    </div>
+
+    <div class="seats">
+      <div class="seat host
