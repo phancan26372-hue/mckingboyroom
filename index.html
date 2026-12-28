@@ -287,3 +287,38 @@
   </script>
 </body>
 </html>
+/* Hiệu ứng gửi quà nhẹ */
+.gift-banner{position:fixed;top:64px;left:50%;transform:translate(-50%,-16px);z-index:9998;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:linear-gradient(90deg,#1a1f36,#3b1d5e 60%,#7b1fa2);border:1px solid rgba(255,213,79,.75);color:#fff;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:all .35s ease}
+.gift-banner.show{opacity:1;transform:translate(-50%,0)}
+.gift-banner.vip{background:linear-gradient(90deg,#4a148c,#c62828 55%,#f57f17);box-shadow:0 0 22px rgba(255,193,7,.6)}
+.gift-burst{position:fixed;inset:0;pointer-events:none;z-index:9997;overflow:hidden}
+.gift-particle{position:absolute;top:-32px;font-size:24px;animation:giftFall 1.8s ease-in forwards;filter:drop-shadow(0 0 6px rgba(255,215,0,.7))}
+@keyframes giftFall{0%{transform:translateY(0) scale(.8) rotate(0deg);opacity:1}100%{transform:translateY(75vh) scale(1.15) rotate(220deg);opacity:0}}
+.gift-card.active{box-shadow:0 0 0 2px #ffd54f,0 0 14px rgba(255,213,79,.45);transform:scale(1.03);transition:transform .18s ease}
+/* Gọi hiệu ứng nhẹ mỗi khi bấm Gửi quà */
+function playGiftFX(g, qty){
+  let b = document.getElementById("giftBanner");
+  if(!b){ b = document.createElement("div"); b.id = "giftBanner"; b.className = "gift-banner"; document.body.appendChild(b); }
+  const isVip = g.price >= 3000000;
+  b.className = "gift-banner" + (isVip ? " vip" : "");
+  b.innerHTML = `<span style="font-size:20px">${g.icon}</span><span><strong>${state.hostName}</strong> gửi <strong>${g.name}</strong> ×${qty}</span>`;
+  requestAnimationFrame(()=>b.classList.add("show"));
+  clearTimeout(window._giftBannerT);
+  window._giftBannerT = setTimeout(()=>b.classList.remove("show"), 2800);
+
+  if(isVip){
+    const box = document.createElement("div");
+    box.className = "gift-burst";
+    for(let i=0;i<12;i++){
+      const s = document.createElement("span");
+      s.className = "gift-particle";
+      s.textContent = i % 3 === 0 ? "✨" : g.icon;
+      s.style.left = (8 + Math.random()*84) + "%";
+      s.style.animationDelay = (Math.random()*0.45) + "s";
+      box.appendChild(s);
+    }
+    document.body.appendChild(box);
+    setTimeout(()=>box.remove(), 2200);
+  }
+}
+playGiftFX(g, q);
