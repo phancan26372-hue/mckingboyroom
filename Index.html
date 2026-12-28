@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>MC King Boy • Phòng 47094059</title>
+<style>
+  :root{
+    --bg1:#140c06;--bg2:#2a170a;--panel:#221308;
+    --gold:#ffd54f;--gold2:#f59e0b;--green:#22c55e;
+    --line:rgba(255,213,79,.45);--txt:#fffbeb;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;min-height:100vh;font-family:system-ui,-apple-system,sans-serif;
+    color:var(--txt);
+    background:radial-gradient(circle at 50% 0%,rgba(255,213,79,.22),transparent 45%),linear-gradient(180deg,var(--bg1),var(--bg2));
+    padding:12px 12px 90px;
+  }
+  .wrap{max-width:480px;margin:0 auto}
+  .top{
+    background:rgba(0,0,0,.45);border:1.5px solid var(--line);
+    border-radius:18px;padding:12px;margin-bottom:10px;
+    box-shadow:0 6px 20px rgba(0,0,0,.35);
+  }
+  .room-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .room-title h1{margin:0;font-size:1rem;color:var(--gold);white-space:nowrap}
+  .badge{
+    font-size:.8rem;background:rgba(255,213,79,.16);border:1px solid var(--line);
+    padding:4px 10px;border-radius:999px;font-weight:800;color:var(--gold);white-space:nowrap;
+  }
+  .wallet{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .balance{
+    font-weight:900;font-size:1rem;background:#120904;border:1.5px solid var(--line);
+    padding:7px 12px;border-radius:12px;color:#ffe082;white-space:nowrap;
+  }
+  button{border:0;border-radius:11px;padding:8px 12px;font-weight:800;cursor:pointer;font-size:.84rem;white-space:nowrap}
+  .btn-g{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff}
+  .btn-n{background:#334155;color:#f8fafc}
+  .btn-y{background:linear-gradient(135deg,#ffe082,#f59e0b);color:#1c1105}
+  .btn-d{background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff}
+
+  .card{
+    background:var(--panel);border:1.5px solid var(--line);
+    border-radius:20px;padding:12px;margin-bottom:10px;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  }
+  .row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+  .row-head strong{color:var(--gold);font-size:.96rem}
+  .row-head span{font-size:.8rem;color:#fde68a;font-weight:700}
+
+  .games-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .game-tile{
+    background:rgba(0,0,0,.35);border:1.5px solid rgba(255,213,79,.25);
+    border-radius:15px;padding:8px 4px;text-align:center;color:#fffbeb;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  .game-tile.active{
+    border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,213,79,.35);
+    background:rgba(255,213,79,.12);
+  }
+  .game-ico{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    font-size:1.45rem;box-shadow:0 4px 12px rgba(0,0,0,.35);
+  }
+  .game-nm{font-size:.7rem;font-weight:800;line-height:1.15;color:#fff;white-space:normal}
+
+  .fruits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .fruit{
+    background:linear-gradient(180deg,#25160b,#140b05);
+    border:1.5px solid rgba(255,213,79,.32);border-radius:15px;
+    padding:9px 4px;text-align:center;color:#fffbeb;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+  }
+  .fruit.win{
+    border-color:#4ade80;
+    box-shadow:0 0 0 2px rgba(74,222,128,.55),0 0 14px rgba(74,222,128,.35);
+    background:linear-gradient(180deg,#15331f,#0d1f13);
+  }
+  .fruit .ico{font-size:1.55rem;line-height:1.1}
+  .fruit .nm{font-size:.76rem;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}
+  .fruit .mult{font-size:.72rem;color:#ffd54f;font-weight:800}
+  .fruit .bet{font-size:.74rem;color:#4ade80;font-weight:900;min-height:16px}
+
+  .controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px;align-items:center}
+  .chip{
+    background:#140b05;color:#fef3c7;border:1px solid rgba(255,213,79,.4);
+    padding:7px 10px;border-radius:10px;font-weight:800;font-size:.8rem;
+  }
+  .chip.active{background:linear-gradient(135deg,#ffe082,#f59e0b);color:#1c1105;border-color:#ffd54f}
+
+  .result-banner{
+    margin-top:10px;padding:9px 11px;border-radius:12px;
+    background:rgba(0,0,0,.42);border:1px solid rgba(255,213,79,.22);
+    font-size:.84rem;font-weight:700;color:#ffe082;
+  }
+  .ticker{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:8px}
+  .ticker span{
+    background:#120904;border:1px solid rgba(255,213,79,.3);
+    border-radius:999px;padding:4px 9px;font-size:.75rem;color:#fffbeb;white-space:nowrap;
+  }
+
+  .fab-bar{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:12px;
+    width:calc(100% - 24px);max-width:480px;
+    display:flex;justify-content:flex-end;gap:8px;z-index:998;
+  }
+  .fab{border-radius:999px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+
+  .modal-backdrop{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);
+    z-index:1100;padding:16px;align-items:center;justify-content:center;
+  }
+  .modal-backdrop.open{display:flex}
+  .history-modal{
+    width:100%;max-width:440px;max-height:82vh;
+    background:linear-gradient(180deg,#8b88f5,#6283f2);
+    border:2px solid var(--gold);border-radius:22px;padding:14px;
+    color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.7);
+    display:flex;flex-direction:column;
+  }
+  .history-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .history-top h2{margin:0;font-size:1rem;font-weight:900;color:#fff;white-space:nowrap}
+  .history-actions{display:flex;gap:6px;flex-shrink:0}
+  .history-scroll{overflow-y:auto;padding-right:2px;flex:1}
+  .round-card{
+    background:linear-gradient(180deg,#7a99f8,#567df0);
+    border-radius:16px;padding:10px 12px;margin-bottom:10px;
+    border:1px solid rgba(255,255,255,.28);
+  }
+  .round-head{display:flex;justify-content:space-between;font-weight:800;font-size:.88rem;margin-bottom:3px}
+  .round-win{font-size:.85rem;font-weight:800;margin-bottom:8px;color:#fef08a}
+  .cols{display:grid;grid-template-columns:1.25fr 1fr 1fr;font-size:.76rem;opacity:.92;margin-bottom:6px}
+  .cols span:last-child,.bet-row span:last-child{text-align:right}
+  .bet-row{
+    display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;
+    background:rgba(255,255,255,.18);border-radius:10px;
+    padding:6px 8px;margin-bottom:5px;font-weight:800;font-size:.8rem;
+  }
+  .empty{text-align:center;padding:24px 10px;font-size:.86rem;opacity:.95}
+
+  .chat-box{
+    display:none;position:fixed;right:12px;bottom:66px;
+    width:calc(100% - 24px);max-width:340px;
+    background:#1f1408;border:2px solid var(--gold);border-radius:16px;
+    padding:10px;z-index:1050;box-shadow:0 12px 30px rgba(0,0,0,.75);
+  }
+  .chat-box.open{display:block}
+  .chat-msgs{height:170px;overflow-y:auto;background:#120b04;border-radius:10px;padding:8px;font-size:.82rem;margin:8px 0}
+  .chat-row{display:flex;gap:6px}
+  .chat-row input{flex:1;background:#120b04;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="room-title">
+      <h1>MC King Boy • ID 47094059</h1>
+      <span class="badge" id="timerBadge">30s</span>
+    </div>
+    <div class="wallet">
+      <div class="balance" id="balanceText">500M</div>
+      <button class="btn-g" id="btnAdd500">+500M</button>
+      <button class="btn-n" id="btnReset500">Reset 500M</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row-head">
+      <strong>Trò chơi (11 game)</strong>
+      <span id="activeGameLabel">Fruit And Vege</span>
+    </div>
+    <div class="games-grid" id="gamesGrid"></div>
+  </div>
+
+  <div class="card">
+    <div class="row-head">
+      <strong id="boardTitle">GreedyLion 8 Cửa • Fruit And Vege</strong>
+      <span id="roundLabel">Vòng 1</span>
+    </div>
+    <div class="fruits" id="fruitGrid"></div>
+    <div class="controls" id="chipBar">
+      <button class="chip active" data-amt="10">10M</button>
+      <button class="chip" data-amt="50">50M</button>
+      <button class="chip" data-amt="100">100M</button>
+      <button class="chip" data-amt="500">500M</button>
+      <button class="btn-n" id="btnClearBet">Xóa cược</button>
+      <button class="btn-y" id="btnSpinNow">Quay ngay</button>
+    </div>
+    <div class="result-banner" id="resultBanner">Chạm cửa để đặt cược, hết 30s tự quay.</div>
+    <div class="ticker" id="fruitTicker"></div>
+  </div>
+</div>
+
+<div class="fab-bar">
+  <button class="btn-d fab" id="btnOpenHistory">📜 Hồ sơ</button>
+  <button class="btn-g fab" id="btnInvite">Mời bạn</button>
+  <button class="btn-y fab" id="btnChatToggle">💬 Chat</button>
+</div>
+
+<div class="modal-backdrop" id="historyModal" aria-hidden="true">
+  <div class="history-modal">
+    <div class="history-top">
+      <h2>Hồ sơ của tôi</h2>
+      <div class="history-actions">
+        <button class="btn-d" id="btnClearHistory">Xóa lịch sử</button>
+        <button class="btn-n" id="btnCloseHistory">Đóng</button>
+      </div>
+    </div>
+    <div class="history-scroll" id="historyList"></div>
+  </div>
+</div>
+
+<div class="chat-box" id="chatBox">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <strong style="color:#ffd54f;font-size:.88rem">Phòng Chat • 47094059</strong>
+    <button class="btn-n" id="btnChatClose" style="padding:4px 8px;font-size:.76rem">Đóng</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-row">
+    <input id="chatInput" placeholder="Nhập tin nhắn..." />
+    <button class="btn-y" id="btnChatSend">Gửi</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const ROOM_ID = "47094059";
+  const ROOM_URL = `https://phancan26372-hue.github.io/mckingboyroom/?room=${ROOM_ID}&from=MC_King_Boy`;
+  const STORAGE_KEY = "mckingboy_47094059_state_v4";
+  const CHAT_KEY = "mckingboy_47094059_chat_v4";
+
+  const GAMES = [
+    {id:"fruit_vege",name:"Fruit And Vege",ico:"🍓",bg:"linear-gradient(135deg,#fb923c,#ea580c)",mode:"fruit"},
+    {id:"speed_racing",name:"Speed Racing",ico:"🏎️",bg:"linear-gradient(135deg,#38bdf8,#1d4ed8)",mode:"doors"},
+    {id:"roulette",name:"Roulette",ico:"🎡",bg:"linear-gradient(135deg,#64748b,#334155)",mode:"doors"},
+    {id:"lucky777",name:"Lucky777",ico:"🎰",bg:"linear-gradient(135deg,#ef4444,#b91c1c)",mode:"doors"},
+    {id:"super_ace",name:"Super Ace",ico:"🃏",bg:"linear-gradient(135deg,#a855f7,#6d28d9)",mode:"doors"},
+    {id:"dragon_tiger",name:"DragonTiger",ico:"🐉",bg:"linear-gradient(135deg,#f97316,#dc2626)",mode:"doors"},
+    {id:"mahjong",name:"Mahjong",ico:"🀄",bg:"linear-gradient(135deg,#84cc16,#15803d)",mode:"doors"},
+    {id:"royal_fishing",name:"RoyalFishing",ico:"🐙",bg:"linear-gradient(135deg,#06b6d4,#0369a1)",mode:"doors"},
+    {id:"fortune_lucky",name:"FortuneLucky",ico:"🧧",bg:"linear-gradient(135deg,#f43f5e,#be123c)",mode:"doors"},
+    {id:"greedy_cat",name:"GreedyCat",ico:"🐱",bg:"linear-gradient(135deg,#fbbf24,#d97706)",mode:"doors"},
+    {id:"hero_chest",name:"HeroChest",ico:"🧰",bg:"linear-gradient(135deg,#f87171,#b45309)",mode:"doors"}
+  ];
+
+  const FRUITS = [
+    {id:"apple",name:"Táo",ico:"🍎",mult:5},
+    {id:"strawberry",name:"Dâu",ico:"🍓",mult:5},
+    {id:"orange",name:"Cam",ico:"🍊",mult:5},
+    {id:"grape",name:"Nho",ico:"🍇",mult:10},
+    {id:"watermelon",name:"Dưa Hấu",ico:"🍉",mult:15},
+    {id:"mango",name:"Xoài",ico:"🥭",mult:15},
+    {id:"banana",name:"Chuối",ico:"🍌",mult:25},
+    {id:"cherry",name:"Cherry",ico:"🍒",mult:45}
+  ];
+
+  const DOORS = [
+    {id:"d1",name:"Cửa 1",ico:"🔥",mult:2},
+    {id:"d2",name:"Cửa 2",ico:"💎",mult:3},
+    {id:"d3",name:"Cửa 3",ico:"👑",mult:5},
+    {id:"d4",name:"Cửa 4",ico:"⚡",mult:8},
+    {id:"d5",name:"Cửa 5",ico:"🍀",mult:10},
+    {id:"d6",name:"Cửa 6",ico:"🏆",mult:15},
+    {id:"d7",name:"Cửa 7",ico:"🚀",mult:25},
+    {id:"d8",name:"Cửa 8",ico:"💥",mult:45}
+  ];
+
+  const defaultState = () => ({
+    balance: 500,
+    round: 1,
+    seconds: 30,
+    chip: 10,
+    activeGame: "fruit_vege",
+    bets: {},
+    ticker: [],
+    history: []
+  });
+
+  let state = Object.assign(defaultState(), JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+  let lastWinId = null;
+
+  const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const currentGame = () => GAMES.find(g => g.id === state.activeGame) || GAMES[0];
+  const currentDoors = () => currentGame().mode === "fruit" ? FRUITS : DOORS;
+
+  const fmtTime = () => {
+    const d = new Date();
+    const p = n => String(n).padStart(2,"0");
+    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  };
+
+  function renderGames(){
+    const grid = document.getElementById("gamesGrid");
+    grid.innerHTML = "";
+    GAMES.forEach(g => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "game-tile" + (g.id === state.activeGame ? " active" : "");
+      btn.innerHTML = `<div class="game-ico" style="background:${g.bg}">${g.ico}</div><div class="game-nm">${g.name}</div>`;
+      btn.onclick = () => {
+        Object.values(state.bets).forEach(v => state.balance += v);
+        state.bets = {};
+        state.activeGame = g.id;
+        lastWinId = null;
+        save();
+        renderAll();
+      };
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderFruits(){
+    const doors = currentDoors();
+    const grid = document.getElementById("fruitGrid");
+    grid.innerHTML = "";
+    doors.forEach(f => {
+      const bet = state.bets[f.id] || 0;
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "fruit" + (lastWinId === f.id ? " win" : "");
+      el.innerHTML = `<div class="ico">${f.ico}</div><div class="nm">${f.name}</div><div class="mult">x${f.mult}</div><div class="bet">${bet ? bet+"M" : ""}</div>`;
+      el.onclick = () => {
+        if (state.balance < state.chip){
+          alert("Không đủ xu, bấm +500M để nạp thêm!");
+          return;
+        }
+        state.balance -= state.chip;
+        state.bets[f.id] = (state.bets[f.id] || 0) + state.chip;
+        save();
+        renderAll();
+      };
+      grid.appendChild(el);
+    });
+  }
+
+  function renderHistory(){
+    const box = document.getElementById("historyList");
+    if (!state.history.length){
+      box.innerHTML = `<div class="empty">Chưa có lịch sử vòng nào.</div>`;
+      return;
+    }
+    box.innerHTML = state.history.map(item => `
+      <div class="round-card">
+        <div class="round-head"><span>Vòng ${item.round} • ${item.gameName}</span><span>${item.time}</span></div>
+        <div class="round-win">Kết quả giải thưởng ${item.winIco} (${item.winName} x${item.mult})</div>
+        <div class="cols"><span>Lựa chọn của bạn</span><span>Đặt cược</span><span>Phần thưởng</span></div>
+        ${item.rows.length ? item.rows.map(r => `
+          <div class="bet-row">
+            <span>${r.ico} ${r.name}</span>
+            <span>🪙 ${r.bet}M</span>
+            <span>🪙 ${r.reward}M</span>
+          </div>
+        `).join("") : `<div class="bet-row"><span>Không đặt cược</span><span>0M</span><span>0M</span></div>`}
+      </div>
+    `).join("");
+  }
+
+  function renderAll(){
+    const game = currentGame();
+    document.getElementById("balanceText").textContent = `${state.balance}M`;
+    document.getElementById("timerBadge").textContent = `${state.seconds}s`;
+    document.getElementById("roundLabel").textContent = `Vòng ${state.round}`;
+    document.getElementById("activeGameLabel").textContent = game.name;
+    document.getElementById("boardTitle").textContent =
+      game.mode === "fruit" ? `GreedyLion 8 Cửa • ${game.name}` : `${game.name} • 8 Cửa`;
+    document.getElementById("fruitTicker").innerHTML = state.ticker.map(t => `<span>${t}</span>`).join("");
+    renderGames();
+    renderFruits();
+    renderHistory();
+  }
+
+  function spinRound(){
+    const game = currentGame();
+    const doors = currentDoors();
+    const win = doors[Math.floor(Math.random() * doors.length)];
+    lastWinId = win.id;
+    const rows = [];
+    let totalReward = 0;
+
+    doors.forEach(f => {
+      const bet = state.bets[f.id] || 0;
+      if (bet > 0){
+        const reward = f.id === win.id ? bet * f.mult : 0;
+        totalReward += reward;
+        rows.push({ico:f.ico, name:f.name, bet, reward});
+      }
+    });
+
+    state.balance += totalReward;
+    state.history.unshift({
+      round: state.round,
+      gameName: game.name,
+      time: fmtTime(),
+      winIco: win.ico,
+      winName: win.name,
+      mult: win.mult,
+      rows
+    });
+    state.history = state.history.slice(0, 40);
+    state.ticker.unshift(`${win.ico} #${state.round}`);
+    state.ticker = state.ticker.slice(0, 14);
+    state.bets = {};
+    state.round += 1;
+    state.seconds = 30;
+    save();
+    document.getElementById("resultBanner").textContent =
+      `${game.name} Vòng ${state.round - 1} ra ${win.ico} ${win.name} (x${win.mult}) • Thưởng: ${totalReward}M`;
+    renderAll();
+  }
+
+  const historyModal = document.getElementById("historyModal");
+  document.getElementById("btnOpenHistory").onclick = () => { renderHistory(); historyModal.classList.add("open"); };
+  document.getElementById("btnCloseHistory").onclick = () => historyModal.classList.remove("open");
+  historyModal.addEventListener("click", e => { if (e.target === historyModal) historyModal.classList.remove("open"); });
+  document.getElementById("btnClearHistory").onclick = () => { state.history = []; save(); renderHistory(); };
+
+  document.getElementById("btnAdd500").onclick = () => { state.balance += 500; save(); renderAll(); };
+  document.getElementById("btnReset500").onclick = () => { state.balance = 500; state.bets = {}; save(); renderAll(); };
+  document.getElementById("btnClearBet").onclick = () => {
+    Object.values(state.bets).forEach(v => state.balance += v);
+    state.bets = {};
+    save();
+    renderAll();
+  };
+  document.getElementById("btnSpinNow").onclick = spinRound;
+
+  document.querySelectorAll("#chipBar .chip").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll("#chipBar .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.chip = Number(btn.dataset.amt);
+      save();
+    };
+  });
+
+  document.getElementById("btnInvite").onclick = async () => {
+    try { await navigator.clipboard.writeText(ROOM_URL); alert("Đã copy link mời:\n" + ROOM_URL); }
+    catch (_) { prompt("Copy link mời gửi bạn bè:", ROOM_URL); }
+  };
+
+  const chatBox = document.getElementById("chatBox");
+  const chatMsgs = document.getElementById("chatMsgs");
+  const chatInput = document.getElementById("chatInput");
+  let chats = JSON.parse(localStorage.getItem(CHAT_KEY) || "[]");
+  const renderChat = () => {
+    chatMsgs.innerHTML = `<div style="color:#ffe082;margin-bottom:4px">Hệ thống: Phòng ${ROOM_ID} sẵn sàng.</div>` +
+      chats.map(c => `<div style="margin-bottom:4px"><b style="color:#4ade80">${c.name}:</b> ${c.text}</div>`).join("");
+    chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  };
+  const sendChat = () => {
+    const t = chatInput.value.trim();
+    if (!t) return;
+    chats.push({name:"MC King Boy", text:t});
+    chats = chats.slice(-40);
+    localStorage.setItem(CHAT_KEY, JSON.stringify(chats));
+    chatInput.value = "";
+    renderChat();
+  };
+  document.getElementById("btnChatToggle").onclick = () => chatBox.classList.toggle("open");
+  document.getElementById("btnChatClose").onclick = () => chatBox.classList.remove("open");
+  document.getElementById("btnChatSend").onclick = sendChat;
+  chatInput.addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
+
+  setInterval(() => {
+    state.seconds -= 1;
+    if (state.seconds <= 0) spinRound();
+    else {
+      document.getElementById("timerBadge").textContent = `${state.seconds}s`;
+      save();
+    }
+  }, 1000);
+
+  renderAll();
+  renderChat();
+})();
+</script>
+</body>
+</html>
