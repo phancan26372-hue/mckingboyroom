@@ -524,7 +524,140 @@
     document.getElementById("btnGo").addEventListener("click", () => { state.balance += 500000; saveRoomState(); renderWallet(); logMsg("Nhận quà +500.000."); });
     document.getElementById("chatForm").addEventListener("submit", (e) => { e.preventDefault(); const i = document.getElementById("chatInput"); if (i.value.trim()) { logMsg(`${state.hostName}: ${i.value.trim()}`); i.value = ""; } });
 
-    loadRoomState(); renderProfile(); renderWallet(); renderTimer(); renderSeats(); renderArcade();
+   const ROOM_GAME_CATALOG = [
+  { id: "greedy_lion", cat: "greedy", name: "GreedyLion", badge: "8 Cửa", slots: [
+    { id: "meat", name: "Thịt", icon: "🥩", mult: 5 }, { id: "bone", name: "Xương", icon: "🦴", mult: 5 },
+    { id: "drum", name: "Trống", icon: "🥁", mult: 5 }, { id: "bell", name: "Chuông", icon: "🔔", mult: 5 },
+    { id: "lantern", name: "Đèn lồng", icon: "🏮", mult: 10 }, { id: "coin", name: "Kim tiền", icon: "🪙", mult: 15 },
+    { id: "crown", name: "Vương miện", icon: "👑", mult: 25 }, { id: "lion", name: "Sư tử", icon: "🦁", mult: 45 }
+  ]},
+  { id: "luck_77", cat: "slots", name: "Luck77", badge: "8 Cửa", slots: [
+    { id: "cherry", name: "Cherry", icon: "🍒", mult: 5 }, { id: "lemon", name: "Chanh", icon: "🍋", mult: 5 },
+    { id: "plum", name: "Mận", icon: "🍑", mult: 5 }, { id: "orange", name: "Cam", icon: "🍊", mult: 5 },
+    { id: "bell", name: "Chuông", icon: "🔔", mult: 10 }, { id: "bar", name: "BAR", icon: "🟨", mult: 15 },
+    { id: "diamond", name: "Kim cương", icon: "💎", mult: 25 }, { id: "seven", name: "777", icon: "🎰", mult: 45 }
+  ]},
+  { id: "magic_card", cat: "party", name: "Magic Card", badge: "8 Cửa", slots: [
+    { id: "c1", name: "Bài 1", icon: "🃏", mult: 5 }, { id: "c2", name: "Bài 2", icon: "🂡", mult: 5 },
+    { id: "c3", name: "Bài 3", icon: "🂱", mult: 5 }, { id: "c4", name: "Bài 4", icon: "🃁", mult: 5 },
+    { id: "wand", name: "Đũa phép", icon: "🪄", mult: 10 }, { id: "star", name: "Sao", icon: "✨", mult: 15 },
+    { id: "hat", name: "Mũ ảo thuật", icon: "🎩", mult: 25 }, { id: "queen", name: "Nữ hoàng", icon: "👸", mult: 45 }
+  ]},
+  { id: "tarot", cat: "party", name: "Tarot", badge: "8 Cửa", slots: [
+    { id: "sun", name: "Mặt trời", icon: "☀️", mult: 5 }, { id: "moon", name: "Mặt trăng", icon: "🌙", mult: 5 },
+    { id: "eye", name: "Con mắt", icon: "👁️", mult: 5 }, { id: "book", name: "Sách", icon: "📖", mult: 5 },
+    { id: "candle", name: "Nến", icon: "🕯️", mult: 10 }, { id: "crystal", name: "Pha lê", icon: "🔮", mult: 15 },
+    { id: "chest", name: "Rương", icon: "🧰", mult: 25 }, { id: "fate", name: "Định mệnh", icon: "🎴", mult: 45 }
+  ]},
+  { id: "space_party", cat: "greedy", name: "SpaceParty", badge: "8 Cửa", slots: [
+    { id: "ufo", name: "UFO", icon: "🛸", mult: 5 }, { id: "alien", name: "Người sao Hỏa", icon: "👾", mult: 5 },
+    { id: "sat", name: "Vệ tinh", icon: "🛰️", mult: 5 }, { id: "comet", name: "Sao chổi", icon: "☄️", mult: 5 },
+    { id: "planet", name: "Hành tinh", icon: "🪐", mult: 10 }, { id: "astronaut", name: "Phi hành", icon: "👨‍🚀", mult: 15 },
+    { id: "rocket", name: "Tên lửa", icon: "🚀", mult: 25 }, { id: "galaxy", name: "Thiên hà", icon: "🌌", mult: 45 }
+  ]},
+  { id: "fruit_77", cat: "slots", name: "Fruit77", badge: "8 Cửa", slots: [
+    { id: "strawberry", name: "Dâu", icon: "🍓", mult: 5 }, { id: "kiwi", name: "Kiwi", icon: "🥝", mult: 5 },
+    { id: "peach", name: "Đào", icon: "🍑", mult: 5 }, { id: "pear", name: "Lê", icon: "🍐", mult: 5 },
+    { id: "melon", name: "Dưa lưới", icon: "🍈", mult: 10 }, { id: "watermelon", name: "Dưa hấu", icon: "🍉", mult: 15 },
+    { id: "grape", name: "Nho", icon: "🍇", mult: 25 }, { id: "lucky7", name: "77", icon: "🔢", mult: 45 }
+  ]},
+  { id: "delicious", cat: "greedy", name: "Delicious", badge: "8 Cửa", slots: [
+    { id: "fries", name: "Khoai", icon: "🍟", mult: 5 }, { id: "taco", name: "Taco", icon: "🌮", mult: 5 },
+    { id: "hotdog", name: "Xúc xích", icon: "🌭", mult: 5 }, { id: "donut", name: "Bánh", icon: "🍩", mult: 5 },
+    { id: "burger", name: "Burger", icon: "🍔", mult: 10 }, { id: "pizza", name: "Pizza", icon: "🍕", mult: 15 },
+    { id: "sushi", name: "Sushi", icon: "🍣", mult: 25 }, { id: "feast", name: "Đại tiệc", icon: "🍽️", mult: 45 }
+  ]},
+  { id: "greedy_star", cat: "greedy", name: "GreedyStar", badge: "8 Cửa", slots: [
+    { id: "s1", name: "Sao 1", icon: "⭐", mult: 5 }, { id: "s2", name: "Sao 2", icon: "🌠", mult: 5 },
+    { id: "s3", name: "Sao 3", icon: "💫", mult: 5 }, { id: "s4", name: "Sao 4", icon: "⚡", mult: 5 },
+    { id: "medal", name: "Huy chương", icon: "🏅", mult: 10 }, { id: "crown", name: "Vương miện", icon: "👑", mult: 15 },
+    { id: "trophy", name: "Cúp", icon: "🏆", mult: 25 }, { id: "kingstar", name: "Siêu sao", icon: "🌟", mult: 45 }
+  ]},
+  { id: "greedy_baby", cat: "greedy", name: "greedyBaby", badge: "8 Cửa", slots: [
+    { id: "lime", name: "Chanh xanh", icon: "🍈", mult: 5 }, { id: "apple", name: "Táo", icon: "🍏", mult: 5 },
+    { id: "mango", name: "Xoài", icon: "🥭", mult: 5 }, { id: "fig", name: "Sung", icon: "🫐", mult: 5 },
+    { id: "pineapple", name: "Thơm", icon: "🍍", mult: 10 }, { id: "watermelon", name: "Dưa hấu", icon: "🍉", mult: 15 },
+    { id: "grape", name: "Nho", icon: "🍇", mult: 25 }, { id: "baby", name: "Baby Gold", icon: "🧸", mult: 45 }
+  ]},
+  { id: "fruit_party", cat: "greedy", name: "FruitParty", badge: "8 Cửa", slots: [
+    { id: "corn", name: "Bắp", icon: "🌽", mult: 5 }, { id: "cabbage", name: "Bắp cải", icon: "🥬", mult: 5 },
+    { id: "carrot", name: "Cà rốt", icon: "🥕", mult: 5 }, { id: "eggplant", name: "Cà tím", icon: "🍆", mult: 5 },
+    { id: "apple", name: "Táo", icon: "🍏", mult: 10 }, { id: "watermelon", name: "Dưa hấu", icon: "🍉", mult: 15 },
+    { id: "pineapple", name: "Thơm", icon: "🍍", mult: 25 }, { id: "grape", name: "Nho", icon: "🍇", mult: 45 }
+  ]},
+  { id: "bounty_racing", cat: "party", name: "Bounty Racing", badge: "8 Cửa", slots: [
+    { id: "flag", name: "Cờ", icon: "🚩", mult: 5 }, { id: "wheel", name: "Vô lăng", icon: "🛞", mult: 5 },
+    { id: "tire", name: "Lốp", icon: "⚫", mult: 5 }, { id: "fuel", name: "Xăng", icon: "⛽", mult: 5 },
+    { id: "light", name: "Đèn", icon: "🚨", mult: 10 }, { id: "car", name: "Xe đua", icon: "🏎️", mult: 15 },
+    { id: "nitro", name: "Nitro", icon: "🔥", mult: 25 }, { id: "champ", name: "Vô địch", icon: "🏁", mult: 45 }
+  ]},
+  { id: "greedy", cat: "greedy", name: "Greedy", badge: "8 Cửa", slots: [
+    { id: "corn", name: "Bắp", icon: "🌽", mult: 5 }, { id: "tomato", name: "Cà chua", icon: "🍅", mult: 5 },
+    { id: "drumstick", name: "Đùi gà", icon: "🍗", mult: 5 }, { id: "mushroom", name: "Nấm", icon: "🍄", mult: 5 },
+    { id: "fish", name: "Cá", icon: "🐟", mult: 10 }, { id: "crab", name: "Cua", icon: "🦀", mult: 15 },
+    { id: "steak", name: "Thịt", icon: "🥩", mult: 25 }, { id: "gold", name: "Vàng", icon: "🪙", mult: 45 }
+  ]},
+  { id: "hide_or_seek", cat: "party", name: "Hide or Seek", badge: "8 Cửa", slots: [
+    { id: "door", name: "Cửa", icon: "🚪", mult: 5 }, { id: "key", name: "Chìa khóa", icon: "🗝️", mult: 5 },
+    { id: "shoe", name: "Dấu chân", icon: "👟", mult: 5 }, { id: "bag", name: "Túi", icon: "🎒", mult: 5 },
+    { id: "torch", name: "Đèn pin", icon: "🔦", mult: 10 }, { id: "cop", name: "Cảnh sát", icon: "👮", mult: 15 },
+    { id: "thief", name: "Đạo chích", icon: "🥷", mult: 25 }, { id: "loot", name: "Kho báu", icon: "💰", mult: 45 }
+  ]},
+  { id: "treasure_chest", cat: "slots", name: "Treasure Chest", badge: "8 Cửa", slots: [
+    { id: "coin", name: "Xu", icon: "🪙", mult: 5 }, { id: "ring", name: "Nhẫn", icon: "💍", mult: 5 },
+    { id: "pearl", name: "Ngọc trai", icon: "🦪", mult: 5 }, { id: "map", name: "Bản đồ", icon: "🗺️", mult: 5 },
+    { id: "ruby", name: "Hồng ngọc", icon: "♦️", mult: 10 }, { id: "crown", name: "Vương miện", icon: "👑", mult: 15 },
+    { id: "diamond", name: "Kim cương", icon: "💎", mult: 25 }, { id: "chest", name: "Rương vàng", icon: "📦", mult: 45 }
+  ]},
+  { id: "roulette", cat: "party", name: "ROULETTE", badge: "8 Cửa", slots: [
+    { id: "red", name: "Đỏ", icon: "🔴", mult: 5 }, { id: "black", name: "Đen", icon: "⚫", mult: 5 },
+    { id: "even", name: "Chẵn", icon: "2️⃣", mult: 5 }, { id: "odd", name: "Lẻ", icon: "1️⃣", mult: 5 },
+    { id: "row", name: "Hàng", icon: "↔️", mult: 10 }, { id: "col", name: "Cột", icon: "↕️", mult: 15 },
+    { id: "zero", name: "0", icon: "🟢", mult: 25 }, { id: "wheel", name: "Vòng quay", icon: "🎡", mult: 45 }
+  ]},
+  { id: "football_league", cat: "party", name: "FOOTBALL LEAGUE", badge: "8 Cửa", slots: [
+    { id: "whistle", name: "Còi", icon: "🪈", mult: 5 }, { id: "card", name: "Thẻ", icon: "🟨", mult: 5 },
+    { id: "glove", name: "Găng", icon: "🧤", mult: 5 }, { id: "boot", name: "Giày", icon: "👟", mult: 5 },
+    { id: "ball", name: "Bóng", icon: "⚽", mult: 10 }, { id: "goal", name: "Khung thành", icon: "🥅", mult: 15 },
+    { id: "stadium", name: "Sân vận động", icon: "🏟️", mult: 25 }, { id: "cup", name: "Cúp", icon: "🏆", mult: 45 }
+  ]},
+  { id: "lucky_bag", cat: "slots", name: "luckyBag", badge: "8 Cửa", slots: [
+    { id: "redenv", name: "Bao đỏ", icon: "🧧", mult: 5 }, { id: "knot", name: "Dây may", icon: "🪢", mult: 5 },
+    { id: "fan", name: "Quạt", icon: "🪭", mult: 5 }, { id: "tea", name: "Trà", icon: "🍵", mult: 5 },
+    { id: "ingot", name: "Thỏi vàng", icon: "🥇", mult: 10 }, { id: "jade", name: "Ngọc bích", icon: "🟩", mult: 15 },
+    { id: "bag", name: "Túi phúc", icon: "🛍️", mult: 25 }, { id: "god", name: "Thần tài", icon: "🧧", mult: 45 }
+  ]},
+  { id: "turntable", cat: "slots", name: "Turntable", badge: "8 Cửa", slots: [
+    { id: "n1", name: "Ô 1", icon: "🎯", mult: 5 }, { id: "n2", name: "Ô 2", icon: "🎲", mult: 5 },
+    { id: "n3", name: "Ô 3", icon: "🎪", mult: 5 }, { id: "n4", name: "Ô 4", icon: "🎨", mult: 5 },
+    { id: "n5", name: "Ô 5", icon: "🎟️", mult: 10 }, { id: "n6", name: "Ô 6", icon: "🎁", mult: 15 },
+    { id: "n7", name: "Ô 7", icon: "💎", mult: 25 }, { id: "n8", name: "Ô 8", icon: "🎰", mult: 45 }
+  ]}
+];
+
+function recordRoundResult(gameId, winner) {
+  if (!state.resultsByGame) state.resultsByGame = {};
+  if (!state.resultsByGame[gameId]) state.resultsByGame[gameId] = [];
+  state.resultsByGame[gameId].unshift({ icon: winner.icon, name: winner.name, mult: winner.mult });
+  state.resultsByGame[gameId] = state.resultsByGame[gameId].slice(0, 8);
+}
+
+function renderResultStrip() {
+  const strip = document.getElementById("resultStrip");
+  if (!strip) return;
+  const list = (state.resultsByGame && state.resultsByGame[state.currentGameId]) || [];
+  if (!list.length) {
+    strip.innerHTML = '<span style="opacity:.65;font-size:12px;">Chưa có kết quả</span>';
+    return;
+  }
+  strip.innerHTML = list.map((item, idx) => `
+    <div class="result-item ${idx === 0 ? "is-new" : ""}" title="${item.name} x${item.mult}">
+      <span>${item.icon}</span>
+      ${idx === 0 ? '<small class="new-tag">New</small>' : ""}
+    </div>
+  `).join("");
+}
+ loadRoomState(); renderProfile(); renderWallet(); renderTimer(); renderSeats(); renderArcade();
   </script>
 </body>
 </html>
