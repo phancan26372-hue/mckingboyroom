@@ -5,508 +5,300 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MC King Boy • Haza Room</title>
   <style>
-    :root {
-      --bg: #0b0d13;
-      --panel: #141822;
-      --gold: #f5c451;
-      --green: #22c55e;
-      --orange: #f97316;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :root { --gold:#f5c451; --green:#22c55e; --orange:#f97316; --text:#f8fafc; --muted:#cbd5e1; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body { margin:0; min-height:100vh; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text); overflow-x:hidden; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1f2436 0%, var(--bg) 65%);
-      color: var(--text);
-      padding-bottom: 78px;
+      background: linear-gradient(180deg,rgba(16,12,24,.58) 0%,rgba(16,12,24,.42) 48%,rgba(12,10,18,.84) 100%),
+                  radial-gradient(circle at 50% 18%,#6d28d9 0%,#2a1838 46%,#0d0e16 100%);
+      padding-bottom:74px;
     }
-    .topbar {
-      display: flex; align-items: center; gap: 10px;
-      padding: 12px 14px; background: rgba(15,18,28,0.92);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      position: sticky; top: 0; z-index: 20;
-    }
-    .topbar-title { font-weight: 800; font-size: 15px; }
-    .room-head { padding: 12px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-    .avatar-box { display: flex; gap: 10px; align-items: center; }
-    .avatar {
-      width: 54px; height: 54px; border-radius: 50%;
-      background: linear-gradient(135deg, #f5c451, #b45309);
-      display: grid; place-items: center; font-size: 26px; border: 2px solid var(--gold);
-    }
-    .badge-row { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; align-items: center; }
-    .pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: #262b3d; color: #cbd5e1; }
-    .pill.king { background: #f59e0b; color: #111827; }
-    .pill.svip { background: #7c3aed; color: #fff; }
-    .pill.wallet-pill {
-      font-size: 11px; padding: 4px 9px; border-radius: 999px;
-      background: rgba(245, 196, 81, 0.14); border: 1px solid rgba(245, 196, 81, 0.45);
-      color: var(--gold); transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .wallet-pop {
-      transform: scale(1.08);
-      box-shadow: 0 0 18px rgba(34, 197, 94, 0.9);
-      border-color: var(--green) !important;
-      color: #86efac !important;
-    }
-    .head-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .btn-small {
-      background: #22283a; color: var(--text); border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 10px; padding: 7px 11px; font-weight: 700; font-size: 12px; cursor: pointer;
-    }
-    .btn-gift { background: #0f766e; border-color: #2dd4bf; color: #fff; }
-    .btn-rocket { background: linear-gradient(90deg, #0284c7, #2563eb); border-color: #7dd3fc; color: #fff; }
-    .btn-profile { background: #6d28d9; border-color: #a78bfa; color: #fff; }
-    .btn-topup { background: #14532d; border-color: #22c55e; color: #dcfce7; }
+    .top-room { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px 6px; position:sticky; top:0; z-index:20; background:linear-gradient(180deg,rgba(12,12,20,.82),rgba(12,12,20,0)); }
+    .room-left { display:flex; align-items:center; gap:8px; min-width:0; }
+    .room-ava { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,#f5c451,#b45309); border:1.5px solid var(--gold); display:grid; place-items:center; font-size:20px; }
+    .room-name { font-size:13px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .room-sub { display:flex; align-items:center; gap:5px; font-size:10px; color:#e2e8f0; margin-top:2px; flex-wrap:wrap; }
+    .lv-badge { background:linear-gradient(90deg,#7c3aed,#ec4899); padding:1px 6px; border-radius:999px; font-weight:800; }
+    .wallet-chip { background:rgba(15,23,42,.75); border:1px solid rgba(245,196,81,.55); color:var(--gold); padding:2px 8px; border-radius:999px; font-size:10px; font-weight:900; cursor:pointer; }
+    .room-right { display:flex; gap:6px; }
+    .icon-btn { width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,.2); background:rgba(15,23,42,.65); color:#fff; font-size:13px; display:grid; place-items:center; cursor:pointer; }
 
-    .coin-toast {
-      position: fixed; top: 64px; right: 14px; z-index: 99;
-      background: #14532d; border: 1px solid var(--green); color: #bbf7d0;
-      padding: 8px 14px; border-radius: 999px; font-weight: 900; font-size: 13px;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.5);
-      opacity: 0; transform: translateY(-8px); pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .coin-toast.show { opacity: 1; transform: translateY(0); }
+    .host-seat { display:flex; flex-direction:column; align-items:center; margin:4px auto 8px; }
+    .host-ring { width:78px; height:78px; border-radius:50%; padding:3px; background:conic-gradient(#fde047,#ef4444,#a855f7,#38bdf8,#fde047); }
+    .host-inner { width:100%; height:100%; border-radius:50%; background:#1e1b2e; display:grid; place-items:center; font-size:36px; border:2px solid #14111f; }
+    .seat-label { font-size:11px; font-weight:800; margin-top:4px; }
+    .mics-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:0 14px 10px; text-align:center; }
+    .seat-circle { width:52px; height:52px; margin:0 auto; border-radius:50%; background:rgba(30,32,48,.55); border:1px solid rgba(255,255,255,.18); display:grid; place-items:center; font-size:18px; }
 
-    #giftCanvas3D {
-      position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: 92; pointer-events: none;
-    }
-    .gift-banner {
-      position: fixed; top: 66px; left: 50%; transform: translate(-50%, -18px);
-      z-index: 96; pointer-events: none; opacity: 0;
-      background: linear-gradient(90deg, rgba(15,23,42,0.96), rgba(109,40,217,0.96), rgba(217,119,6,0.96));
-      border: 1.5px solid #fde047; color: #fff;
-      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 900;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.6); white-space: nowrap;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-    .gift-banner.show { opacity: 1; transform: translate(-50%, 0); }
-    .gift-3d-badge {
-      position: fixed; left: 50%; top: 52%; transform: translate(-50%, -50%) scale(0.7);
-      z-index: 94; pointer-events: none; opacity: 0;
-      perspective: 700px; text-align: center;
-      transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.1);
-    }
-    .gift-3d-badge.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    .gift-3d-card {
-      padding: 14px 22px; border-radius: 22px;
-      background: radial-gradient(circle at top, rgba(255,255,255,0.22), rgba(15,23,42,0.86));
-      border: 1.5px solid rgba(253,224,71,0.85);
-      box-shadow: 0 18px 45px rgba(0,0,0,0.65), 0 0 28px rgba(56,189,248,0.45);
-      transform: rotateX(12deg) rotateY(-10deg);
-    }
-    .gift-3d-card .ico { font-size: 72px; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.55)); }
-    .gift-3d-card .nm { font-size: 15px; font-weight: 900; color: #fef08a; margin-top: 4px; }
+    .room-mid { display:grid; grid-template-columns:1fr 78px; gap:8px; padding:4px 12px 10px; align-items:end; min-height:250px; }
+    .chat-tabs { display:flex; gap:14px; font-size:13px; font-weight:800; color:rgba(255,255,255,.65); margin-bottom:8px; }
+    .chat-tabs .active { color:#fff; text-decoration:underline; text-underline-offset:4px; }
+    .chat-stream { display:flex; flex-direction:column; gap:6px; max-height:230px; overflow-y:auto; }
+    .chat-bubble { padding:6px 10px; border-radius:14px; background:rgba(15,23,42,.55); border:1px solid rgba(255,255,255,.08); font-size:12px; }
+    .chat-bubble .who { color:#fde047; font-weight:800; margin-right:4px; }
 
-    .rocket-launch-stage {
-      position: fixed; inset: 0; z-index: 95; pointer-events: none;
-      display: none; align-items: center; justify-content: center; overflow: hidden;
-      background: radial-gradient(circle at 50% 65%, rgba(56,189,248,0.26), rgba(9,13,26,0.55) 65%, transparent);
-    }
-    .rocket-launch-stage.active { display: flex; }
-    .rl-ship {
-      position: relative; display: flex; flex-direction: column; align-items: center;
-      animation: rocketFlyScreen 1.95s cubic-bezier(0.22, 0.9, 0.25, 1) forwards;
-    }
-    .rl-ship .ico {
-      font-size: 108px;
-      transform: rotate(-45deg);
-      filter: drop-shadow(0 0 28px rgba(56,189,248,0.95)) drop-shadow(0 0 55px rgba(251,146,60,0.85));
-    }
-    .rl-flame {
-      width: 34px; height: 130px; margin-top: -14px; border-radius: 999px;
-      background: linear-gradient(180deg, #fef08a 0%, #f97316 48%, #ef4444 82%, transparent 100%);
-      filter: blur(2px);
-      animation: flameFlicker 0.14s infinite alternate;
-    }
-    .rl-tag {
-      margin-top: 10px; padding: 6px 16px; border-radius: 999px;
-      background: rgba(15,23,42,0.92); border: 1.5px solid #fde047;
-      color: #fef08a; font-size: 15px; font-weight: 900; white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
-    }
+    .float-widgets { display:flex; flex-direction:column; gap:10px; align-items:center; }
+    .float-card { width:74px; border-radius:14px; padding:6px 4px; text-align:center; cursor:pointer; background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(15,23,42,.8)); border:1.5px solid rgba(253,224,71,.7); color:#fff; }
+    .float-card .ico { font-size:28px; }
+    .float-card .t1 { font-size:10px; font-weight:900; color:#fef08a; margin-top:2px; }
+    .float-card .t2 { font-size:9px; }
+
+    .dock { position:fixed; left:0; right:0; bottom:0; z-index:30; display:flex; align-items:center; gap:8px; padding:8px 12px; background:linear-gradient(180deg,rgba(12,12,20,.2),rgba(10,12,20,.94) 35%); }
+    .dock-input { flex:1; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:9px 14px; color:#fff; font-size:13px; outline:none; }
+    .dock-btn { width:40px; height:40px; border-radius:50%; border:none; cursor:pointer; display:grid; place-items:center; font-size:18px; }
+    .dock-btn.send { width:auto; padding:0 12px; border-radius:999px; background:#2563eb; color:#fff; font-size:12px; font-weight:800; }
+    .dock-btn.gift { background:linear-gradient(135deg,#ec4899,#8b5cf6); color:#fff; }
+    .dock-btn.apps { background:rgba(15,23,42,.9); color:#fde047; border:1.5px solid rgba(253,224,71,.65); }
+
+    .drawer-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.62); display:none; align-items:flex-end; z-index:45; }
+    .drawer-backdrop.open { display:flex; }
+    .drawer-sheet { width:100%; max-width:520px; margin:0 auto; background:linear-gradient(180deg,#1a2034,#0f1320); border-top:2px solid var(--gold); border-radius:24px 24px 0 0; padding:10px 14px 20px; }
+    .drawer-handle { width:44px; height:5px; border-radius:999px; background:rgba(255,255,255,.35); margin:0 auto 10px; cursor:pointer; }
+    .drawer-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+    .drawer-tools { display:flex; gap:6px; flex-wrap:wrap; }
+    .chip-btn { background:#22293e; color:#fff; border:1px solid rgba(255,255,255,.16); border-radius:10px; padding:5px 10px; font-size:11px; font-weight:800; cursor:pointer; }
+    .chip-btn.green { background:#14532d; border-color:var(--green); color:#bbf7d0; }
+    .chip-btn.blue { background:#1d4ed8; border-color:#93c5fd; }
+    .games-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .game-tile { background:#141928; border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:8px 5px; text-align:center; cursor:pointer; color:#fff; }
+    .game-tile .ico { font-size:24px; }
+    .game-tile .nm { font-size:10px; font-weight:800; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .game-tile .tm { font-size:9px; color:var(--gold); font-weight:700; margin-top:2px; }
+
+    .round-strip-box { margin-top:10px; background:rgba(9,13,24,.85); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:8px 10px; }
+    .round-strip-head { display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:var(--gold); margin-bottom:6px; }
+    .round-strip { display:flex; gap:6px; overflow-x:auto; }
+    .round-pill { flex-shrink:0; background:#1a2238; border:1px solid rgba(253,224,71,.35); border-radius:999px; padding:4px 9px; font-size:11px; font-weight:800; white-space:nowrap; }
+
+    .coin-toast { position:fixed; top:58px; right:12px; z-index:99; background:#14532d; border:1px solid var(--green); color:#bbf7d0; padding:7px 13px; border-radius:999px; font-weight:900; font-size:12px; opacity:0; transform:translateY(-8px); pointer-events:none; transition:.2s; }
+    .coin-toast.show { opacity:1; transform:translateY(0); }
+    #giftCanvas3D { position:fixed; inset:0; width:100%; height:100%; z-index:92; pointer-events:none; }
+    .gift-banner { position:fixed; top:60px; left:50%; transform:translate(-50%,-18px); z-index:96; pointer-events:none; opacity:0; background:linear-gradient(90deg,rgba(15,23,42,.96),rgba(109,40,217,.96),rgba(217,119,6,.96)); border:1.5px solid #fde047; color:#fff; padding:8px 16px; border-radius:999px; font-size:12px; font-weight:900; white-space:nowrap; transition:.22s; }
+    .gift-banner.show { opacity:1; transform:translate(-50%,0); }
+
+    .rocket-launch-stage { position:fixed; inset:0; z-index:95; pointer-events:none; display:none; align-items:center; justify-content:center; overflow:hidden; background:radial-gradient(circle at 50% 65%,rgba(56,189,248,.28),rgba(9,13,26,.55) 65%,transparent); }
+    .rocket-launch-stage.active { display:flex; }
+    .rl-ship { display:flex; flex-direction:column; align-items:center; animation:rocketFlyScreen 1.95s cubic-bezier(.22,.9,.25,1) forwards; }
+    .rl-ship .ico { font-size:106px; transform:rotate(-45deg); filter:drop-shadow(0 0 28px rgba(56,189,248,.95)); }
+    .rl-flame { width:32px; height:120px; margin-top:-12px; border-radius:999px; background:linear-gradient(180deg,#fef08a,#f97316 50%,#ef4444 82%,transparent); }
+    .rl-tag { margin-top:8px; padding:6px 16px; border-radius:999px; background:rgba(15,23,42,.92); border:1.5px solid #fde047; color:#fef08a; font-size:14px; font-weight:900; }
     @keyframes rocketFlyScreen {
-      0% { opacity: 0; transform: translateY(72vh) scale(0.75); }
-      18% { opacity: 1; transform: translateY(22vh) scale(1.12); }
-      55% { opacity: 1; transform: translateY(-6vh) scale(1.22); }
-      100% { opacity: 0; transform: translateY(-88vh) scale(0.95); }
-    }
-    @keyframes flameFlicker {
-      from { transform: scaleY(0.85) scaleX(0.92); }
-      to { transform: scaleY(1.18) scaleX(1.08); }
+      0%{opacity:0;transform:translateY(72vh) scale(.75)} 20%{opacity:1;transform:translateY(20vh) scale(1.12)}
+      55%{opacity:1;transform:translateY(-6vh) scale(1.22)} 100%{opacity:0;transform:translateY(-88vh) scale(.95)}
     }
 
-    .mics {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
-      padding: 6px 14px 12px; text-align: center;
-    }
-    .mic-circle {
-      width: 48px; height: 48px; margin: 0 auto 4px; border-radius: 50%;
-      background: #171b26; border: 1px solid rgba(255,255,255,0.14);
-      display: grid; place-items: center; font-size: 20px;
-    }
-    .mic-circle.host { border-color: var(--gold); box-shadow: 0 0 12px rgba(245,196,81,0.35); }
-    .mic-name { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.68); display:none; align-items:center; justify-content:center; padding:10px; }
+    .modal-backdrop.open { display:flex; }
+    #gameModal { z-index:55; } #rocketModal { z-index:65; } #giftModal { z-index:70; align-items:flex-end; padding:0; } #profileModal { z-index:80; }
+    .game-modal,.rocket-sheet,.profile-sheet { position:relative; width:100%; max-width:450px; max-height:90vh; overflow-y:auto; background:linear-gradient(180deg,#1b2032,#111522); border:2px solid var(--gold); border-radius:22px; padding:14px; }
+    .rocket-sheet { background:linear-gradient(180deg,#1b3b8a,#0e1c47); border-color:#60a5fa; }
+    .profile-sheet { background:#6d63c9; border-color:#c4b5fd; }
 
-    .rocket-banner {
-      margin: 0 14px 12px; padding: 10px 12px; border-radius: 16px;
-      background: linear-gradient(90deg, #1d4ed8, #4f46e5, #0ea5e9);
-      border: 1.5px solid rgba(186,230,253,0.65);
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      cursor: pointer; box-shadow: 0 8px 22px rgba(37,99,235,0.35);
-    }
-    .rb-left { font-size: 12px; font-weight: 900; }
-    .rb-sub { font-size: 11px; color: #fef08a; margin-top: 2px; }
-    .rb-go {
-      background: #f59e0b; color: #111827; font-weight: 900; font-size: 12px;
-      padding: 6px 14px; border-radius: 999px; border: 1px solid #fef08a;
-    }
-
-    .games-wrap { padding: 4px 14px 12px; }
-    .games-title { font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
-    .games-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .game-tile {
-      background: var(--panel); border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 14px; padding: 8px 6px; text-align: center; cursor: pointer;
-    }
-    .game-tile.active { border-color: var(--gold); }
-    .game-tile .ico { font-size: 24px; }
-    .game-tile .nm { font-size: 11px; font-weight: 700; margin-top: 3px; }
-    .game-tile .tm { font-size: 10px; color: var(--gold); font-weight: 700; margin-top: 2px; }
-    .game-tile .last-drop { font-size: 11px; margin-top: 2px; opacity: 0.92; }
-
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
-      display: none; align-items: center; justify-content: center; padding: 12px;
-    }
-    .modal-backdrop.open { display: flex; }
-    #gameModal { z-index: 50; }
-    #rocketModal { z-index: 65; }
-    #giftModal { z-index: 70; }
-    #profileModal { z-index: 80; }
-
-    .game-modal {
-      position: relative; width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
-      background: linear-gradient(180deg, #1b2032, #111522);
-      border: 2px solid var(--gold); border-radius: 22px; padding: 14px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
-    }
-    .gm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .gm-title { font-size: 15px; font-weight: 800; color: #f8fafc; }
-    .gm-right { display: flex; align-items: center; gap: 8px; }
-    .gm-timer {
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.5);
-    }
-    .gm-timer.spin { background: rgba(249,115,22,0.25); color: #fdba74; border-color: var(--orange); }
-    .gm-timer.done { background: rgba(34,197,94,0.22); color: #86efac; border-color: var(--green); }
-    .wallet-line { margin: 8px 0 10px; font-size: 13px; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .wallet-line strong { color: var(--gold); }
-    .doors-8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .door-box {
-      background: #141927; border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px; padding: 8px 4px; text-align: center; cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-    .door-box.bet { border-color: var(--gold); background: #262217; }
-    .door-box.spin { border-color: var(--orange); box-shadow: 0 0 14px rgba(249,115,22,0.95); transform: scale(1.06); }
-    .door-box.win { border-color: var(--green); box-shadow: 0 0 18px rgba(34,197,94,1); background: #0d2b1a; }
-    .door-emo { font-size: 22px; }
-    .door-mult { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .door-bet { font-size: 11px; color: var(--gold); font-weight: 800; min-height: 15px; }
-    .chip-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-    .chip {
-      padding: 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
-      background: #1d2336; color: #fff; font-weight: 800; font-size: 12px; cursor: pointer;
-    }
-    .chip.active { background: var(--gold); color: #111827; border-color: var(--gold); }
-    .bet-summary { text-align: center; font-size: 12px; color: var(--muted); margin: 10px 0; }
-    .bet-summary strong { color: #fff; }
-    .action-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .btn-reset { padding: 11px 6px; border-radius: 12px; border: none; background: #2c3142; color: #cbd5e1; font-weight: 800; cursor: pointer; font-size: 12px; }
-    .btn-hist { padding: 11px 6px; border-radius: 12px; border: none; background: #6d28d9; color: #fff; font-weight: 800; cursor: pointer; font-size: 12px; }
-    .btn-spin-now { padding: 11px 6px; border-radius: 12px; border: none; background: #5a3c1c; color: #fcd34d; font-weight: 800; cursor: pointer; font-size: 12px; }
-    .btn-spin-now.ready { background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff; }
-
-    .game-drops {
-      margin-top: 10px; background: rgba(10, 13, 22, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 8px 10px;
-    }
-    .game-drops-head {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 11px; font-weight: 800; color: var(--gold); margin-bottom: 6px;
-    }
-    .drop-strip { display: flex; flex-wrap: wrap; gap: 6px; }
-    .drop-pill {
-      background: #1a2033; border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 700; color: #e2e8f0;
-    }
-
-    .win-overlay {
-      position: absolute; inset: 0; background: rgba(9, 12, 22, 0.9);
-      display: none; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 18px; z-index: 10; gap: 8px;
-    }
-    .win-overlay.open { display: flex; }
-    .win-big-icon { font-size: 68px; filter: drop-shadow(0 0 18px rgba(255,255,255,0.35)); }
-    .win-amount { font-size: 30px; font-weight: 900; color: #4ade80; text-shadow: 0 0 18px rgba(74,222,128,0.65); }
-    .win-sub { font-size: 15px; font-weight: 800; color: #fef08a; }
-    .btn-next-round {
-      margin-top: 8px; padding: 11px 24px; border-radius: 999px; border: none;
-      background: linear-gradient(90deg, #f59e0b, #f97316); color: #fff;
-      font-weight: 900; font-size: 14px; cursor: pointer;
-    }
-
+    /* Hộp quà kiểu app mẫu: bám đáy, có banner tên lửa nổi ở trên, không có thanh % dưới */
     .gift-sheet {
-      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
-      background: #121726; border: 2px solid #2dd4bf; border-radius: 22px; padding: 14px;
+      position:relative; width:100%; max-width:520px; max-height:78vh; overflow-y:auto;
+      background:rgba(16, 20, 28, 0.96); border-top:1.5px solid rgba(255,255,255,.16);
+      border-radius:20px 20px 0 0; padding:12px 12px 16px;
     }
-    .gift-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 8px; }
-    .gift-tab {
-      padding: 7px 4px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16);
-      background: #1a2033; color: #cbd5e1; font-size: 11px; font-weight: 800; cursor: pointer;
+    .gift-rocket-banner {
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:8px 12px; margin-bottom:10px; border-radius:14px;
+      background:linear-gradient(90deg,#1d4ed8,#0284c7,#38bdf8);
+      border:1px solid rgba(255,255,255,.35); cursor:pointer;
     }
-    .gift-tab.active { background: #0f766e; border-color: #2dd4bf; color: #fff; }
-    .gift-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 10px; }
-    .gift-card {
-      background: #1b2236; border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px; padding: 8px 4px; text-align: center; cursor: pointer; color: #fff;
+    .grb-left { display:flex; align-items:center; gap:8px; min-width:0; }
+    .grb-ico { font-size:24px; }
+    .grb-t1 { font-size:12px; font-weight:900; color:#fff; }
+    .grb-t2 { font-size:10px; color:#e0f2fe; font-weight:700; }
+    .grb-go {
+      background:#f5c451; color:#111827; border:none; border-radius:999px;
+      padding:6px 14px; font-size:12px; font-weight:900; cursor:pointer; flex-shrink:0;
     }
-    .gift-card.active { border-color: #2dd4bf; background: #13313b; }
-    .gift-card .ico { font-size: 26px; }
-    .gift-card .nm { font-size: 11px; font-weight: 800; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .gift-card .pr { font-size: 10px; color: var(--gold); font-weight: 700; }
-    .gift-foot { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
-    .gift-qty { background: #1b2236; color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 9px 10px; font-weight: 800; }
-    .gift-send { flex: 1; background: #10b981; color: #052e16; border: none; border-radius: 12px; padding: 10px; font-weight: 900; cursor: pointer; }
 
-    .rocket-sheet {
-      width: 100%; max-width: 450px; max-height: 92vh; overflow-y: auto;
-      background: linear-gradient(180deg, #1b3b8a, #0e1c47);
-      border: 2px solid #60a5fa; border-radius: 22px; padding: 14px; color: #fff;
-    }
-    .rk-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .rk-title { font-size: 16px; font-weight: 900; }
-    .rk-stage {
-      margin: 12px 0; padding: 14px; border-radius: 16px;
-      background: rgba(8, 15, 40, 0.72); border: 1px solid rgba(147,197,253,0.35);
-      display: grid; grid-template-columns: 74px 1fr 28px; gap: 10px; align-items: center;
-    }
-    .rk-lv-col { display: flex; flex-direction: column; gap: 8px; }
-    .rk-lv {
-      padding: 6px; border-radius: 10px; text-align: center; font-size: 11px; font-weight: 900;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); cursor: pointer; color: #fff;
-    }
-    .rk-lv.active { background: #2563eb; border-color: #fde047; color: #fef08a; }
-    .rk-ship { text-align: center; }
-    .rk-ship .ico { font-size: 62px; transition: transform 0.25s ease; }
-    .rk-ship.launch .ico { transform: translateY(-22px) scale(1.12); }
-    .rk-ship .lbl { font-size: 12px; font-weight: 800; color: #bae6fd; margin-top: 4px; }
-    .rk-ship .sub { font-size: 11px; color: #fde047; font-weight: 800; margin-top: 2px; }
-    .rk-meter {
-      height: 148px; width: 20px; border-radius: 999px; background: rgba(255,255,255,0.14);
-      padding: 2px; display: flex; align-items: flex-end; overflow: hidden;
-    }
-    .rk-meter-fill { width: 100%; border-radius: 999px; background: linear-gradient(180deg, #4ade80, #38bdf8); transition: height 0.25s ease; }
-    .rk-pct { text-align: center; font-size: 11px; font-weight: 900; color: #86efac; margin-top: 4px; }
-    .rk-reset { text-align: center; font-size: 12px; color: #cbd5e1; margin-bottom: 10px; }
-    .rk-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-    .rk-tab {
-      padding: 7px 4px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(15,23,42,0.7); color: #e2e8f0; font-size: 11px; font-weight: 800; cursor: pointer;
-    }
-    .rk-tab.active { background: #3b82f6; border-color: #fde047; color: #fff; }
-    .rk-rewards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-    .rk-rew {
-      background: rgba(15,23,42,0.78); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 12px; padding: 8px 4px; text-align: center; font-size: 11px; font-weight: 800;
-    }
-    .rk-rew .e { font-size: 22px; }
-    .rk-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .rk-btn { padding: 11px; border-radius: 12px; border: none; font-weight: 900; font-size: 13px; cursor: pointer; }
-    .rk-btn.gift { background: linear-gradient(90deg, #10b981, #0d9488); color: #052e16; }
-    .rk-btn.rules { background: #1e293b; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); }
-    .rk-rules-box {
-      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 12px;
-      background: rgba(10, 20, 56, 0.9); border: 1px solid #60a5fa; font-size: 12px; line-height: 1.5;
-    }
-    .rk-rules-box.open { display: block; }
+    .gm-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .gm-title { font-size:15px; font-weight:800; }
+    .gm-timer { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; background:rgba(244,63,94,.22); color:#fda4af; }
+    .wallet-line { margin:8px 0 10px; font-size:13px; color:var(--muted); font-weight:700; display:flex; justify-content:space-between; }
+    .wallet-line strong { color:var(--gold); }
 
-    .profile-sheet {
-      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
-      background: #8b7ae8; border-radius: 24px; padding: 16px 14px 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.65); color: #fff;
-    }
-    .ps-title { text-align: center; font-size: 18px; font-weight: 900; margin-bottom: 4px; }
-    .ps-sub { text-align: center; font-size: 12px; font-weight: 700; color: #eef2ff; margin-bottom: 12px; }
-    .ps-actions { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .ps-btn-clear {
-      background: #232234; color: #fff; border: none; border-radius: 12px;
-      padding: 9px 16px; font-weight: 800; font-size: 13px; cursor: pointer;
-    }
-    .ps-btn-close {
-      background: #2c2b42; color: #fff; border: none; border-radius: 12px;
-      padding: 9px 18px; font-weight: 800; font-size: 13px; cursor: pointer;
-    }
-    .round-card {
-      background: #6772d4; border-radius: 18px; padding: 14px;
-      margin-bottom: 12px; box-shadow: 0 6px 16px rgba(34, 30, 88, 0.25);
-    }
-    .rc-top { display: flex; justify-content: space-between; font-weight: 800; font-size: 13px; gap: 8px; }
-    .rc-result { margin: 6px 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
-    .rc-cols {
-      display: grid; grid-template-columns: 58px 1fr 1fr; gap: 6px;
-      font-size: 11px; font-weight: 700; color: #e2e8f0; margin-bottom: 8px; text-align: center;
-    }
-    .rc-cols span:first-child { text-align: left; }
-    .rc-row {
-      display: grid; grid-template-columns: 58px 1fr 1fr; gap: 6px; align-items: center;
-      background: #8792e8; border-radius: 12px; padding: 9px 8px; margin-bottom: 7px;
-      font-size: clamp(10px, 2.6vw, 12px); font-weight: 800; text-align: center;
-    }
-    .rc-row:last-child { margin-bottom: 0; }
-    .rc-row .door-cell { text-align: left; font-size: 22px; line-height: 1; }
-    .rc-coin { display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
-    .rc-empty { text-align: center; padding: 18px 8px; font-size: 13px; color: #eef2ff; }
+    .doors-8 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .door-box { background:#141927; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:8px 4px; text-align:center; cursor:pointer; color:#fff; }
+    .door-box.bet { border-color:var(--gold); background:#262217; }
+    .door-box.spin { border-color:var(--orange); box-shadow:0 0 14px rgba(249,115,22,.95); }
+    .door-box.win { border-color:var(--green); background:#0d2b1a; }
+    .door-emo { font-size:22px; } .door-mult { font-size:11px; color:var(--muted); font-weight:700; } .door-bet { font-size:11px; color:var(--gold); font-weight:800; min-height:15px; }
+    .chip-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+    .chip { padding:8px; border-radius:10px; border:1px solid rgba(255,255,255,.14); background:#1d2336; color:#fff; font-weight:800; font-size:12px; cursor:pointer; }
+    .chip.active { background:var(--gold); color:#111827; }
+    .bet-summary { text-align:center; font-size:12px; color:var(--muted); margin:10px 0; }
+    .action-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+    .btn-reset,.btn-hist,.btn-spin-now { padding:10px 6px; border-radius:12px; border:none; font-weight:800; cursor:pointer; font-size:12px; }
+    .btn-reset { background:#2c3142; color:#cbd5e1; } .btn-hist { background:#6d28d9; color:#fff; } .btn-spin-now { background:linear-gradient(90deg,#f59e0b,#ea580c); color:#fff; }
+    .win-overlay { position:absolute; inset:0; background:rgba(9,12,22,.92); display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; }
+    .win-overlay.open { display:flex; }
+    .win-amount { font-size:28px; font-weight:900; color:#4ade80; }
+    .btn-next-round { padding:10px 22px; border-radius:999px; border:none; background:linear-gradient(90deg,#f59e0b,#f97316); color:#fff; font-weight:900; cursor:pointer; }
 
-    .chat-log { padding: 0 14px 8px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbd5e1; }
-    .chat-bar {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      display: flex; gap: 8px; padding: 10px 14px;
-      background: #10131d; border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .chat-input {
-      flex: 1; background: #1a1f2e; border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 999px; padding: 10px 14px; color: #fff; outline: none;
-    }
-    .chat-send {
-      background: #2563eb; color: #fff; border: none; border-radius: 999px;
-      padding: 0 18px; font-weight: 800; cursor: pointer;
-    }
+    .gift-tabs { display:flex; gap:14px; overflow-x:auto; padding:4px 2px 8px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .gift-tab { background:none; border:none; color:#94a3b8; font-size:13px; font-weight:800; cursor:pointer; white-space:nowrap; padding:2px 0; }
+    .gift-tab.active { color:#fff; border-bottom:2px solid #10b981; }
+    .gift-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0; }
+    .gift-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:8px 4px; text-align:center; cursor:pointer; color:#fff; }
+    .gift-card.active { border-color:#10b981; background:rgba(16,185,129,.18); }
+    .gift-card .ico { font-size:28px; } .gift-card .nm { font-size:10px; font-weight:800; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .gift-card .pr { font-size:10px; color:var(--gold); font-weight:700; }
+    .gift-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:4px; }
+    .gift-bal { font-size:12px; font-weight:900; color:#fde047; white-space:nowrap; }
+    .gift-qty { background:#1f2937; color:#fff; border:1px solid rgba(255,255,255,.2); border-radius:999px; padding:8px 12px; font-weight:800; }
+    .gift-send { background:#10b981; color:#052e16; border:none; border-radius:999px; padding:9px 22px; font-weight:900; cursor:pointer; }
+
+    .rk-stage { margin:12px 0; padding:12px; border-radius:16px; background:rgba(8,15,40,.72); display:grid; grid-template-columns:72px 1fr 26px; gap:10px; align-items:center; }
+    .rk-lv-col { display:flex; flex-direction:column; gap:6px; }
+    .rk-lv { padding:6px; border-radius:10px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.08); color:#fff; font-size:11px; font-weight:900; cursor:pointer; }
+    .rk-lv.active { background:#2563eb; border-color:#fde047; color:#fef08a; }
+    .rk-ship { text-align:center; } .rk-ship .ico { font-size:58px; }
+    .rk-meter { height:140px; width:20px; border-radius:999px; background:rgba(255,255,255,.14); padding:2px; display:flex; align-items:flex-end; }
+    .rk-meter-fill { width:100%; border-radius:999px; background:linear-gradient(180deg,#4ade80,#38bdf8); transition:height .25s ease; }
+    .rk-pct { text-align:center; font-size:11px; font-weight:900; color:#86efac; margin-top:4px; }
+    .rk-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .rk-btn { padding:10px; border-radius:12px; border:none; font-weight:900; cursor:pointer; }
+    .rk-btn.gift { background:#10b981; color:#052e16; } .rk-btn.rules { background:#1e293b; color:#fff; }
+    .rk-rules-box { display:none; margin-top:10px; padding:10px; border-radius:12px; background:rgba(10,20,56,.9); font-size:12px; }
+    .rk-rules-box.open { display:block; }
+
+    .round-card { background:rgba(255,255,255,.14); border-radius:16px; padding:12px; margin-top:10px; }
+    .rc-row { display:grid; grid-template-columns:44px 1fr 1fr; gap:6px; align-items:center; background:rgba(255,255,255,.12); border-radius:10px; padding:7px; margin-top:6px; font-size:12px; font-weight:800; }
   </style>
 </head>
 <body>
   <canvas id="giftCanvas3D"></canvas>
   <div class="rocket-launch-stage" id="rocketLaunchStage">
-    <div class="rl-ship" id="rlShip">
-      <div class="ico" id="rlIcon">🚀</div>
+    <div class="rl-ship">
+      <div class="ico">🚀</div>
       <div class="rl-flame"></div>
       <div class="rl-tag" id="rlTag">BLAST LV.1 • +250M</div>
     </div>
   </div>
   <div class="gift-banner" id="giftBanner"></div>
-  <div class="gift-3d-badge" id="gift3DBadge">
-    <div class="gift-3d-card">
-      <div class="ico" id="gift3DIco">🐉</div>
-      <div class="nm" id="gift3DNm">Rồng x1</div>
-    </div>
-  </div>
   <div class="coin-toast" id="coinToast">+500.000.000</div>
 
-  <div class="topbar">
-    <span>←</span>
-    <div class="topbar-title" id="topbarTitle">MC King Boy • Haza Room</div>
-  </div>
-
-  <div class="room-head">
-    <div class="avatar-box">
-      <div class="avatar">👑</div>
-      <div>
-        <div class="pill" style="display:inline-block;margin-bottom:4px;">Offline</div>
-        <div style="font-size:12px;font-weight:700;" id="roomMeta">ID:101031194 • P:47094059</div>
-        <div class="badge-row">
-          <span class="pill king">KING</span>
-          <span class="pill svip">SVIP9</span>
-          <span class="pill wallet-pill" id="roomWalletPill">Ví: 10.000.200.000</span>
+  <div class="top-room">
+    <div class="room-left">
+      <div class="room-ava">👑</div>
+      <div style="min-width:0;">
+        <div class="room-name" id="topbarTitle">MC King Boy • Haza Room</div>
+        <div class="room-sub">
+          <span class="lv-badge">SVIP9</span>
+          <span id="roomMeta">ID:47094059</span>
+          <button class="wallet-chip" id="roomWalletPill" type="button">Ví: 10.000.200.000</button>
         </div>
       </div>
     </div>
-    <div class="head-actions">
-      <button class="btn-small btn-gift" id="btnOpenGifts" type="button">🎁 Quà</button>
-      <button class="btn-small btn-rocket" id="btnOpenRocket" type="button">🚀 Tên lửa</button>
-      <button class="btn-small btn-profile" id="btnOpenProfile" type="button">Hồ sơ</button>
-      <button class="btn-small btn-topup" id="btnTopupCoin" type="button">+ Ví xu</button>
+    <div class="room-right">
+      <button class="icon-btn" id="btnOpenRocket" type="button">🚀</button>
+      <button class="icon-btn" id="btnOpenProfile" type="button">👤</button>
     </div>
   </div>
 
-  <div class="mics">
-    <div><div class="mic-circle host">👑</div><div class="mic-name">MC King Boy</div></div>
-    <div><div class="mic-circle">🎙️</div><div class="mic-name">2</div></div>
-    <div><div class="mic-circle">🎙️</div><div class="mic-name">3</div></div>
-    <div><div class="mic-circle">🎙️</div><div class="mic-name">4</div></div>
-    <div><div class="mic-circle">🎙️</div><div class="mic-name">5</div></div>
+  <div class="host-seat">
+    <div class="host-ring"><div class="host-inner">👑</div></div>
+    <div class="seat-label" id="hostName">MC King Boy</div>
+  </div>
+  <div class="mics-row">
+    <div><div class="seat-circle">🪑</div><div class="seat-label">No.2</div></div>
+    <div><div class="seat-circle">🪑</div><div class="seat-label">No.3</div></div>
+    <div><div class="seat-circle">🪑</div><div class="seat-label">No.4</div></div>
+    <div><div class="seat-circle">🪑</div><div class="seat-label">No.5</div></div>
   </div>
 
-  <div class="rocket-banner" id="rocketBanner">
+  <div class="room-mid">
     <div>
-      <div class="rb-left">Mã: <span id="bannerRoom">47094059</span> • Phóng <span id="bannerLv">LV1</span> Rocket</div>
-      <div class="rb-sub" id="bannerSub">0 / 100M • Tặng quà để bơm</div>
+      <div class="chat-tabs"><span class="active">Tất cả</span><span>Trò chuyện</span><span>Loa to</span></div>
+      <div class="chat-stream" id="chatLog"></div>
     </div>
-    <div class="rb-go">Go</div>
+    <div class="float-widgets">
+      <button class="float-card" id="floatGameFruit" type="button">
+        <div class="ico">🍓</div><div class="t1">FRUIT</div><div class="t2" id="floatFruitTimer">30s</div>
+      </button>
+      <button class="float-card" id="floatRocket" type="button">
+        <div class="ico">🚀</div><div class="t1" id="floatRocketLv">LV.1</div><div class="t2" id="floatRocketPct">0%</div>
+      </button>
+    </div>
   </div>
 
-  <div class="games-wrap">
-    <div class="games-title">11 game • Tự quay ngầm theo số vòng</div>
-    <div class="games-grid" id="gamesGrid"></div>
+  <div class="dock">
+    <input class="dock-input" id="chatInput" placeholder="Say Hi" />
+    <button class="dock-btn send" id="chatSend" type="button">Gửi</button>
+    <button class="dock-btn gift" id="btnOpenGifts" type="button">🎁</button>
+    <button class="dock-btn apps" id="btnOpenApps" type="button">⊞</button>
   </div>
 
-  <div class="chat-log" id="chatLog"></div>
+  <div class="drawer-backdrop" id="appsDrawer">
+    <div class="drawer-sheet" id="drawerSheet">
+      <div class="drawer-handle" id="drawerHandle"></div>
+      <div class="drawer-top">
+        <div class="drawer-title">11 Game</div>
+        <div class="drawer-tools">
+          <button class="chip-btn green" id="btnTopupCoin" type="button">+500M ví</button>
+          <button class="chip-btn blue" id="btnDrawerRocket" type="button">🚀 Tên lửa</button>
+          <button class="chip-btn" id="btnDrawerProfile" type="button">Hồ sơ</button>
+        </div>
+      </div>
+      <div class="games-grid" id="gamesGrid"></div>
+      <div class="round-strip-box">
+        <div class="round-strip-head"><span id="drawerStripTitle">Số vòng</span><span id="drawerStripCount">0 vòng</span></div>
+        <div class="round-strip" id="drawerRoundStrip">Chưa có vòng nào.</div>
+      </div>
+    </div>
+  </div>
 
-  <!-- Game Modal -->
   <div class="modal-backdrop" id="gameModal">
     <div class="game-modal">
       <div class="gm-head">
-        <div class="gm-title" id="gmTitle">🍓 Fruit And Vege (8 cửa)</div>
-        <div class="gm-right">
+        <div class="gm-title" id="gmTitle">🍓 Fruit And Vege</div>
+        <div style="display:flex;gap:8px;align-items:center;">
           <span class="gm-timer" id="gmTimer">30s</span>
-          <button class="btn-small" id="gmClose" type="button">Đóng</button>
+          <button class="chip-btn" id="gmClose" type="button">Đóng</button>
         </div>
       </div>
-      <div class="wallet-line">
-        <span>Ví: <strong id="walletText">10.000.200.000</strong></span>
-        <span id="roundBadge" style="color:var(--muted);">Vòng #1</span>
-      </div>
+      <div class="wallet-line"><span>Ví: <strong id="walletText">10.000.200.000</strong></span><span id="roundBadge">Vòng #1</span></div>
       <div class="doors-8" id="doors8"></div>
-      <div class="chip-row" id="chipRow">
+      <div class="chip-row">
         <button class="chip active" data-chip="1000000" type="button">1M</button>
         <button class="chip" data-chip="50000000" type="button">50M</button>
         <button class="chip" data-chip="100000000" type="button">100M</button>
         <button class="chip" data-chip="400000000" type="button">400M</button>
       </div>
-      <div class="bet-summary" id="betSummary">Chưa đặt cược vòng này</div>
+      <div class="bet-summary" id="betSummary">Chưa đặt cược</div>
       <div class="action-row">
         <button class="btn-reset" id="btnClear" type="button">Đặt lại</button>
         <button class="btn-hist" id="btnModalProfile" type="button">Lịch sử</button>
         <button class="btn-spin-now" id="btnSpinNow" type="button">Quay ngay</button>
       </div>
-
-      <div class="game-drops">
-        <div class="game-drops-head">
-          <span>Lịch sử trái/cửa ra theo vòng</span>
-          <span id="dropCount">0 vòng</span>
-        </div>
-        <div class="drop-strip" id="dropStrip">Chưa có vòng nào.</div>
+      <div class="round-strip-box">
+        <div class="round-strip-head"><span>Số vòng & kết quả</span><span id="modalStripCount">0 vòng</span></div>
+        <div class="round-strip" id="modalRoundStrip">Chưa có vòng nào.</div>
       </div>
-
       <div class="win-overlay" id="winOverlay">
-        <div class="win-big-icon" id="winIcon">🍓</div>
+        <div style="font-size:64px;" id="winIcon">🍓</div>
         <div class="win-amount" id="winAmount">+0</div>
-        <div class="win-sub" id="winSub">TRÚNG!</div>
+        <div style="font-size:14px;font-weight:800;color:#fef08a;" id="winSub"></div>
         <button class="btn-next-round" id="btnNextRound" type="button">Vào vòng mới</button>
       </div>
     </div>
   </div>
 
-  <!-- Gift Modal -->
+  <!-- Hộp quà giống app mẫu: banner tên lửa nổi ở trên, không thanh % dưới -->
   <div class="modal-backdrop" id="giftModal">
     <div class="gift-sheet">
-      <div class="gm-head">
-        <div class="gm-title">🎁 Quà 3D (bơm năng lượng Tên lửa)</div>
-        <button class="btn-small" id="btnCloseGifts" type="button">Đóng</button>
+      <div class="gift-rocket-banner" id="giftBannerGo">
+        <div class="grb-left">
+          <div class="grb-ico">🚀</div>
+          <div>
+            <div class="grb-t1" id="grbTitle">Phóng LV1 Rocket • 0%</div>
+            <div class="grb-t2" id="grbSub">Tặng quà tự bơm tới lúc nổ</div>
+          </div>
+        </div>
+        <button class="grb-go" type="button">Go</button>
       </div>
       <div class="gift-tabs">
         <button class="gift-tab active" data-gtab="gift" type="button">Quà</button>
@@ -515,677 +307,286 @@
       </div>
       <div class="gift-grid" id="giftGrid"></div>
       <div class="gift-foot">
-        <select class="gift-qty" id="giftQty">
-          <option value="1">x1</option>
-          <option value="5">x5</option>
-          <option value="10">x10</option>
-          <option value="99">x99</option>
-        </select>
-        <button class="gift-send" id="btnSendGift" type="button">Gửi quà 3D</button>
+        <div class="gift-bal" id="giftBalText">10.000.200.000</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select class="gift-qty" id="giftQty">
+            <option value="1">1</option><option value="5">5</option><option value="10">10</option><option value="99">99</option>
+          </select>
+          <button class="gift-send" id="btnSendGift" type="button">Gửi</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Rocket Event Modal -->
   <div class="modal-backdrop" id="rocketModal">
     <div class="rocket-sheet">
-      <div class="rk-head">
-        <div class="rk-title">🚀 Phóng Tên Lửa Phòng</div>
-        <button class="btn-small" id="btnCloseRocket" type="button">Đóng</button>
-      </div>
+      <div class="gm-head"><div class="gm-title">🚀 Tên Lửa Phòng</div><button class="chip-btn" id="btnCloseRocket" type="button">Đóng</button></div>
       <div class="rk-stage">
         <div class="rk-lv-col">
-          <button class="rk-lv" data-lv="3" type="button">Lv.3<br/><span style="font-size:9px;opacity:.85;">700M</span></button>
-          <button class="rk-lv" data-lv="2" type="button">Lv.2<br/><span style="font-size:9px;opacity:.85;">300M</span></button>
-          <button class="rk-lv active" data-lv="1" type="button">Lv.1<br/><span style="font-size:9px;opacity:.85;">100M</span></button>
+          <button class="rk-lv" data-lv="3" type="button">Lv.3 • 700M</button>
+          <button class="rk-lv" data-lv="2" type="button">Lv.2 • 300M</button>
+          <button class="rk-lv active" data-lv="1" type="button">Lv.1 • 100M</button>
         </div>
-        <div class="rk-ship" id="rkShip">
-          <div class="ico" id="rkIcon">🚀</div>
-          <div class="lbl" id="rkLabel">Cấp 1 • Mốc 100M</div>
-          <div class="sub" id="rkEnergyText">0 / 100.000.000</div>
-        </div>
-        <div>
-          <div class="rk-meter"><div class="rk-meter-fill" id="rkMeterFill" style="height:0%"></div></div>
-          <div class="rk-pct" id="rkPct">0%</div>
-        </div>
+        <div class="rk-ship"><div class="ico">🚀</div><div style="font-size:12px;font-weight:800;color:#fde047;" id="rkEnergyText">0 / 100.000.000</div></div>
+        <div><div class="rk-meter"><div class="rk-meter-fill" id="rkMeterFill" style="height:0%"></div></div><div class="rk-pct" id="rkPct">0%</div></div>
       </div>
-      <div class="rk-reset" id="rkReset">Đặt lại đếm ngược UTC+0: --:--:--</div>
-      <div class="rk-tabs">
-        <button class="rk-tab active" data-rktab="TOP1" type="button">TOP1</button>
-        <button class="rk-tab" data-rktab="TOP2" type="button">TOP2</button>
-        <button class="rk-tab" data-rktab="TOP3" type="button">TOP3</button>
-        <button class="rk-tab" data-rktab="ROOM" type="button">Trong phòng</button>
-      </div>
-      <div class="rk-rewards" id="rkRewards"></div>
       <div class="rk-actions">
         <button class="rk-btn gift" id="btnRocketToGift" type="button">🎁 Tặng quà bơm</button>
         <button class="rk-btn rules" id="btnToggleRules" type="button">Quy tắc</button>
       </div>
-      <div class="rk-rules-box" id="rkRulesBox">
-        • Tên lửa là mốc năng lượng: Lv.1 = 100M, Lv.2 = 300M, Lv.3 = 700M.<br/>
-        • Tặng quà bằng xu thật mới bơm năng lượng vào tên lửa.<br/>
-        • Chạm mốc 100% tự động nổ/phóng tên lửa 3D, thưởng +250M và reset thanh.
-      </div>
+      <div class="rk-rules-box" id="rkRulesBox">Bơm đủ 100% (Lv.1=100M, Lv.2=300M, Lv.3=700M) tự phóng tên lửa, thưởng +250M và reset 0%.</div>
     </div>
   </div>
 
-  <!-- Profile Modal -->
   <div class="modal-backdrop" id="profileModal">
     <div class="profile-sheet">
-      <div class="ps-title">Hồ sơ của tôi</div>
-      <div class="ps-sub" id="profileScope">Tất cả trò chơi</div>
-      <div class="ps-actions">
-        <button class="ps-btn-clear" id="btnClearHistory" type="button">Xóa lịch sử</button>
-        <button class="ps-btn-close" id="btnCloseProfile" type="button">Đóng</button>
+      <div class="gm-head">
+        <div class="gm-title">Hồ sơ & Lịch sử</div>
+        <div style="display:flex;gap:6px;"><button class="chip-btn" id="btnClearHistory" type="button">Xóa</button><button class="chip-btn" id="btnCloseProfile" type="button">Đóng</button></div>
       </div>
       <div id="profileCards"></div>
     </div>
   </div>
 
-  <div class="chat-bar">
-    <input class="chat-input" id="chatInput" placeholder="Say Hi" />
-    <button class="chat-send" id="chatSend" type="button">Gửi</button>
-  </div>
-
   <script>
     (() => {
-      const DURATION = 30;
-      const SPIN_MS = 2200;
-      const RESULT_HOLD_MS = 4000;
-      const TOPUP_AMOUNT = 500000000;
-      const MULTS = [5, 5, 5, 5, 10, 15, 25, 45];
-      const ROCKET_TARGETS = { 1: 100000000, 2: 300000000, 3: 700000000 };
-
-      const GAMES = [
-        { id: "fruit", name: "Fruit And Vege", icon: "🍓", doors: ["🍒", "🍊", "🍋", "🍎", "🍇", "🍉", "🍓", "👑"] },
-        { id: "speed", name: "Speed Racing", icon: "🏎️", doors: ["🚕", "🚙", "🚌", "🚓", "🚑", "🚜", "🏎️", "🚀"] },
-        { id: "roulette", name: "Roulette", icon: "🎡", doors: ["🔴", "⚫", "🟢", "🟡", "🟣", "🔵", "🟠", "💎"] },
-        { id: "lucky777", name: "Lucky777", icon: "🎰", doors: ["🔔", "🍋", "🍒", "⭐", "💎", "🍀", "7️⃣", "👑"] },
-        { id: "ace", name: "Super Ace", icon: "🃏", doors: ["♠️", "♥️", "♦️", "♣️", "🂡", "👑", "👸", "🃏"] },
-        { id: "dragon", name: "DragonTiger", icon: "🐉", doors: ["⚖️", "🏮", "🎋", "🔥", "⚡", "🐅", "🐉", "👑"] },
-        { id: "mahjong", name: "Mahjong", icon: "🀄", doors: ["🀇", "🀈", "🀉", "🀀", "🀁", "🀂", "🀃", "🀄"] },
-        { id: "fishing", name: "RoyalFishing", icon: "🐙", doors: ["🐠", "🐡", "🦀", "🦐", "🦑", "🦈", "🐙", "🐋"] },
-        { id: "fortune", name: "FortuneLucky", icon: "🧧", doors: ["🪙", "🏮", "🎆", "🍑", "🍊", "🐉", "🧧", "👑"] },
-        { id: "greedy", name: "GreedyCat", icon: "🐱", doors: ["🥛", "🧶", "🐾", "🔔", "🐟", "💎", "🐱", "🚀"] },
-        { id: "hero", name: "HeroChest", icon: "🧰", doors: ["🛡️", "🏹", "🧪", "🔮", "🗡️", "👑", "🧰", "💥"] }
+      const DURATION=30, SPIN_MS=2200, RESULT_HOLD_MS=4000, TOPUP_AMOUNT=500000000;
+      const MULTS=[5,5,5,5,10,15,25,45], ROCKET_TARGETS={1:100000000,2:300000000,3:700000000};
+      const GAMES=[
+        {id:"fruit",name:"Fruit And Vege",icon:"🍓",doors:["🍒","🍊","🍋","🍎","🍇","🍉","🍓","👑"]},
+        {id:"speed",name:"Speed Racing",icon:"🏎️",doors:["🚕","🚙","🚌","🚓","🚑","🚜","🏎️","🚀"]},
+        {id:"roulette",name:"Roulette",icon:"🎡",doors:["🔴","⚫","🟢","🟡","🟣","🔵","🟠","💎"]},
+        {id:"lucky777",name:"Lucky777",icon:"🎰",doors:["🔔","🍋","🍒","⭐","💎","🍀","7️⃣","👑"]},
+        {id:"ace",name:"Super Ace",icon:"🃏",doors:["♠️","♥️","♦️","♣️","🂡","👑","👸","🃏"]},
+        {id:"dragon",name:"DragonTiger",icon:"🐉",doors:["⚖️","🏮","🎋","🔥","⚡","🐅","🐉","👑"]},
+        {id:"mahjong",name:"Mahjong",icon:"🀄",doors:["🀇","🀈","🀉","🀀","🀁","🀂","🀃","🀄"]},
+        {id:"fishing",name:"RoyalFishing",icon:"🐙",doors:["🐠","🐡","🦀","🦐","🦑","🦈","🐙","🐋"]},
+        {id:"fortune",name:"FortuneLucky",icon:"🧧",doors:["🪙","🏮","🎆","🍑","🍊","🐉","🧧","👑"]},
+        {id:"greedy",name:"GreedyCat",icon:"🐱",doors:["🥛","🧶","🐾","🔔","🐟","💎","🐱","🚀"]},
+        {id:"hero",name:"HeroChest",icon:"🧰",doors:["🛡️","🏹","🧪","🔮","🗡️","👑","🧰","💥"]}
       ];
-
-      const GIFT_TABS = {
-        gift: [
-          { id: "dragon_bone", name: "Xương rồng ho...", icon: "🐲", cost: 1000, color: "#a855f7" },
-          { id: "flag_vn", name: "Quốc Kỳ", icon: "🇻🇳", cost: 200000, color: "#ef4444" },
-          { id: "new_year", name: "Năm Mới", icon: "🎆", cost: 200000, color: "#facc15" },
-          { id: "butterfly", name: "Butterfly", icon: "🦋", cost: 999999, color: "#f472b6" },
-          { id: "crown", name: "crown", icon: "👑", cost: 999999, color: "#fde047" },
-          { id: "light_car", name: "Xe Vườn Ánh...", icon: "🚘", cost: 1400000, color: "#e2e8f0" },
-          { id: "ny_wish", name: "Chúc Mừng Nă...", icon: "🥂", cost: 1600000, color: "#f59e0b" },
-          { id: "xmas_sock", name: "Tất Giáng Sinh", icon: "🧦", cost: 1999999, color: "#dc2626" },
-          { id: "dragon", name: "Rồng", icon: "🐉", cost: 2000000, color: "#38bdf8" },
-          { id: "fox", name: "Hồ ly", icon: "🦊", cost: 2000000, color: "#60a5fa" },
-          { id: "love_ball", name: "Bóng yêu", icon: "🎈", cost: 0, color: "#fb7185" },
-          { id: "swan", name: "Swan", icon: "🦢", cost: 3000000, color: "#c084fc" },
-          { id: "family_car", name: "Family Motorca...", icon: "🪽", cost: 3999999, color: "#fde047" },
-          { id: "mr_ray", name: "Mr Ray", icon: "🚘", cost: 50000000, color: "#f59e0b" },
-          { id: "chest_blue", name: "Hộp Ma Thuật", icon: "🧰", cost: 5000, color: "#3b82f6" },
-          { id: "chest_pur", name: "Hộp Ma Thuật", icon: "🔮", cost: 10000, color: "#a855f7" },
-          { id: "rose", name: "Hoa Hồng Đỏ", icon: "🌹", cost: 30000, color: "#f43f5e" },
-          { id: "chest_grn", name: "Hộp phép thuật...", icon: "🟩", cost: 500000, color: "#22c55e" },
-          { id: "prom", name: "prom", icon: "💃", cost: 3777777, color: "#fbbf24" },
-          { id: "chest_red", name: "Hộp Ma Thuật", icon: "🧧", cost: 20000, color: "#ef4444" },
-          { id: "love_you", name: "I LOVE YOU", icon: "💐", cost: 8000000, color: "#f472b6" },
-          { id: "tiger", name: "Jungle Tiger", icon: "🐯", cost: 5000000, color: "#fb923c" },
-          { id: "yacht", name: "Du thuyền tỷ phú", icon: "🛳️", cost: 7000000, color: "#38bdf8" },
-          { id: "elephant", name: "Elephant", icon: "🐘", cost: 3999999, color: "#84cc16" }
+      const GIFT_TABS={
+        gift:[
+          {id:"dragon_bone",name:"Xương rồng",icon:"🐲",cost:10000000,color:"#a855f7"},
+          {id:"flag_vn",name:"Quốc Kỳ",icon:"🇻🇳",cost:20000000,color:"#ef4444"},
+          {id:"crown",name:"Crown",icon:"👑",cost:50000000,color:"#fde047"},
+          {id:"mr_ray",name:"Mr Ray",icon:"🚘",cost:100000000,color:"#f59e0b"},
+          {id:"yacht",name:"Du thuyền",icon:"🛳️",cost:30000000,color:"#38bdf8"},
+          {id:"rose",name:"Hoa Hồng",icon:"🌹",cost:5000000,color:"#f43f5e"},
+          {id:"new_year",name:"Năm Mới",icon:"🎆",cost:15000000,color:"#facc15"},
+          {id:"butterfly",name:"Butterfly",icon:"🦋",cost:25000000,color:"#f472b6"}
         ],
-        event: [
-          { id: "fox_e", name: "Hồ ly", icon: "🦊", cost: 2000000, color: "#38bdf8" },
-          { id: "swan_e", name: "Swan", icon: "🦢", cost: 3000000, color: "#f472b6" },
-          { id: "wolf_e", name: "Sói", icon: "🐺", cost: 3000000, color: "#818cf8" },
-          { id: "lion_e", name: "Sư tử", icon: "🦁", cost: 4000000, color: "#f59e0b" },
-          { id: "xmas_tree", name: "Cây thông Noel", icon: "🎄", cost: 5000000, color: "#22c55e" },
-          { id: "mecha", name: "Siêu Xe Mecha", icon: "🏎️", cost: 7000000, color: "#22d3ee" },
-          { id: "santa", name: "Ông già Noel", icon: "🎅", cost: 10000000, color: "#ef4444" },
-          { id: "dragon_e", name: "Rồng", icon: "🐉", cost: 10000000, color: "#fde047" },
-          { id: "forever_love", name: "Tình yêu vĩnh c...", icon: "🏰", cost: 800000, color: "#a855f7" },
-          { id: "sunset_kiss", name: "Hôn dưới hoàn...", icon: "💑", cost: 999999, color: "#f97316" },
-          { id: "flowers", name: "Flowers for the...", icon: "🐎", cost: 3999999, color: "#f43f5e" },
-          { id: "bolt_car", name: "Siêu Xe Tia Chớp", icon: "⚡", cost: 6000000, color: "#6366f1" },
-          { id: "ocean_ring", name: "Trái tim đại dư...", icon: "💍", cost: 4500000, color: "#38bdf8" },
-          { id: "boat_love", name: "RênNhau", icon: "🛶", cost: 2500000, color: "#f472b6" },
-          { id: "sky_rocket", name: "bay lên bầu trời", icon: "🧨", cost: 1500000, color: "#facc15" }
+        event:[
+          {id:"mecha",name:"Siêu Xe",icon:"🏎️",cost:25000000,color:"#22d3ee"},
+          {id:"santa",name:"Ông già Noel",icon:"🎅",cost:50000000,color:"#ef4444"},
+          {id:"dragon_e",name:"Rồng",icon:"🐉",cost:100000000,color:"#fde047"},
+          {id:"xmas_tree",name:"Cây Noel",icon:"🎄",cost:15000000,color:"#22c55e"}
         ],
-        lucky: [
-          { id: "gold_farm", name: "Trang trại vàng", icon: "🏰", cost: 2000000, color: "#fde047" },
-          { id: "wish_bell", name: "Chuông Ước N...", icon: "🔔", cost: 5000, color: "#38bdf8" },
-          { id: "garage_vip", name: "Nhà để xe sang...", icon: "🏎️", cost: 4000000, color: "#f59e0b" },
-          { id: "arab_food", name: "Món ăn Ả Rập", icon: "🫖", cost: 1000, color: "#60a5fa" },
-          { id: "mystic_lamp", name: "Mystic Lamp", icon: "🪔", cost: 10000, color: "#c084fc" },
-          { id: "gold_rings", name: "Nhẫn vàng", icon: "💍", cost: 1500, color: "#facc15" },
-          { id: "winged_chest", name: "Winged Chest", icon: "🧰", cost: 20000, color: "#fb923c" },
-          { id: "crystal_ball", name: "Crystal Ball", icon: "🔮", cost: 50000, color: "#fde047" }
+        lucky:[
+          {id:"gold_farm",name:"Trang trại",icon:"🏰",cost:20000000,color:"#fde047"},
+          {id:"crystal_ball",name:"Pha lê",icon:"🔮",cost:50000000,color:"#c084fc"},
+          {id:"wish_bell",name:"Chuông",icon:"🔔",cost:10000000,color:"#38bdf8"},
+          {id:"mystic_lamp",name:"Đèn thần",icon:"🪔",cost:15000000,color:"#a855f7"}
         ]
       };
+      const params=new URLSearchParams(location.search);
+      const ROOM_ID=params.get("room")||"47094059";
+      const FROM=decodeURIComponent(params.get("from")||"MC King Boy").replace(/_/g," ");
+      const KEY=`mcb_az_v23_${ROOM_ID}`;
+      const fmt=(n)=>Math.floor(n).toLocaleString("de-DE");
+      const pad2=(n)=>String(n).padStart(2,"0");
+      const nowStamp=()=>{const d=new Date();return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;};
+      const makeClock=()=>({sec:DURATION,round:1,phase:"betting",winIdx:null,payout:0,bets:{}});
 
-      const REWARD_TABS = {
-        TOP1: [{ e: "🏎️", t: "x1" }, { e: "🚀", t: "x4 Days" }, { e: "🖼️", t: "x4 Days" }, { e: "🪙", t: "4.000.000" }],
-        TOP2: [{ e: "🛸", t: "x1" }, { e: "🛡️", t: "x3 Days" }, { e: "✨", t: "x3 Days" }, { e: "🪙", t: "2.000.000" }],
-        TOP3: [{ e: "🚁", t: "x1" }, { e: "🎟️", t: "x2 Days" }, { e: "🌟", t: "x2 Days" }, { e: "🪙", t: "1.000.000" }],
-        ROOM: [{ e: "🎁", t: "Ngẫu nhiên" }, { e: "🪙", t: "500.000" }, { e: "💎", t: "x1 Days" }, { e: "EXP", t: "+10.000" }]
-      };
-
-      const params = new URLSearchParams(location.search);
-      const ROOM_ID = params.get("room") || "47094059";
-      const FROM = decodeURIComponent(params.get("from") || "MC King Boy").replace(/_/g, " ");
-      const KEY = `mcb_az_v19_${ROOM_ID}`;
-
-      const fmt = (n) => Math.floor(n).toLocaleString("de-DE");
-      const pad2 = (n) => String(n).padStart(2, "0");
-      const nowStamp = () => {
-        const d = new Date();
-        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
-      };
-
-      const makeClock = () => ({ sec: DURATION, round: 1, phase: "betting", winIdx: null, payout: 0, bets: {} });
-
-      const state = (() => {
-        try {
-          const r = JSON.parse(localStorage.getItem(KEY) || "null");
-          if (r && r.clocks) return r;
-        } catch (_) {}
-        const clocks = {}, dropsByGame = {}, historyByGame = {};
-        GAMES.forEach((g) => { clocks[g.id] = makeClock(); dropsByGame[g.id] = []; historyByGame[g.id] = []; });
-        return {
-          wallet: 10000200000, chip: 1000000, activeId: "fruit",
-          modalOpen: false, profileOpen: false, profileGameId: null, rocketOpen: false, giftOpen: false,
-          giftTab: "gift", selectedGiftId: "dragon_bone",
-          rocketLv: 1, rocketEnergy: 0, rocketTab: "TOP1",
-          chats: [], historyByGame, dropsByGame, clocks
-        };
+      const state=(()=>{try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.clocks)return r;}catch(_){}
+        const clocks={},historyByGame={},dropsByGame={};
+        GAMES.forEach(g=>{clocks[g.id]=makeClock();historyByGame[g.id]=[];dropsByGame[g.id]=[];});
+        return {wallet:10000200000,chip:1000000,activeId:"fruit",giftTab:"gift",selectedGiftId:"dragon_bone",rocketLv:1,rocketEnergy:0,chats:[`${FROM} mở phòng #${ROOM_ID}`],historyByGame,dropsByGame,clocks};
       })();
-      if (typeof state.wallet !== "number" || state.wallet <= 0) state.wallet = 10000200000;
-      if (typeof state.rocketEnergy !== "number") state.rocketEnergy = 0;
-      if (!state.giftTab || !GIFT_TABS[state.giftTab]) state.giftTab = "gift";
-      if (!Array.isArray(state.chats)) state.chats = [];
-      if (!state.dropsByGame) state.dropsByGame = {};
-      if (!state.historyByGame) state.historyByGame = {};
-      GAMES.forEach((g) => {
-        if (!state.clocks[g.id]) state.clocks[g.id] = makeClock();
-        if (!Array.isArray(state.dropsByGame[g.id])) state.dropsByGame[g.id] = [];
-        if (!Array.isArray(state.historyByGame[g.id])) state.historyByGame[g.id] = [];
-        if (state.clocks[g.id].phase === "spinning") { state.clocks[g.id].phase = "betting"; state.clocks[g.id].sec = DURATION; }
-      });
 
-      document.getElementById("topbarTitle").textContent = `${FROM} • Haza Room`;
-      document.getElementById("roomMeta").textContent = `ID:101031194 • P:${ROOM_ID}`;
-      document.getElementById("bannerRoom").textContent = ROOM_ID;
+      document.getElementById("topbarTitle").textContent=`${FROM} • Haza Room`;
+      document.getElementById("hostName").textContent=FROM;
+      document.getElementById("roomMeta").textContent=`ID:${ROOM_ID}`;
+      const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){}};
+      const getGame=()=>GAMES.find(g=>g.id===state.activeId)||GAMES[0];
+      const getClock=()=>state.clocks[state.activeId];
+      const sumBets=(c)=>Object.values(c.bets||{}).reduce((a,b)=>a+Number(b||0),0);
+      const getCurrentGift=()=>(GIFT_TABS[state.giftTab]||GIFT_TABS.gift).find(x=>x.id===state.selectedGiftId)||GIFT_TABS[state.giftTab][0];
 
-      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} };
-      const getGame = () => GAMES.find((g) => g.id === state.activeId) || GAMES[0];
-      const getClock = () => state.clocks[state.activeId];
-      const sumBets = (c) => Object.values(c.bets || {}).reduce((a, b) => a + Number(b || 0), 0);
-
-      function getCurrentGift() {
-        const list = GIFT_TABS[state.giftTab] || GIFT_TABS.gift;
-        return list.find((x) => x.id === state.selectedGiftId) || list[0];
+      const canvas3D=document.getElementById("giftCanvas3D"),ctx3D=canvas3D.getContext("2d");
+      let particles3D=[],anim3D=false;
+      const resize3D=()=>{const dpr=Math.min(window.devicePixelRatio||1,2);canvas3D.width=innerWidth*dpr;canvas3D.height=innerHeight*dpr;ctx3D.setTransform(dpr,0,0,dpr,0,0);};
+      addEventListener("resize",resize3D);resize3D();
+      function tick3D(){
+        ctx3D.clearRect(0,0,innerWidth,innerHeight);
+        particles3D=particles3D.filter(p=>p.life>0);
+        particles3D.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.07;p.life-=.02;ctx3D.save();ctx3D.globalAlpha=Math.max(0,p.life);ctx3D.fillStyle=p.color;ctx3D.beginPath();ctx3D.arc(p.x,p.y,p.r,0,Math.PI*2);ctx3D.fill();ctx3D.restore();});
+        if(particles3D.length)requestAnimationFrame(tick3D);else anim3D=false;
       }
 
-      const canvas3D = document.getElementById("giftCanvas3D");
-      const ctx3D = canvas3D.getContext("2d");
-      let particles3D = [], beams3D = [], anim3DRunning = false;
-
-      function resize3D() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas3D.width = window.innerWidth * dpr;
-        canvas3D.height = window.innerHeight * dpr;
-        ctx3D.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      window.addEventListener("resize", resize3D);
-      resize3D();
-
-      function tick3D() {
-        const w = window.innerWidth, h = window.innerHeight;
-        ctx3D.clearRect(0, 0, w, h);
-
-        beams3D = beams3D.filter((b) => b.life > 0);
-        beams3D.forEach((b) => {
-          b.angle += 0.035;
-          b.life -= 0.018;
-          const alpha = Math.max(0, b.life);
-          ctx3D.save();
-          ctx3D.translate(b.x, b.y);
-          ctx3D.rotate(b.angle);
-          for (let i = 0; i < 8; i++) {
-            ctx3D.rotate(Math.PI / 4);
-            const grad = ctx3D.createLinearGradient(0, 0, 0, -170 * b.scale);
-            grad.addColorStop(0, `${b.color}aa`);
-            grad.addColorStop(1, "transparent");
-            ctx3D.fillStyle = grad;
-            ctx3D.globalAlpha = alpha * 0.65;
-            ctx3D.beginPath();
-            ctx3D.moveTo(-14, 0); ctx3D.lineTo(14, 0);
-            ctx3D.lineTo(36, -170 * b.scale); ctx3D.lineTo(-36, -170 * b.scale);
-            ctx3D.closePath(); ctx3D.fill();
-          }
-          ctx3D.restore();
-        });
-
-        particles3D = particles3D.filter((p) => p.life > 0);
-        particles3D.forEach((p) => {
-          p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.z += p.vz; p.rot += p.vrot; p.life -= 0.02;
-          const scale = Math.max(0.25, 1 + p.z * 0.0025);
-          ctx3D.save();
-          ctx3D.translate(p.x, p.y); ctx3D.rotate(p.rot);
-          ctx3D.globalAlpha = Math.max(0, p.life);
-          ctx3D.shadowColor = p.color; ctx3D.shadowBlur = 14; ctx3D.fillStyle = p.color;
-          ctx3D.beginPath(); ctx3D.arc(0, 0, p.r * scale, 0, Math.PI * 2); ctx3D.fill();
-          ctx3D.restore();
-        });
-
-        if (particles3D.length > 0 || beams3D.length > 0) requestAnimationFrame(tick3D);
-        else anim3DRunning = false;
-      }
-
-      let toastTimer = null, bannerTimer = null, badge3DTimer = null, rocketLaunchTimer = null;
-      function showToast(text) {
-        const toast = document.getElementById("coinToast");
-        toast.textContent = text;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
-      }
-
-      function playRocketLaunchScreen(lv) {
-        const stage = document.getElementById("rocketLaunchStage");
-        const ship = document.getElementById("rlShip");
-        document.getElementById("rlIcon").textContent = "🚀";
-        document.getElementById("rlTag").textContent = `BLAST LV.${lv} • +250M`;
-        stage.classList.remove("active");
-        ship.style.animation = "none";
-        void stage.offsetWidth;
-        ship.style.animation = "";
-        stage.classList.add("active");
-        clearTimeout(rocketLaunchTimer);
-        rocketLaunchTimer = setTimeout(() => stage.classList.remove("active"), 2000);
-      }
-
-      function playGift3DEffect(gift, qty, isBlast = false) {
-        const cx = window.innerWidth * 0.5;
-        const cy = window.innerHeight * 0.48;
-        const scale = isBlast ? 1.85 : (qty >= 99 ? 1.45 : qty >= 10 ? 1.25 : 1);
-
-        const banner = document.getElementById("giftBanner");
-        banner.textContent = isBlast ? `🚀 NỔ TÊN LỬA LV.${state.rocketLv}! +250M` : `${FROM} tặng ${gift.icon} ${gift.name} x${qty}`;
-        banner.classList.add("show");
-        clearTimeout(bannerTimer);
-        bannerTimer = setTimeout(() => banner.classList.remove("show"), 2300);
-
-        if (isBlast) {
-          playRocketLaunchScreen(state.rocketLv || 1);
-        } else {
-          const badge = document.getElementById("gift3DBadge");
-          document.getElementById("gift3DIco").textContent = gift.icon;
-          document.getElementById("gift3DNm").textContent = `${gift.name} x${qty}`;
-          badge.classList.add("show");
-          clearTimeout(badge3DTimer);
-          badge3DTimer = setTimeout(() => badge.classList.remove("show"), 1700);
+      let toastTimer,bannerTimer,launchTimer;
+      function showToast(msg){const el=document.getElementById("coinToast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1500);}
+      function playGift3D(gift,qty,isBlast=false){
+        const banner=document.getElementById("giftBanner");
+        banner.textContent=isBlast?`🚀 NỔ TÊN LỬA LV.${state.rocketLv}! +250M`:`${FROM} tặng ${gift.icon} ${gift.name} x${qty}`;
+        banner.classList.add("show");clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>banner.classList.remove("show"),2200);
+        if(isBlast){
+          const stage=document.getElementById("rocketLaunchStage");
+          document.getElementById("rlTag").textContent=`BLAST LV.${state.rocketLv} • +250M`;
+          stage.classList.remove("active");void stage.offsetWidth;stage.classList.add("active");
+          clearTimeout(launchTimer);launchTimer=setTimeout(()=>stage.classList.remove("active"),2000);
         }
-
-        beams3D.push({ x: cx, y: cy, angle: 0, life: 1.15, color: isBlast ? "#38bdf8" : (gift.color || "#fde047"), scale });
-
-        const count = isBlast ? 110 : (qty >= 99 ? 65 : qty >= 10 ? 45 : 28);
-        for (let i = 0; i < count; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const spd = (isBlast ? 3.8 : 2.2) + Math.random() * 6.5 * scale;
-          const py = isBlast ? (window.innerHeight * (0.25 + Math.random() * 0.55)) : (cy + 35);
-          particles3D.push({
-            x: cx, y: py,
-            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - (isBlast ? 4.2 : 2.6),
-            z: (Math.random() - 0.5) * 160, vz: (Math.random() - 0.5) * 4,
-            r: 3 + Math.random() * 5, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.25,
-            life: 0.95 + Math.random() * 0.45,
-            color: i % 3 === 0 ? "#ffffff" : (isBlast ? "#fb923c" : (gift.color || "#fde047"))
-          });
-        }
-        if (!anim3DRunning) { anim3DRunning = true; requestAnimationFrame(tick3D); }
+        const cx=innerWidth/2,cy=innerHeight/2;
+        for(let i=0;i<(isBlast?95:28);i++){const a=Math.random()*Math.PI*2,s=2.5+Math.random()*6.5;particles3D.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,r:3+Math.random()*4,life:1,color:i%3?gift.color:"#fff"});}
+        if(!anim3D){anim3D=true;requestAnimationFrame(tick3D);}
       }
 
-      function syncWalletUI(animate = false, deltaText = "") {
-        const txt = fmt(state.wallet);
-        const pill = document.getElementById("roomWalletPill");
-        const wText = document.getElementById("walletText");
-        pill.textContent = `Ví: ${txt}`;
-        wText.textContent = txt;
-        if (animate) {
-          pill.classList.remove("wallet-pop");
-          void pill.offsetWidth;
-          pill.classList.add("wallet-pop");
-          setTimeout(() => pill.classList.remove("wallet-pop"), 900);
-          showToast(deltaText || `+${fmt(TOPUP_AMOUNT)}`);
-        }
+      function syncWallet(){const s=fmt(state.wallet);document.getElementById("roomWalletPill").textContent=`Ví: ${s}`;document.getElementById("walletText").textContent=s;document.getElementById("giftBalText").textContent=s;}
+      function renderChat(){document.getElementById("chatLog").innerHTML=state.chats.slice(-6).map(m=>`<div class="chat-bubble">${m}</div>`).join("");}
+      function renderRocket(){
+        const lv=state.rocketLv||1,target=ROCKET_TARGETS[lv]||100000000;
+        const pct=Math.min(100,Math.floor((Number(state.rocketEnergy||0)/target)*100));
+        document.getElementById("floatRocketLv").textContent=`LV.${lv}`;
+        document.getElementById("floatRocketPct").textContent=`${pct}%`;
+        document.getElementById("rkEnergyText").textContent=`${fmt(state.rocketEnergy)} / ${fmt(target)}`;
+        document.getElementById("rkMeterFill").style.height=`${pct}%`;
+        document.getElementById("rkPct").textContent=`${pct}%`;
+        document.getElementById("grbTitle").textContent=`Phóng LV${lv} Rocket • ${pct}%`;
+        document.getElementById("grbSub").textContent=`${fmt(state.rocketEnergy/1000000)}M / ${fmt(target/1000000)}M`;
+        document.querySelectorAll("[data-lv]").forEach(b=>b.classList.toggle("active",Number(b.dataset.lv)===lv));
       }
-
-      function renderGifts() {
-        const open = !!state.giftOpen;
-        document.getElementById("giftModal").classList.toggle("open", open);
-        if (!open) return;
-        document.querySelectorAll("[data-gtab]").forEach((b) => b.classList.toggle("active", b.dataset.gtab === state.giftTab));
-        const list = GIFT_TABS[state.giftTab] || GIFT_TABS.gift;
-        const active = getCurrentGift();
-        const grid = document.getElementById("giftGrid");
-        grid.innerHTML = "";
-        list.forEach((gf) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `gift-card ${gf.id === active.id ? "active" : ""}`;
-          const priceTxt = gf.cost === 0 ? "Miễn phí" : fmt(gf.cost);
-          btn.innerHTML = `<div class="ico">${gf.icon}</div><div class="nm">${gf.name}</div><div class="pr">${priceTxt}</div>`;
-          btn.addEventListener("click", () => { state.selectedGiftId = gf.id; save(); renderGifts(); });
-          grid.appendChild(btn);
+      function renderGifts(){
+        renderRocket();syncWallet();
+        document.querySelectorAll("[data-gtab]").forEach(b=>b.classList.toggle("active",b.dataset.gtab===state.giftTab));
+        const list=GIFT_TABS[state.giftTab]||GIFT_TABS.gift,active=getCurrentGift();
+        document.getElementById("giftGrid").innerHTML="";
+        list.forEach(gf=>{
+          const btn=document.createElement("button");btn.type="button";btn.className=`gift-card ${gf.id===active.id?"active":""}`;
+          btn.innerHTML=`<div class="ico">${gf.icon}</div><div class="nm">${gf.name}</div><div class="pr">${fmt(gf.cost/1000000)}M</div>`;
+          btn.addEventListener("click",()=>{state.selectedGiftId=gf.id;save();renderGifts();});
+          document.getElementById("giftGrid").appendChild(btn);
         });
       }
-
-      function renderRocket() {
-        const lv = state.rocketLv || 1;
-        const target = ROCKET_TARGETS[lv] || 100000000;
-        const energy = Math.max(0, Number(state.rocketEnergy || 0));
-        const pct = Math.min(100, Math.floor((energy / target) * 100));
-
-        document.getElementById("bannerLv").textContent = `LV${lv}`;
-        document.getElementById("bannerSub").textContent = `${fmt(energy / 1000000)}M / ${fmt(target / 1000000)}M • Tặng quà để bơm`;
-
-        document.getElementById("rocketModal").classList.toggle("open", !!state.rocketOpen);
-        if (!state.rocketOpen) return;
-
-        document.querySelectorAll("[data-lv]").forEach((b) => b.classList.toggle("active", Number(b.dataset.lv) === lv));
-        document.querySelectorAll("[data-rktab]").forEach((b) => b.classList.toggle("active", b.dataset.rktab === state.rocketTab));
-
-        const shipIcons = { 1: "🛸", 2: "✈️", 3: "🚀" };
-        document.getElementById("rkIcon").textContent = shipIcons[lv] || "🚀";
-        document.getElementById("rkLabel").textContent = `Cấp ${lv} • Mốc ${fmt(target / 1000000)}M`;
-        document.getElementById("rkEnergyText").textContent = `${fmt(energy)} / ${fmt(target)}`;
-        document.getElementById("rkMeterFill").style.height = `${pct}%`;
-        document.getElementById("rkPct").textContent = `${pct}%`;
-
-        const items = REWARD_TABS[state.rocketTab] || REWARD_TABS.TOP1;
-        document.getElementById("rkRewards").innerHTML = items.map((it) => `
-          <div class="rk-rew"><div class="e">${it.e}</div><div>${it.t}</div></div>
-        `).join("");
+      function renderRoundStrip(gameId,stripId,countId){
+        const drops=state.dropsByGame[gameId]||[];
+        document.getElementById(countId).textContent=`${drops.length} vòng`;
+        document.getElementById(stripId).innerHTML=drops.length?drops.slice(0,15).map(d=>`<span class="round-pill">V${d.round} ${d.icon}</span>`).join(""):"Chưa có vòng nào.";
       }
-
-      function updateUtcCountdown() {
-        const now = new Date();
-        const nextUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0);
-        const diff = Math.max(0, Math.floor((nextUtc - now.getTime()) / 1000));
-        const h = pad2(Math.floor(diff / 3600));
-        const m = pad2(Math.floor((diff % 3600) / 60));
-        const s = pad2(diff % 60);
-        const el = document.getElementById("rkReset");
-        if (el) el.textContent = `Đặt lại đếm ngược UTC+0: ${h} : ${m} : ${s}`;
-      }
-
-      let spinTick = 0;
-      const spinTimers = {}, nextTimers = {};
-
-      function advanceRound(gameId) {
-        clearTimeout(nextTimers[gameId]);
-        const cur = state.clocks[gameId];
-        if (!cur) return;
-        cur.round += 1; cur.sec = DURATION; cur.phase = "betting"; cur.winIdx = null; cur.payout = 0; cur.bets = {};
-        save(); renderGames();
-        if (state.modalOpen && state.activeId === gameId) renderModal();
-      }
-
-      function pickWinIndex(betsSnap) {
-        const betEntries = Object.entries(betsSnap).filter(([, amt]) => Number(amt) > 0);
-        if (betEntries.length > 0 && Math.random() < 0.45) return Number(betEntries[Math.floor(Math.random() * betEntries.length)][0]);
-        return Math.floor(Math.random() * 8);
-      }
-
-      function runSpin(game) {
-        const c = state.clocks[game.id];
-        if (!c || c.phase === "spinning") return;
-        c.phase = "spinning"; c.winIdx = null; c.payout = 0;
-        save(); renderGames();
-        if (state.modalOpen && state.activeId === game.id) renderModal();
-
-        clearTimeout(spinTimers[game.id]);
-        spinTimers[game.id] = setTimeout(() => {
-          const cur = state.clocks[game.id];
-          if (!cur || cur.phase !== "spinning") return;
-          const betsSnap = { ...(cur.bets || {}) };
-          const winIdx = pickWinIndex(betsSnap);
-          const winIcon = game.doors[winIdx];
-          const winBet = Number(betsSnap[winIdx] || 0);
-          const payout = winBet > 0 ? winBet * MULTS[winIdx] : 0;
-
-          cur.winIdx = winIdx; cur.payout = payout; cur.phase = "result";
-          if (payout > 0) state.wallet += payout;
-
-          state.dropsByGame[game.id].unshift({ round: cur.round, icon: winIcon, mult: MULTS[winIdx], stamp: nowStamp() });
-          state.dropsByGame[game.id] = state.dropsByGame[game.id].slice(0, 30);
-
-          const picks = Object.entries(betsSnap).filter(([, amt]) => Number(amt) > 0).map(([idx, amt]) => {
-            const i = Number(idx), betAmt = Number(amt);
-            return { doorIdx: i, icon: game.doors[i], bet: betAmt, reward: i === winIdx ? betAmt * MULTS[i] : 0 };
-          });
-          if (picks.length > 0) {
-            state.historyByGame[game.id].unshift({ gameId: game.id, gameName: game.name, round: cur.round, stamp: nowStamp(), winIdx, winIcon, mult: MULTS[winIdx], payout, picks });
-            state.historyByGame[game.id] = state.historyByGame[game.id].slice(0, 30);
-          }
-
-          save(); renderGames();
-          if (state.modalOpen && state.activeId === game.id) renderModal();
-          if (state.profileOpen) renderProfile();
-
-          clearTimeout(nextTimers[game.id]);
-          nextTimers[game.id] = setTimeout(() => advanceRound(game.id), RESULT_HOLD_MS);
-        }, SPIN_MS);
-      }
-
-      function renderChat() {
-        document.getElementById("chatLog").innerHTML = state.chats.slice(-4).map((m) => `<div>• ${m}</div>`).join("");
-      }
-
-      function getProfileList() {
-        if (state.profileGameId) return state.historyByGame[state.profileGameId] || [];
-        return GAMES.flatMap((g) => state.historyByGame[g.id] || []).sort((a, b) => (a.stamp < b.stamp ? 1 : -1));
-      }
-
-      function renderProfile() {
-        const modal = document.getElementById("profileModal");
-        modal.classList.toggle("open", !!state.profileOpen);
-        if (!state.profileOpen) return;
-        const scopeGame = GAMES.find((g) => g.id === state.profileGameId);
-        document.getElementById("profileScope").textContent = scopeGame ? `Lịch sử riêng: ${scopeGame.icon} ${scopeGame.name}` : "Tổng hợp tất cả trò chơi";
-        const wrap = document.getElementById("profileCards");
-        const list = getProfileList();
-        if (!list.length) { wrap.innerHTML = `<div class="round-card"><div class="rc-empty">Chưa có vòng đặt cược nào.</div></div>`; return; }
-        wrap.innerHTML = list.map((h) => `
-          <div class="round-card">
-            <div class="rc-top"><span>Vòng ${h.round} • ${h.gameName}</span><span>${h.stamp}</span></div>
-            <div class="rc-result">Kết quả giải thưởng ${h.winIcon}</div>
-            <div class="rc-cols"><span>Lựa chọn của bạn</span><span>Đặt cược</span><span>Phần thưởng</span></div>
-            ${h.picks.map((p) => `
-              <div class="rc-row">
-                <div class="door-cell">${p.icon}</div>
-                <div><span class="rc-coin">🪙 ${fmt(p.bet)}</span></div>
-                <div><span class="rc-coin">🪙 ${fmt(p.reward)}</span></div>
-              </div>
-            `).join("")}
-          </div>
-        `).join("");
-      }
-
-      function renderGames() {
-        const grid = document.getElementById("gamesGrid");
-        grid.innerHTML = "";
-        GAMES.forEach((g) => {
-          const c = state.clocks[g.id];
-          const drops = state.dropsByGame[g.id] || [];
-          const lastIcon = drops[0] ? drops[0].icon : g.icon;
-          const el = document.createElement("button");
-          el.type = "button";
-          el.className = `game-tile ${g.id === state.activeId ? "active" : ""}`;
-          const status = c.phase === "spinning" ? "SPIN" : c.phase === "result" ? `V${c.round} XONG` : `V${c.round} • ${c.sec}s`;
-          el.innerHTML = `<div class="ico">${g.icon}</div><div class="nm">${g.name}</div><div class="tm">${status}</div><div class="last-drop">Ra: ${lastIcon}</div>`;
-          el.addEventListener("click", () => { state.activeId = g.id; state.modalOpen = true; save(); renderGames(); renderModal(); });
+      function renderGamesGrid(){
+        const grid=document.getElementById("gamesGrid");grid.innerHTML="";
+        GAMES.forEach(g=>{
+          const c=state.clocks[g.id],el=document.createElement("button");el.type="button";el.className="game-tile";
+          el.innerHTML=`<div class="ico">${g.icon}</div><div class="nm">${g.name}</div><div class="tm">${c.phase==="spinning"?"SPIN":`V${c.round} • ${c.sec}s`}</div>`;
+          el.addEventListener("click",()=>{state.activeId=g.id;document.getElementById("appsDrawer").classList.remove("open");openGameModal();});
           grid.appendChild(el);
         });
-        syncWalletUI(false);
-        renderRocket();
-        renderGifts();
+        const g=getGame();document.getElementById("drawerStripTitle").textContent=`Số vòng • ${g.name}`;
+        renderRoundStrip(g.id,"drawerRoundStrip","drawerStripCount");
+        document.getElementById("floatFruitTimer").textContent=`${state.clocks.fruit.sec}s`;
       }
 
-      function renderModal() {
-        const modal = document.getElementById("gameModal");
-        modal.classList.toggle("open", !!state.modalOpen);
-        if (!state.modalOpen) return;
-        const g = getGame(), c = getClock();
-        document.getElementById("gmTitle").textContent = `${g.icon} ${g.name} (8 cửa)`;
-        syncWalletUI(false);
-        document.getElementById("roundBadge").textContent = `Vòng #${c.round}`;
-        const tEl = document.getElementById("gmTimer");
-        tEl.className = "gm-timer";
-        if (c.phase === "spinning") { tEl.textContent = "SPIN"; tEl.classList.add("spin"); }
-        else if (c.phase === "result") { tEl.textContent = "0s"; tEl.classList.add("done"); }
-        else { tEl.textContent = `${c.sec}s`; }
-
-        const doorsEl = document.getElementById("doors8");
-        doorsEl.innerHTML = "";
-        const spinIdx = spinTick % 8;
-        g.doors.forEach((emo, idx) => {
-          const bet = Number(c.bets[idx] || 0);
-          const box = document.createElement("button");
-          box.type = "button"; box.className = "door-box";
-          if (bet > 0) box.classList.add("bet");
-          if (c.phase === "spinning" && idx === spinIdx) box.classList.add("spin");
-          if (c.phase === "result" && c.winIdx === idx) box.classList.add("win");
-          box.innerHTML = `<div class="door-emo">${emo}</div><div class="door-mult">x${MULTS[idx]}</div><div class="door-bet">${bet ? `${fmt(bet / 1000000)}M` : "-"}</div>`;
-          box.addEventListener("click", () => {
-            if (c.phase !== "betting") return;
-            const amt = Math.min(state.chip, state.wallet);
-            if (amt <= 0) return;
-            state.wallet -= amt; c.bets[idx] = (c.bets[idx] || 0) + amt;
-            save(); renderModal();
-          });
-          doorsEl.appendChild(box);
+      let spinTick=0;const spinTimers={},nextTimers={};
+      function advanceRound(id){clearTimeout(nextTimers[id]);const c=state.clocks[id];c.round+=1;c.sec=DURATION;c.phase="betting";c.winIdx=null;c.payout=0;c.bets={};save();renderGamesGrid();if(document.getElementById("gameModal").classList.contains("open")&&state.activeId===id)renderGameModal();}
+      function runSpin(game){
+        const c=state.clocks[game.id];if(!c||c.phase==="spinning")return;c.phase="spinning";save();renderGamesGrid();
+        clearTimeout(spinTimers[game.id]);
+        spinTimers[game.id]=setTimeout(()=>{
+          const snap={...c.bets},entries=Object.entries(snap).filter(([,v])=>v>0);
+          const winIdx=entries.length&&Math.random()<.45?Number(entries[Math.floor(Math.random()*entries.length)][0]):Math.floor(Math.random()*8);
+          const winIcon=game.doors[winIdx],payout=Number(snap[winIdx]||0)*MULTS[winIdx];
+          c.winIdx=winIdx;c.payout=payout;c.phase="result";if(payout>0)state.wallet+=payout;
+          state.dropsByGame[game.id].unshift({round:c.round,icon:winIcon,mult:MULTS[winIdx],stamp:nowStamp()});
+          state.dropsByGame[game.id]=state.dropsByGame[game.id].slice(0,30);
+          if(entries.length){state.historyByGame[game.id].unshift({round:c.round,gameName:game.name,stamp:nowStamp(),winIcon,payout,picks:entries.map(([i,b])=>({icon:game.doors[i],bet:b,reward:Number(i)===winIdx?b*MULTS[i]:0}))});state.historyByGame[game.id]=state.historyByGame[game.id].slice(0,20);}
+          save();syncWallet();renderGamesGrid();renderGameModal();
+          clearTimeout(nextTimers[game.id]);nextTimers[game.id]=setTimeout(()=>advanceRound(game.id),RESULT_HOLD_MS);
+        },SPIN_MS);
+      }
+      function renderGameModal(){
+        const g=getGame(),c=getClock();
+        document.getElementById("gmTitle").textContent=`${g.icon} ${g.name}`;
+        document.getElementById("gmTimer").textContent=c.phase==="spinning"?"SPIN":`${c.sec}s`;
+        document.getElementById("roundBadge").textContent=`Vòng #${c.round}`;
+        const doors=document.getElementById("doors8");doors.innerHTML="";
+        g.doors.forEach((emo,idx)=>{
+          const bet=Number(c.bets[idx]||0),b=document.createElement("button");b.type="button";
+          b.className=`door-box ${bet?"bet":""} ${c.phase==="spinning"&&idx===spinTick%8?"spin":""} ${c.phase==="result"&&c.winIdx===idx?"win":""}`;
+          b.innerHTML=`<div class="door-emo">${emo}</div><div class="door-mult">x${MULTS[idx]}</div><div class="door-bet">${bet?`${fmt(bet/1000000)}M`:"-"}</div>`;
+          b.addEventListener("click",()=>{if(c.phase!=="betting")return;const amt=Math.min(state.chip,state.wallet);if(!amt)return;state.wallet-=amt;c.bets[idx]=(c.bets[idx]||0)+amt;save();syncWallet();renderGameModal();});
+          doors.appendChild(b);
         });
-
-        const total = sumBets(c);
-        document.getElementById("betSummary").innerHTML = total ? `Đã cược <strong>${fmt(total / 1000000)}M</strong> • Vòng #${c.round}` : `Chưa đặt cược • Vòng #${c.round}`;
-        const spinBtn = document.getElementById("btnSpinNow");
-        spinBtn.classList.toggle("ready", c.phase === "betting" && total > 0);
-        spinBtn.disabled = c.phase !== "betting";
-        document.getElementById("btnClear").disabled = c.phase !== "betting";
-
-        const drops = state.dropsByGame[g.id] || [];
-        document.getElementById("dropCount").textContent = `${drops.length} vòng`;
-        document.getElementById("dropStrip").innerHTML = drops.length ? drops.slice(0, 12).map((d) => `<span class="drop-pill">V${d.round} ${d.icon}</span>`).join("") : "Chưa có vòng nào.";
-
-        const winOv = document.getElementById("winOverlay");
-        if (c.phase === "result") {
-          const winEmo = g.doors[c.winIdx];
-          document.getElementById("winIcon").textContent = winEmo;
-          document.getElementById("winAmount").textContent = c.payout > 0 ? `+${fmt(c.payout)}` : "0";
-          document.getElementById("winSub").textContent = c.payout > 0 ? `Vòng ${c.round} • ${g.name}: TRÚNG ${winEmo} (x${MULTS[c.winIdx]})!` : `Vòng ${c.round} • ${g.name}: Ra ${winEmo} (x${MULTS[c.winIdx]})`;
-          winOv.classList.add("open");
-        } else winOv.classList.remove("open");
+        const total=sumBets(c);document.getElementById("betSummary").textContent=total?`Đã cược ${fmt(total/1000000)}M`:"Chưa đặt cược";
+        renderRoundStrip(g.id,"modalRoundStrip","modalStripCount");
+        const ov=document.getElementById("winOverlay");
+        if(c.phase==="result"){document.getElementById("winIcon").textContent=g.doors[c.winIdx];document.getElementById("winAmount").textContent=c.payout?`+${fmt(c.payout)}`:"0";document.getElementById("winSub").textContent=`Ra ${g.doors[c.winIdx]} (x${MULTS[c.winIdx]})`;ov.classList.add("open");}else ov.classList.remove("open");
+      }
+      function openGameModal(){renderGameModal();document.getElementById("gameModal").classList.add("open");}
+      function renderProfile(){
+        const list=GAMES.flatMap(g=>state.historyByGame[g.id]||[]).slice(0,20);
+        document.getElementById("profileCards").innerHTML=list.length?list.map(h=>`<div class="round-card"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;"><span>Vòng ${h.round} • ${h.gameName}</span><span>${h.stamp}</span></div><div style="margin-top:4px;font-weight:900;">Kết quả: ${h.winIcon} • +${fmt(h.payout)}</div>${h.picks.map(p=>`<div class="rc-row"><div>${p.icon}</div><div>${fmt(p.bet)}</div><div>${fmt(p.reward)}</div></div>`).join("")}</div>`).join(""):`<div class="round-card" style="text-align:center;">Chưa có lịch sử.</div>`;
       }
 
-      document.querySelectorAll("[data-chip]").forEach((btn) => btn.addEventListener("click", () => {
-        state.chip = Number(btn.dataset.chip);
-        document.querySelectorAll("[data-chip]").forEach((b) => b.classList.toggle("active", b === btn));
-        save();
-      }));
+      const drawer=document.getElementById("appsDrawer"),sheet=document.getElementById("drawerSheet");
+      let ty=0;
+      sheet.addEventListener("touchstart",e=>{ty=e.touches[0].clientY;},{passive:true});
+      sheet.addEventListener("touchmove",e=>{const dy=e.touches[0].clientY-ty;if(dy>0)sheet.style.transform=`translateY(${dy}px)`;},{passive:true});
+      sheet.addEventListener("touchend",e=>{const dy=e.changedTouches[0].clientY-ty;sheet.style.transform="";if(dy>80)drawer.classList.remove("open");});
+      document.getElementById("drawerHandle").addEventListener("click",()=>drawer.classList.remove("open"));
+      drawer.addEventListener("click",e=>{if(e.target===drawer)drawer.classList.remove("open");});
 
-      document.getElementById("btnClear").addEventListener("click", () => {
-        const c = getClock();
-        if (c.phase !== "betting") return;
-        state.wallet += sumBets(c); c.bets = {}; save(); renderModal();
-      });
-      document.getElementById("btnSpinNow").addEventListener("click", () => runSpin(getGame()));
-      document.getElementById("btnNextRound").addEventListener("click", () => advanceRound(state.activeId));
+      document.getElementById("btnOpenApps").addEventListener("click",()=>{renderGamesGrid();drawer.classList.add("open");});
+      document.getElementById("floatGameFruit").addEventListener("click",()=>{state.activeId="fruit";openGameModal();});
+      document.getElementById("gmClose").addEventListener("click",()=>document.getElementById("gameModal").classList.remove("open"));
+      document.getElementById("btnClear").addEventListener("click",()=>{const c=getClock();if(c.phase!=="betting")return;state.wallet+=sumBets(c);c.bets={};save();syncWallet();renderGameModal();});
+      document.getElementById("btnSpinNow").addEventListener("click",()=>runSpin(getGame()));
+      document.getElementById("btnNextRound").addEventListener("click",()=>advanceRound(state.activeId));
+      document.querySelectorAll("[data-chip]").forEach(b=>b.addEventListener("click",()=>{state.chip=Number(b.dataset.chip);document.querySelectorAll("[data-chip]").forEach(x=>x.classList.toggle("active",x===b));}));
 
-      const openProfile = (gameId = null) => { state.profileGameId = gameId; state.profileOpen = true; save(); renderProfile(); };
-      const closeProfile = () => { state.profileOpen = false; save(); renderProfile(); };
-      document.getElementById("btnOpenProfile").addEventListener("click", () => openProfile(null));
-      document.getElementById("btnModalProfile").addEventListener("click", () => openProfile(state.activeId));
-      document.getElementById("btnCloseProfile").addEventListener("click", closeProfile);
-      document.getElementById("btnClearHistory").addEventListener("click", () => {
-        if (state.profileGameId) { state.historyByGame[state.profileGameId] = []; state.dropsByGame[state.profileGameId] = []; }
-        else GAMES.forEach((g) => { state.historyByGame[g.id] = []; state.dropsByGame[g.id] = []; });
-        save(); renderProfile(); renderGames(); if (state.modalOpen) renderModal();
-      });
-
-      document.querySelectorAll("[data-gtab]").forEach((b) => b.addEventListener("click", () => {
-        state.giftTab = b.dataset.gtab;
-        const first = (GIFT_TABS[state.giftTab] || GIFT_TABS.gift)[0];
-        if (first) state.selectedGiftId = first.id;
-        save(); renderGifts();
-      }));
-
-      document.getElementById("btnOpenGifts").addEventListener("click", () => { state.giftOpen = true; save(); renderGifts(); });
-      document.getElementById("btnCloseGifts").addEventListener("click", () => { state.giftOpen = false; save(); renderGifts(); });
-      document.getElementById("btnSendGift").addEventListener("click", () => {
-        const gf = getCurrentGift();
-        const qty = Number(document.getElementById("giftQty").value || 1);
-        const totalCost = gf.cost * qty;
-        if (state.wallet < totalCost) { showToast("Không đủ xu"); return; }
-
-        state.wallet -= totalCost;
-        state.rocketEnergy = Number(state.rocketEnergy || 0) + totalCost;
-
-        const target = ROCKET_TARGETS[state.rocketLv || 1] || 100000000;
-        let blasted = false;
-        if (target > 0 && state.rocketEnergy >= target) {
-          blasted = true;
-          state.rocketEnergy = 0;
-          state.wallet += 250000000;
-          const ship = document.getElementById("rkShip");
-          if (ship) { ship.classList.add("launch"); setTimeout(() => ship.classList.remove("launch"), 900); }
+      const openGifts=()=>{renderGifts();document.getElementById("giftModal").classList.add("open");};
+      document.getElementById("btnOpenGifts").addEventListener("click",openGifts);
+      document.getElementById("giftModal").addEventListener("click",e=>{if(e.target.id==="giftModal")document.getElementById("giftModal").classList.remove("open");});
+      document.getElementById("giftBannerGo").addEventListener("click",()=>{document.getElementById("giftModal").classList.remove("open");openRocket();});
+      document.querySelectorAll("[data-gtab]").forEach(b=>b.addEventListener("click",()=>{state.giftTab=b.dataset.gtab;state.selectedGiftId=GIFT_TABS[state.giftTab][0].id;renderGifts();}));
+      document.getElementById("btnSendGift").addEventListener("click",()=>{
+        const gf=getCurrentGift(),qty=Number(document.getElementById("giftQty").value||1),cost=gf.cost*qty;
+        if(state.wallet<cost){showToast("Không đủ xu");return;}
+        state.wallet-=cost;state.rocketEnergy+=cost;
+        const target=ROCKET_TARGETS[state.rocketLv||1]||100000000;
+        let blast=false;
+        if(state.rocketEnergy>=target){
+          blast=true;state.rocketEnergy=0;state.wallet+=250000000;
+          document.getElementById("giftModal").classList.remove("open");
           showToast("🚀 NỔ TÊN LỬA! +250M");
-          state.chats.push(`${FROM} bơm ${gf.icon} ${gf.name} x${qty} → NỔ TÊN LỬA LV.${state.rocketLv}!`);
-        } else {
-          const pct = Math.floor((state.rocketEnergy / target) * 100);
-          showToast(`${gf.icon} x${qty} • ${pct}% Lv.${state.rocketLv}`);
-          state.chats.push(`${FROM} tặng ${gf.icon} ${gf.name} x${qty}`);
         }
-
-        playGift3DEffect(gf, qty, blasted);
-        save(); syncWalletUI(false); renderRocket(); renderChat();
+        state.chats.push(`<span class="who">${FROM}</span> tặng ${gf.icon} ${gf.name} x${qty}`);
+        playGift3D(gf,qty,blast);save();syncWallet();renderRocket();renderChat();
       });
 
-      const openRocket = () => { state.rocketOpen = true; save(); renderRocket(); updateUtcCountdown(); };
-      document.getElementById("btnOpenRocket").addEventListener("click", openRocket);
-      document.getElementById("rocketBanner").addEventListener("click", openRocket);
-      document.getElementById("btnCloseRocket").addEventListener("click", () => { state.rocketOpen = false; save(); renderRocket(); });
-      document.getElementById("btnRocketToGift").addEventListener("click", () => { state.giftOpen = true; save(); renderGifts(); });
-      document.querySelectorAll("[data-lv]").forEach((b) => b.addEventListener("click", () => { state.rocketLv = Number(b.dataset.lv); save(); renderRocket(); }));
-      document.querySelectorAll("[data-rktab]").forEach((b) => b.addEventListener("click", () => { state.rocketTab = b.dataset.rktab; save(); renderRocket(); }));
-      document.getElementById("btnToggleRules").addEventListener("click", () => document.getElementById("rkRulesBox").classList.toggle("open"));
+      const openRocket=()=>{renderRocket();document.getElementById("rocketModal").classList.add("open");};
+      document.getElementById("btnOpenRocket").addEventListener("click",openRocket);
+      document.getElementById("floatRocket").addEventListener("click",openRocket);
+      document.getElementById("btnDrawerRocket").addEventListener("click",()=>{drawer.classList.remove("open");openRocket();});
+      document.getElementById("btnCloseRocket").addEventListener("click",()=>document.getElementById("rocketModal").classList.remove("open"));
+      document.getElementById("btnRocketToGift").addEventListener("click",openGifts);
+      document.getElementById("btnToggleRules").addEventListener("click",()=>document.getElementById("rkRulesBox").classList.toggle("open"));
+      document.querySelectorAll("[data-lv]").forEach(b=>b.addEventListener("click",()=>{state.rocketLv=Number(b.dataset.lv);save();renderRocket();}));
 
-      document.getElementById("gmClose").addEventListener("click", () => { state.modalOpen = false; save(); renderModal(); });
-      document.getElementById("btnTopupCoin").addEventListener("click", () => { state.wallet += TOPUP_AMOUNT; save(); syncWalletUI(true); });
-      document.getElementById("chatSend").addEventListener("click", () => {
-        const inp = document.getElementById("chatInput"); const v = inp.value.trim();
-        if (!v) return;
-        state.chats.push(`${FROM}: ${v}`); inp.value = ""; save(); renderChat();
-      });
+      const openProfile=()=>{renderProfile();document.getElementById("profileModal").classList.add("open");};
+      document.getElementById("btnOpenProfile").addEventListener("click",openProfile);
+      document.getElementById("btnDrawerProfile").addEventListener("click",()=>{drawer.classList.remove("open");openProfile();});
+      document.getElementById("btnModalProfile").addEventListener("click",openProfile);
+      document.getElementById("btnCloseProfile").addEventListener("click",()=>document.getElementById("profileModal").classList.remove("open"));
+      document.getElementById("btnClearHistory").addEventListener("click",()=>{GAMES.forEach(g=>{state.historyByGame[g.id]=[];state.dropsByGame[g.id]=[];});save();renderProfile();renderGamesGrid();});
 
-      setInterval(() => { if (state.modalOpen && getClock().phase === "spinning") { spinTick += 1; renderModal(); } }, 120);
-      setInterval(() => {
-        let changed = false;
-        GAMES.forEach((g) => {
-          const c = state.clocks[g.id];
-          if (c.phase !== "betting") return;
-          changed = true;
-          if (c.sec > 1) c.sec -= 1; else { c.sec = 0; runSpin(g); }
-        });
-        updateUtcCountdown();
-        if (changed) { save(); renderGames(); if (state.modalOpen) renderModal(); }
-      }, 1000);
+      const topup=()=>{state.wallet+=TOPUP_AMOUNT;save();syncWallet();showToast("+500.000.000");};
+      document.getElementById("btnTopupCoin").addEventListener("click",topup);
+      document.getElementById("roomWalletPill").addEventListener("click",topup);
+      document.getElementById("chatSend").addEventListener("click",()=>{const inp=document.getElementById("chatInput"),v=inp.value.trim();if(!v)return;state.chats.push(`<span class="who">${FROM}:</span> ${v}`);inp.value="";save();renderChat();});
 
-      renderChat(); renderGames(); renderModal(); renderProfile(); updateUtcCountdown();
+      setInterval(()=>{if(document.getElementById("gameModal").classList.contains("open")&&getClock().phase==="spinning"){spinTick+=1;renderGameModal();}},120);
+      setInterval(()=>{let changed=false;GAMES.forEach(g=>{const c=state.clocks[g.id];if(c.phase!=="betting")return;changed=true;if(c.sec>1)c.sec-=1;else{c.sec=0;runSpin(g);}});if(changed){save();renderGamesGrid();if(document.getElementById("gameModal").classList.contains("open"))renderGameModal();}},1000);
+
+      syncWallet();renderChat();renderRocket();renderGamesGrid();
     })();
   </script>
 </body>
