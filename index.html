@@ -1,478 +1,788 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-<title>MC King Boy • Phòng 47094059</title>
-<style>
-  :root{
-    --bg1:#140c06;--bg2:#2a170a;--panel:#221308;
-    --gold:#ffd54f;--gold2:#f59e0b;--green:#22c55e;
-    --line:rgba(255,213,79,.45);--txt:#fffbeb;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{
-    margin:0;min-height:100vh;font-family:system-ui,-apple-system,sans-serif;
-    color:var(--txt);
-    background:radial-gradient(circle at 50% 0%,rgba(255,213,79,.22),transparent 45%),linear-gradient(180deg,var(--bg1),var(--bg2));
-    padding:12px 12px 90px;
-  }
-  .wrap{max-width:480px;margin:0 auto}
-  .top{
-    background:rgba(0,0,0,.45);border:1.5px solid var(--line);
-    border-radius:18px;padding:12px;margin-bottom:10px;
-    box-shadow:0 6px 20px rgba(0,0,0,.35);
-  }
-  .room-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .room-title h1{margin:0;font-size:1rem;color:var(--gold);white-space:nowrap}
-  .badge{
-    font-size:.8rem;background:rgba(255,213,79,.16);border:1px solid var(--line);
-    padding:4px 10px;border-radius:999px;font-weight:800;color:var(--gold);white-space:nowrap;
-  }
-  .wallet{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
-  .balance{
-    font-weight:900;font-size:1rem;background:#120904;border:1.5px solid var(--line);
-    padding:7px 12px;border-radius:12px;color:#ffe082;white-space:nowrap;
-  }
-  button{border:0;border-radius:11px;padding:8px 12px;font-weight:800;cursor:pointer;font-size:.84rem;white-space:nowrap}
-  .btn-g{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff}
-  .btn-n{background:#334155;color:#f8fafc}
-  .btn-y{background:linear-gradient(135deg,#ffe082,#f59e0b);color:#1c1105}
-  .btn-d{background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MC King Boy • Haza Room</title>
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --panel: #141822;
+      --gold: #f5c451;
+      --green: #22c55e;
+      --orange: #f97316;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1f2436 0%, var(--bg) 65%);
+      color: var(--text);
+      padding-bottom: 78px;
+    }
+    .topbar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; background: rgba(15,18,28,0.92);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .topbar-title { font-weight: 800; font-size: 15px; }
+    .room-head { padding: 12px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .avatar-box { display: flex; gap: 10px; align-items: center; }
+    .avatar {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: linear-gradient(135deg, #f5c451, #b45309);
+      display: grid; place-items: center; font-size: 26px; border: 2px solid var(--gold);
+    }
+    .badge-row { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; align-items: center; }
+    .pill { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: #262b3d; color: #cbd5e1; }
+    .pill.king { background: #f59e0b; color: #111827; }
+    .pill.svip { background: #7c3aed; color: #fff; }
+    .pill.wallet-pill {
+      font-size: 11px; padding: 4px 9px; border-radius: 999px;
+      background: rgba(245, 196, 81, 0.14); border: 1px solid rgba(245, 196, 81, 0.45);
+      color: var(--gold); transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .wallet-pop {
+      transform: scale(1.08);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.9);
+      border-color: var(--green) !important;
+      color: #86efac !important;
+    }
+    .head-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .btn-small {
+      background: #22283a; color: var(--text); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px; padding: 7px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .btn-profile { background: #6d28d9; border-color: #a78bfa; color: #fff; }
+    .btn-topup { background: #14532d; border-color: #22c55e; color: #dcfce7; }
 
-  .card{
-    background:var(--panel);border:1.5px solid var(--line);
-    border-radius:20px;padding:12px;margin-bottom:10px;box-shadow:0 8px 24px rgba(0,0,0,.45);
-  }
-  .row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
-  .row-head strong{color:var(--gold);font-size:.96rem}
-  .row-head span{font-size:.8rem;color:#fde68a;font-weight:700}
+    .coin-toast {
+      position: fixed; top: 64px; right: 14px; z-index: 95;
+      background: #14532d; border: 1px solid var(--green); color: #bbf7d0;
+      padding: 8px 14px; border-radius: 999px; font-weight: 900; font-size: 13px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+      opacity: 0; transform: translateY(-8px); pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .coin-toast.show { opacity: 1; transform: translateY(0); }
 
-  .games-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .game-tile{
-    background:rgba(0,0,0,.35);border:1.5px solid rgba(255,213,79,.25);
-    border-radius:15px;padding:8px 4px;text-align:center;color:#fffbeb;
-    display:flex;flex-direction:column;align-items:center;gap:4px;
-  }
-  .game-tile.active{
-    border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,213,79,.35);
-    background:rgba(255,213,79,.12);
-  }
-  .game-ico{
-    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
-    font-size:1.45rem;box-shadow:0 4px 12px rgba(0,0,0,.35);
-  }
-  .game-nm{font-size:.7rem;font-weight:800;line-height:1.15;color:#fff;white-space:normal}
+    .mics {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+      padding: 6px 14px 14px; text-align: center;
+    }
+    .mic-circle {
+      width: 48px; height: 48px; margin: 0 auto 4px; border-radius: 50%;
+      background: #171b26; border: 1px solid rgba(255,255,255,0.14);
+      display: grid; place-items: center; font-size: 20px;
+    }
+    .mic-circle.host { border-color: var(--gold); box-shadow: 0 0 12px rgba(245,196,81,0.35); }
+    .mic-name { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .games-wrap { padding: 4px 14px 12px; }
+    .games-title { font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
+    .games-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .game-tile {
+      background: var(--panel); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px; padding: 8px 6px; text-align: center; cursor: pointer;
+    }
+    .game-tile.active { border-color: var(--gold); }
+    .game-tile .ico { font-size: 24px; }
+    .game-tile .nm { font-size: 11px; font-weight: 700; margin-top: 3px; }
+    .game-tile .tm { font-size: 10px; color: var(--gold); font-weight: 700; margin-top: 2px; }
+    .game-tile .last-drop { font-size: 11px; margin-top: 2px; opacity: 0.92; }
 
-  .fruits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .fruit{
-    background:linear-gradient(180deg,#25160b,#140b05);
-    border:1.5px solid rgba(255,213,79,.32);border-radius:15px;
-    padding:9px 4px;text-align:center;color:#fffbeb;
-    display:flex;flex-direction:column;align-items:center;gap:2px;
-  }
-  .fruit.win{
-    border-color:#4ade80;
-    box-shadow:0 0 0 2px rgba(74,222,128,.55),0 0 14px rgba(74,222,128,.35);
-    background:linear-gradient(180deg,#15331f,#0d1f13);
-  }
-  .fruit .ico{font-size:1.55rem;line-height:1.1}
-  .fruit .nm{font-size:.76rem;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}
-  .fruit .mult{font-size:.72rem;color:#ffd54f;font-weight:800}
-  .fruit .bet{font-size:.74rem;color:#4ade80;font-weight:900;min-height:16px}
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      display: none; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    #gameModal { z-index: 50; }
+    #profileModal { z-index: 80; }
 
-  .controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px;align-items:center}
-  .chip{
-    background:#140b05;color:#fef3c7;border:1px solid rgba(255,213,79,.4);
-    padding:7px 10px;border-radius:10px;font-weight:800;font-size:.8rem;
-  }
-  .chip.active{background:linear-gradient(135deg,#ffe082,#f59e0b);color:#1c1105;border-color:#ffd54f}
+    .game-modal {
+      position: relative; width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
+      background: linear-gradient(180deg, #1b2032, #111522);
+      border: 2px solid var(--gold); border-radius: 22px; padding: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+    }
+    .gm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .gm-title { font-size: 15px; font-weight: 800; color: #f8fafc; }
+    .gm-right { display: flex; align-items: center; gap: 8px; }
+    .gm-timer {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.5);
+    }
+    .gm-timer.spin { background: rgba(249,115,22,0.25); color: #fdba74; border-color: var(--orange); }
+    .gm-timer.done { background: rgba(34,197,94,0.22); color: #86efac; border-color: var(--green); }
+    .wallet-line { margin: 8px 0 10px; font-size: 13px; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .wallet-line strong { color: var(--gold); }
+    .doors-8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .door-box {
+      background: #141927; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 8px 4px; text-align: center; cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .door-box.bet { border-color: var(--gold); background: #262217; }
+    .door-box.spin { border-color: var(--orange); box-shadow: 0 0 14px rgba(249,115,22,0.95); transform: scale(1.06); }
+    .door-box.win { border-color: var(--green); box-shadow: 0 0 18px rgba(34,197,94,1); background: #0d2b1a; }
+    .door-emo { font-size: 22px; }
+    .door-mult { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .door-bet { font-size: 11px; color: var(--gold); font-weight: 800; min-height: 15px; }
+    .chip-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .chip {
+      padding: 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+      background: #1d2336; color: #fff; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    .chip.active { background: var(--gold); color: #111827; border-color: var(--gold); }
+    .bet-summary { text-align: center; font-size: 12px; color: var(--muted); margin: 10px 0; }
+    .bet-summary strong { color: #fff; }
+    .action-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .btn-reset { padding: 11px 6px; border-radius: 12px; border: none; background: #2c3142; color: #cbd5e1; font-weight: 800; cursor: pointer; font-size: 12px; }
+    .btn-hist { padding: 11px 6px; border-radius: 12px; border: none; background: #6d28d9; color: #fff; font-weight: 800; cursor: pointer; font-size: 12px; }
+    .btn-spin-now { padding: 11px 6px; border-radius: 12px; border: none; background: #5a3c1c; color: #fcd34d; font-weight: 800; cursor: pointer; font-size: 12px; }
+    .btn-spin-now.ready { background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff; }
 
-  .result-banner{
-    margin-top:10px;padding:9px 11px;border-radius:12px;
-    background:rgba(0,0,0,.42);border:1px solid rgba(255,213,79,.22);
-    font-size:.84rem;font-weight:700;color:#ffe082;
-  }
-  .ticker{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:8px}
-  .ticker span{
-    background:#120904;border:1px solid rgba(255,213,79,.3);
-    border-radius:999px;padding:4px 9px;font-size:.75rem;color:#fffbeb;white-space:nowrap;
-  }
+    .game-drops {
+      margin-top: 10px;
+      background: rgba(10, 13, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+    .game-drops-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 800; color: var(--gold); margin-bottom: 6px;
+    }
+    .drop-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+    .drop-pill {
+      background: #1a2033; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 700; color: #e2e8f0;
+    }
 
-  .fab-bar{
-    position:fixed;left:50%;transform:translateX(-50%);bottom:12px;
-    width:calc(100% - 24px);max-width:480px;
-    display:flex;justify-content:flex-end;gap:8px;z-index:998;
-  }
-  .fab{border-radius:999px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+    .win-overlay {
+      position: absolute; inset: 0; background: rgba(9, 12, 22, 0.9);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 18px; z-index: 10; gap: 8px;
+    }
+    .win-overlay.open { display: flex; }
+    .win-big-icon { font-size: 68px; filter: drop-shadow(0 0 18px rgba(255,255,255,0.35)); }
+    .win-amount { font-size: 30px; font-weight: 900; color: #4ade80; text-shadow: 0 0 18px rgba(74,222,128,0.65); }
+    .win-sub { font-size: 15px; font-weight: 800; color: #fef08a; }
+    .btn-next-round {
+      margin-top: 8px; padding: 11px 24px; border-radius: 999px; border: none;
+      background: linear-gradient(90deg, #f59e0b, #f97316); color: #fff;
+      font-weight: 900; font-size: 14px; cursor: pointer;
+    }
 
-  .modal-backdrop{
-    display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);
-    z-index:1100;padding:16px;align-items:center;justify-content:center;
-  }
-  .modal-backdrop.open{display:flex}
-  .history-modal{
-    width:100%;max-width:440px;max-height:82vh;
-    background:linear-gradient(180deg,#8b88f5,#6283f2);
-    border:2px solid var(--gold);border-radius:22px;padding:14px;
-    color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.7);
-    display:flex;flex-direction:column;
-  }
-  .history-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-  .history-top h2{margin:0;font-size:1rem;font-weight:900;color:#fff;white-space:nowrap}
-  .history-actions{display:flex;gap:6px;flex-shrink:0}
-  .history-scroll{overflow-y:auto;padding-right:2px;flex:1}
-  .round-card{
-    background:linear-gradient(180deg,#7a99f8,#567df0);
-    border-radius:16px;padding:10px 12px;margin-bottom:10px;
-    border:1px solid rgba(255,255,255,.28);
-  }
-  .round-head{display:flex;justify-content:space-between;font-weight:800;font-size:.88rem;margin-bottom:3px}
-  .round-win{font-size:.85rem;font-weight:800;margin-bottom:8px;color:#fef08a}
-  .cols{display:grid;grid-template-columns:1.25fr 1fr 1fr;font-size:.76rem;opacity:.92;margin-bottom:6px}
-  .cols span:last-child,.bet-row span:last-child{text-align:right}
-  .bet-row{
-    display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;
-    background:rgba(255,255,255,.18);border-radius:10px;
-    padding:6px 8px;margin-bottom:5px;font-weight:800;font-size:.8rem;
-  }
-  .empty{text-align:center;padding:24px 10px;font-size:.86rem;opacity:.95}
+    .profile-sheet {
+      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
+      background: #8b7ae8; border-radius: 24px; padding: 16px 14px 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65); color: #fff;
+    }
+    .ps-title { text-align: center; font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+    .ps-sub { text-align: center; font-size: 12px; font-weight: 700; color: #eef2ff; margin-bottom: 12px; }
+    .ps-actions { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .ps-btn-clear {
+      background: #232234; color: #fff; border: none; border-radius: 12px;
+      padding: 9px 16px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .ps-btn-close {
+      background: #2c2b42; color: #fff; border: none; border-radius: 12px;
+      padding: 9px 18px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .round-card {
+      background: #6772d4; border-radius: 18px; padding: 14px;
+      margin-bottom: 12px; box-shadow: 0 6px 16px rgba(34, 30, 88, 0.25);
+    }
+    .rc-top { display: flex; justify-content: space-between; font-weight: 800; font-size: 13px; gap: 8px; }
+    .rc-result { margin: 6px 0 10px; font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .rc-cols {
+      display: grid; grid-template-columns: 58px 1fr 1fr; gap: 6px;
+      font-size: 11px; font-weight: 700; color: #e2e8f0; margin-bottom: 8px; text-align: center;
+    }
+    .rc-cols span:first-child { text-align: left; }
+    .rc-row {
+      display: grid; grid-template-columns: 58px 1fr 1fr; gap: 6px; align-items: center;
+      background: #8792e8; border-radius: 12px; padding: 9px 8px; margin-bottom: 7px;
+      font-size: clamp(10px, 2.6vw, 12px); font-weight: 800; text-align: center;
+    }
+    .rc-row:last-child { margin-bottom: 0; }
+    .rc-row .door-cell { text-align: left; font-size: 22px; line-height: 1; }
+    .rc-coin { display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+    .rc-empty { text-align: center; padding: 18px 8px; font-size: 13px; color: #eef2ff; }
 
-  .chat-box{
-    display:none;position:fixed;right:12px;bottom:66px;
-    width:calc(100% - 24px);max-width:340px;
-    background:#1f1408;border:2px solid var(--gold);border-radius:16px;
-    padding:10px;z-index:1050;box-shadow:0 12px 30px rgba(0,0,0,.75);
-  }
-  .chat-box.open{display:block}
-  .chat-msgs{height:170px;overflow-y:auto;background:#120b04;border-radius:10px;padding:8px;font-size:.82rem;margin:8px 0}
-  .chat-row{display:flex;gap:6px}
-  .chat-row input{flex:1;background:#120b04;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.85rem}
-</style>
+    .chat-log { padding: 0 14px 8px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbd5e1; }
+    .chat-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      display: flex; gap: 8px; padding: 10px 14px;
+      background: #10131d; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .chat-input {
+      flex: 1; background: #1a1f2e; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 10px 14px; color: #fff; outline: none;
+    }
+    .chat-send {
+      background: #2563eb; color: #fff; border: none; border-radius: 999px;
+      padding: 0 18px; font-weight: 800; cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <div class="room-title">
-      <h1>MC King Boy • ID 47094059</h1>
-      <span class="badge" id="timerBadge">30s</span>
+  <div class="coin-toast" id="coinToast">+500.000.000</div>
+
+  <div class="topbar">
+    <span>←</span>
+    <div class="topbar-title" id="topbarTitle">MC King Boy • Haza Room</div>
+  </div>
+
+  <div class="room-head">
+    <div class="avatar-box">
+      <div class="avatar">👑</div>
+      <div>
+        <div class="pill" style="display:inline-block;margin-bottom:4px;">Offline</div>
+        <div style="font-size:12px;font-weight:700;" id="roomMeta">ID:101031194 • P:47094059</div>
+        <div class="badge-row">
+          <span class="pill king">KING</span>
+          <span class="pill svip">SVIP9</span>
+          <span class="pill wallet-pill" id="roomWalletPill">Ví: 10.000.200.000</span>
+        </div>
+      </div>
     </div>
-    <div class="wallet">
-      <div class="balance" id="balanceText">500M</div>
-      <button class="btn-g" id="btnAdd500">+500M</button>
-      <button class="btn-n" id="btnReset500">Reset 500M</button>
+    <div class="head-actions">
+      <button class="btn-small btn-profile" id="btnOpenProfile" type="button">Hồ sơ</button>
+      <button class="btn-small btn-topup" id="btnTopupCoin" type="button">+ Ví xu</button>
     </div>
   </div>
 
-  <div class="card">
-    <div class="row-head">
-      <strong>Trò chơi (11 game)</strong>
-      <span id="activeGameLabel">Fruit And Vege</span>
-    </div>
+  <div class="mics">
+    <div><div class="mic-circle host">👑</div><div class="mic-name">MC King Boy</div></div>
+    <div><div class="mic-circle">🎙️</div><div class="mic-name">2</div></div>
+    <div><div class="mic-circle">🎙️</div><div class="mic-name">3</div></div>
+    <div><div class="mic-circle">🎙️</div><div class="mic-name">4</div></div>
+    <div><div class="mic-circle">🎙️</div><div class="mic-name">5</div></div>
+  </div>
+
+  <div class="games-wrap">
+    <div class="games-title">11 game • Tự quay ngầm theo số vòng</div>
     <div class="games-grid" id="gamesGrid"></div>
   </div>
 
-  <div class="card">
-    <div class="row-head">
-      <strong id="boardTitle">GreedyLion 8 Cửa • Fruit And Vege</strong>
-      <span id="roundLabel">Vòng 1</span>
-    </div>
-    <div class="fruits" id="fruitGrid"></div>
-    <div class="controls" id="chipBar">
-      <button class="chip active" data-amt="10">10M</button>
-      <button class="chip" data-amt="50">50M</button>
-      <button class="chip" data-amt="100">100M</button>
-      <button class="chip" data-amt="500">500M</button>
-      <button class="btn-n" id="btnClearBet">Xóa cược</button>
-      <button class="btn-y" id="btnSpinNow">Quay ngay</button>
-    </div>
-    <div class="result-banner" id="resultBanner">Chạm cửa để đặt cược, hết 30s tự quay.</div>
-    <div class="ticker" id="fruitTicker"></div>
-  </div>
-</div>
+  <div class="chat-log" id="chatLog"></div>
 
-<div class="fab-bar">
-  <button class="btn-d fab" id="btnOpenHistory">📜 Hồ sơ</button>
-  <button class="btn-g fab" id="btnInvite">Mời bạn</button>
-  <button class="btn-y fab" id="btnChatToggle">💬 Chat</button>
-</div>
+  <div class="modal-backdrop" id="gameModal">
+    <div class="game-modal">
+      <div class="gm-head">
+        <div class="gm-title" id="gmTitle">🍓 Fruit And Vege (8 cửa)</div>
+        <div class="gm-right">
+          <span class="gm-timer" id="gmTimer">30s</span>
+          <button class="btn-small" id="gmClose" type="button">Đóng</button>
+        </div>
+      </div>
+      <div class="wallet-line">
+        <span>Ví: <strong id="walletText">10.000.200.000</strong></span>
+        <span id="roundBadge" style="color:var(--muted);">Vòng #1</span>
+      </div>
+      <div class="doors-8" id="doors8"></div>
+      <div class="chip-row" id="chipRow">
+        <button class="chip active" data-chip="1000000" type="button">1M</button>
+        <button class="chip" data-chip="50000000" type="button">50M</button>
+        <button class="chip" data-chip="100000000" type="button">100M</button>
+        <button class="chip" data-chip="400000000" type="button">400M</button>
+      </div>
+      <div class="bet-summary" id="betSummary">Chưa đặt cược vòng này</div>
+      <div class="action-row">
+        <button class="btn-reset" id="btnClear" type="button">Đặt lại</button>
+        <button class="btn-hist" id="btnModalProfile" type="button">Lịch sử</button>
+        <button class="btn-spin-now" id="btnSpinNow" type="button">Quay ngay</button>
+      </div>
 
-<div class="modal-backdrop" id="historyModal" aria-hidden="true">
-  <div class="history-modal">
-    <div class="history-top">
-      <h2>Hồ sơ của tôi</h2>
-      <div class="history-actions">
-        <button class="btn-d" id="btnClearHistory">Xóa lịch sử</button>
-        <button class="btn-n" id="btnCloseHistory">Đóng</button>
+      <div class="game-drops">
+        <div class="game-drops-head">
+          <span>Lịch sử trái/cửa ra theo vòng</span>
+          <span id="dropCount">0 vòng</span>
+        </div>
+        <div class="drop-strip" id="dropStrip">Chưa có vòng nào.</div>
+      </div>
+
+      <div class="win-overlay" id="winOverlay">
+        <div class="win-big-icon" id="winIcon">🍓</div>
+        <div class="win-amount" id="winAmount">+0</div>
+        <div class="win-sub" id="winSub">TRÚNG!</div>
+        <button class="btn-next-round" id="btnNextRound" type="button">Vào vòng mới</button>
       </div>
     </div>
-    <div class="history-scroll" id="historyList"></div>
   </div>
-</div>
 
-<div class="chat-box" id="chatBox">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <strong style="color:#ffd54f;font-size:.88rem">Phòng Chat • 47094059</strong>
-    <button class="btn-n" id="btnChatClose" style="padding:4px 8px;font-size:.76rem">Đóng</button>
+  <div class="modal-backdrop" id="profileModal">
+    <div class="profile-sheet">
+      <div class="ps-title">Hồ sơ của tôi</div>
+      <div class="ps-sub" id="profileScope">Tất cả trò chơi</div>
+      <div class="ps-actions">
+        <button class="ps-btn-clear" id="btnClearHistory" type="button">Xóa lịch sử</button>
+        <button class="ps-btn-close" id="btnCloseProfile" type="button">Đóng</button>
+      </div>
+      <div id="profileCards"></div>
+    </div>
   </div>
-  <div class="chat-msgs" id="chatMsgs"></div>
-  <div class="chat-row">
-    <input id="chatInput" placeholder="Nhập tin nhắn..." />
-    <button class="btn-y" id="btnChatSend">Gửi</button>
+
+  <div class="chat-bar">
+    <input class="chat-input" id="chatInput" placeholder="Say Hi" />
+    <button class="chat-send" id="chatSend" type="button">Gửi</button>
   </div>
-</div>
 
-<script>
-(() => {
-  const ROOM_ID = "47094059";
-  const ROOM_URL = `https://phancan26372-hue.github.io/mckingboyroom/?room=${ROOM_ID}&from=MC_King_Boy`;
-  const STORAGE_KEY = "mckingboy_47094059_state_v4";
-  const CHAT_KEY = "mckingboy_47094059_chat_v4";
+  <script>
+    (() => {
+      const DURATION = 30;
+      const SPIN_MS = 2200;
+      const RESULT_HOLD_MS = 4000;
+      const TOPUP_AMOUNT = 500000000;
+      const MULTS = [5, 5, 5, 5, 10, 15, 25, 45];
+      const GAMES = [
+        { id: "fruit", name: "Fruit And Vege", icon: "🍓", doors: ["🍒", "🍊", "🍋", "🍎", "🍇", "🍉", "🍓", "👑"] },
+        { id: "speed", name: "Speed Racing", icon: "🏎️", doors: ["🚕", "🚙", "🚌", "🚓", "🚑", "🚜", "🏎️", "🚀"] },
+        { id: "roulette", name: "Roulette", icon: "🎡", doors: ["🔴", "⚫", "🟢", "🟡", "🟣", "🔵", "🟠", "💎"] },
+        { id: "lucky777", name: "Lucky777", icon: "🎰", doors: ["🔔", "🍋", "🍒", "⭐", "💎", "🍀", "7️⃣", "👑"] },
+        { id: "ace", name: "Super Ace", icon: "🃏", doors: ["♠️", "♥️", "♦️", "♣️", "🂡", "👑", "👸", "🃏"] },
+        { id: "dragon", name: "DragonTiger", icon: "🐉", doors: ["⚖️", "🏮", "🎋", "🔥", "⚡", "🐅", "🐉", "👑"] },
+        { id: "mahjong", name: "Mahjong", icon: "🀄", doors: ["🀇", "🀈", "🀉", "🀀", "🀁", "🀂", "🀃", "🀄"] },
+        { id: "fishing", name: "RoyalFishing", icon: "🐙", doors: ["🐠", "🐡", "🦀", "🦐", "🦑", "🦈", "🐙", "🐋"] },
+        { id: "fortune", name: "FortuneLucky", icon: "🧧", doors: ["🪙", "🏮", "🎆", "🍑", "🍊", "🐉", "🧧", "👑"] },
+        { id: "greedy", name: "GreedyCat", icon: "🐱", doors: ["🥛", "🧶", "🐾", "🔔", "🐟", "💎", "🐱", "🚀"] },
+        { id: "hero", name: "HeroChest", icon: "🧰", doors: ["🛡️", "🏹", "🧪", "🔮", "🗡️", "👑", "🧰", "💥"] }
+      ];
 
-  const GAMES = [
-    {id:"fruit_vege",name:"Fruit And Vege",ico:"🍓",bg:"linear-gradient(135deg,#fb923c,#ea580c)",mode:"fruit"},
-    {id:"speed_racing",name:"Speed Racing",ico:"🏎️",bg:"linear-gradient(135deg,#38bdf8,#1d4ed8)",mode:"doors"},
-    {id:"roulette",name:"Roulette",ico:"🎡",bg:"linear-gradient(135deg,#64748b,#334155)",mode:"doors"},
-    {id:"lucky777",name:"Lucky777",ico:"🎰",bg:"linear-gradient(135deg,#ef4444,#b91c1c)",mode:"doors"},
-    {id:"super_ace",name:"Super Ace",ico:"🃏",bg:"linear-gradient(135deg,#a855f7,#6d28d9)",mode:"doors"},
-    {id:"dragon_tiger",name:"DragonTiger",ico:"🐉",bg:"linear-gradient(135deg,#f97316,#dc2626)",mode:"doors"},
-    {id:"mahjong",name:"Mahjong",ico:"🀄",bg:"linear-gradient(135deg,#84cc16,#15803d)",mode:"doors"},
-    {id:"royal_fishing",name:"RoyalFishing",ico:"🐙",bg:"linear-gradient(135deg,#06b6d4,#0369a1)",mode:"doors"},
-    {id:"fortune_lucky",name:"FortuneLucky",ico:"🧧",bg:"linear-gradient(135deg,#f43f5e,#be123c)",mode:"doors"},
-    {id:"greedy_cat",name:"GreedyCat",ico:"🐱",bg:"linear-gradient(135deg,#fbbf24,#d97706)",mode:"doors"},
-    {id:"hero_chest",name:"HeroChest",ico:"🧰",bg:"linear-gradient(135deg,#f87171,#b45309)",mode:"doors"}
-  ];
+      const params = new URLSearchParams(location.search);
+      const ROOM_ID = params.get("room") || "47094059";
+      const FROM = decodeURIComponent(params.get("from") || "MC King Boy").replace(/_/g, " ");
+      const KEY = `mcb_az_v12_${ROOM_ID}`;
 
-  const FRUITS = [
-    {id:"apple",name:"Táo",ico:"🍎",mult:5},
-    {id:"strawberry",name:"Dâu",ico:"🍓",mult:5},
-    {id:"orange",name:"Cam",ico:"🍊",mult:5},
-    {id:"grape",name:"Nho",ico:"🍇",mult:10},
-    {id:"watermelon",name:"Dưa Hấu",ico:"🍉",mult:15},
-    {id:"mango",name:"Xoài",ico:"🥭",mult:15},
-    {id:"banana",name:"Chuối",ico:"🍌",mult:25},
-    {id:"cherry",name:"Cherry",ico:"🍒",mult:45}
-  ];
-
-  const DOORS = [
-    {id:"d1",name:"Cửa 1",ico:"🔥",mult:2},
-    {id:"d2",name:"Cửa 2",ico:"💎",mult:3},
-    {id:"d3",name:"Cửa 3",ico:"👑",mult:5},
-    {id:"d4",name:"Cửa 4",ico:"⚡",mult:8},
-    {id:"d5",name:"Cửa 5",ico:"🍀",mult:10},
-    {id:"d6",name:"Cửa 6",ico:"🏆",mult:15},
-    {id:"d7",name:"Cửa 7",ico:"🚀",mult:25},
-    {id:"d8",name:"Cửa 8",ico:"💥",mult:45}
-  ];
-
-  const defaultState = () => ({
-    balance: 500,
-    round: 1,
-    seconds: 30,
-    chip: 10,
-    activeGame: "fruit_vege",
-    bets: {},
-    ticker: [],
-    history: []
-  });
-
-  let state = Object.assign(defaultState(), JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
-  let lastWinId = null;
-
-  const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  const currentGame = () => GAMES.find(g => g.id === state.activeGame) || GAMES[0];
-  const currentDoors = () => currentGame().mode === "fruit" ? FRUITS : DOORS;
-
-  const fmtTime = () => {
-    const d = new Date();
-    const p = n => String(n).padStart(2,"0");
-    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
-  };
-
-  function renderGames(){
-    const grid = document.getElementById("gamesGrid");
-    grid.innerHTML = "";
-    GAMES.forEach(g => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "game-tile" + (g.id === state.activeGame ? " active" : "");
-      btn.innerHTML = `<div class="game-ico" style="background:${g.bg}">${g.ico}</div><div class="game-nm">${g.name}</div>`;
-      btn.onclick = () => {
-        Object.values(state.bets).forEach(v => state.balance += v);
-        state.bets = {};
-        state.activeGame = g.id;
-        lastWinId = null;
-        save();
-        renderAll();
+      const fmt = (n) => Math.floor(n).toLocaleString("de-DE");
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const nowStamp = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
       };
-      grid.appendChild(btn);
-    });
-  }
 
-  function renderFruits(){
-    const doors = currentDoors();
-    const grid = document.getElementById("fruitGrid");
-    grid.innerHTML = "";
-    doors.forEach(f => {
-      const bet = state.bets[f.id] || 0;
-      const el = document.createElement("button");
-      el.type = "button";
-      el.className = "fruit" + (lastWinId === f.id ? " win" : "");
-      el.innerHTML = `<div class="ico">${f.ico}</div><div class="nm">${f.name}</div><div class="mult">x${f.mult}</div><div class="bet">${bet ? bet+"M" : ""}</div>`;
-      el.onclick = () => {
-        if (state.balance < state.chip){
-          alert("Không đủ xu, bấm +500M để nạp thêm!");
+      const makeClock = () => ({ sec: DURATION, round: 1, phase: "betting", winIdx: null, payout: 0, bets: {} });
+
+      const state = (() => {
+        try {
+          const r = JSON.parse(localStorage.getItem(KEY) || "null");
+          if (r && r.clocks) return r;
+        } catch (_) {}
+        const clocks = {};
+        const dropsByGame = {};
+        const historyByGame = {};
+        GAMES.forEach((g) => {
+          clocks[g.id] = makeClock();
+          dropsByGame[g.id] = [];
+          historyByGame[g.id] = [];
+        });
+        return {
+          wallet: 10000200000, chip: 1000000, activeId: "fruit",
+          modalOpen: false, profileOpen: false, profileGameId: null,
+          chats: [], historyByGame, dropsByGame, clocks
+        };
+      })();
+      if (typeof state.wallet !== "number" || state.wallet <= 0) state.wallet = 10000200000;
+      if (!Array.isArray(state.chats)) state.chats = [];
+      if (!state.dropsByGame || typeof state.dropsByGame !== "object") state.dropsByGame = {};
+      if (!state.historyByGame || typeof state.historyByGame !== "object") state.historyByGame = {};
+      GAMES.forEach((g) => {
+        if (!state.clocks[g.id]) state.clocks[g.id] = makeClock();
+        if (!Array.isArray(state.dropsByGame[g.id])) state.dropsByGame[g.id] = [];
+        if (!Array.isArray(state.historyByGame[g.id])) state.historyByGame[g.id] = [];
+        if (state.clocks[g.id].phase === "spinning") {
+          state.clocks[g.id].phase = "betting";
+          state.clocks[g.id].sec = DURATION;
+        }
+      });
+
+      document.getElementById("topbarTitle").textContent = `${FROM} • Haza Room`;
+      document.getElementById("roomMeta").textContent = `ID:101031194 • P:${ROOM_ID}`;
+
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} };
+      const getGame = () => GAMES.find((g) => g.id === state.activeId) || GAMES[0];
+      const getClock = () => state.clocks[state.activeId];
+      const sumBets = (c) => Object.values(c.bets || {}).reduce((a, b) => a + Number(b || 0), 0);
+
+      let toastTimer = null;
+      function syncWalletUI(animate = false) {
+        const txt = fmt(state.wallet);
+        const pill = document.getElementById("roomWalletPill");
+        const wText = document.getElementById("walletText");
+        pill.textContent = `Ví: ${txt}`;
+        wText.textContent = txt;
+
+        if (animate) {
+          pill.classList.remove("wallet-pop");
+          void pill.offsetWidth;
+          pill.classList.add("wallet-pop");
+          setTimeout(() => pill.classList.remove("wallet-pop"), 900);
+
+          const toast = document.getElementById("coinToast");
+          toast.textContent = `+${fmt(TOPUP_AMOUNT)}`;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove("show"), 1400);
+        }
+      }
+
+      let spinTick = 0;
+      const spinTimers = {};
+      const nextTimers = {};
+
+      function advanceRound(gameId) {
+        clearTimeout(nextTimers[gameId]);
+        const cur = state.clocks[gameId];
+        if (!cur) return;
+        cur.round += 1;
+        cur.sec = DURATION;
+        cur.phase = "betting";
+        cur.winIdx = null;
+        cur.payout = 0;
+        cur.bets = {};
+        save();
+        renderGames();
+        if (state.modalOpen && state.activeId === gameId) renderModal();
+      }
+
+      function pickWinIndex(betsSnap) {
+        const betEntries = Object.entries(betsSnap).filter(([, amt]) => Number(amt) > 0);
+        if (betEntries.length > 0 && Math.random() < 0.45) {
+          const [chosenIdx] = betEntries[Math.floor(Math.random() * betEntries.length)];
+          return Number(chosenIdx);
+        }
+        return Math.floor(Math.random() * 8);
+      }
+
+      function runSpin(game) {
+        const c = state.clocks[game.id];
+        if (!c || c.phase === "spinning") return;
+        c.phase = "spinning";
+        c.winIdx = null;
+        c.payout = 0;
+        save();
+        renderGames();
+        if (state.modalOpen && state.activeId === game.id) renderModal();
+
+        clearTimeout(spinTimers[game.id]);
+        spinTimers[game.id] = setTimeout(() => {
+          const cur = state.clocks[game.id];
+          if (!cur || cur.phase !== "spinning") return;
+          const betsSnap = { ...(cur.bets || {}) };
+          const winIdx = pickWinIndex(betsSnap);
+          const winIcon = game.doors[winIdx];
+          const winBet = Number(betsSnap[winIdx] || 0);
+          const payout = winBet > 0 ? winBet * MULTS[winIdx] : 0;
+
+          cur.winIdx = winIdx;
+          cur.payout = payout;
+          cur.phase = "result";
+          if (payout > 0) state.wallet += payout;
+
+          state.dropsByGame[game.id].unshift({
+            round: cur.round,
+            icon: winIcon,
+            mult: MULTS[winIdx],
+            stamp: nowStamp()
+          });
+          state.dropsByGame[game.id] = state.dropsByGame[game.id].slice(0, 30);
+
+          const picks = Object.entries(betsSnap)
+            .filter(([, amt]) => Number(amt) > 0)
+            .map(([idx, amt]) => {
+              const i = Number(idx);
+              const betAmt = Number(amt);
+              const reward = i === winIdx ? betAmt * MULTS[i] : 0;
+              return { doorIdx: i, icon: game.doors[i], bet: betAmt, reward };
+            });
+
+          if (picks.length > 0) {
+            state.historyByGame[game.id].unshift({
+              gameId: game.id,
+              gameName: game.name,
+              round: cur.round,
+              stamp: nowStamp(),
+              winIdx,
+              winIcon,
+              mult: MULTS[winIdx],
+              payout,
+              picks
+            });
+            state.historyByGame[game.id] = state.historyByGame[game.id].slice(0, 30);
+          }
+
+          save();
+          renderGames();
+          if (state.modalOpen && state.activeId === game.id) renderModal();
+          if (state.profileOpen) renderProfile();
+
+          clearTimeout(nextTimers[game.id]);
+          nextTimers[game.id] = setTimeout(() => advanceRound(game.id), RESULT_HOLD_MS);
+        }, SPIN_MS);
+      }
+
+      function renderChat() {
+        const el = document.getElementById("chatLog");
+        el.innerHTML = state.chats.slice(-4).map((m) => `<div>• ${m}</div>`).join("");
+      }
+
+      function getProfileList() {
+        if (state.profileGameId) {
+          return state.historyByGame[state.profileGameId] || [];
+        }
+        return GAMES.flatMap((g) => state.historyByGame[g.id] || [])
+          .sort((a, b) => (a.stamp < b.stamp ? 1 : -1));
+      }
+
+      function renderProfile() {
+        const modal = document.getElementById("profileModal");
+        modal.classList.toggle("open", !!state.profileOpen);
+        if (!state.profileOpen) return;
+
+        const scopeGame = GAMES.find((g) => g.id === state.profileGameId);
+        document.getElementById("profileScope").textContent = scopeGame
+          ? `Lịch sử riêng: ${scopeGame.icon} ${scopeGame.name}`
+          : "Tổng hợp tất cả trò chơi";
+
+        const wrap = document.getElementById("profileCards");
+        const list = getProfileList();
+        if (!list.length) {
+          wrap.innerHTML = `<div class="round-card"><div class="rc-empty">Chưa có vòng đặt cược nào.</div></div>`;
           return;
         }
-        state.balance -= state.chip;
-        state.bets[f.id] = (state.bets[f.id] || 0) + state.chip;
-        save();
-        renderAll();
-      };
-      grid.appendChild(el);
-    });
-  }
 
-  function renderHistory(){
-    const box = document.getElementById("historyList");
-    if (!state.history.length){
-      box.innerHTML = `<div class="empty">Chưa có lịch sử vòng nào.</div>`;
-      return;
-    }
-    box.innerHTML = state.history.map(item => `
-      <div class="round-card">
-        <div class="round-head"><span>Vòng ${item.round} • ${item.gameName}</span><span>${item.time}</span></div>
-        <div class="round-win">Kết quả giải thưởng ${item.winIco} (${item.winName} x${item.mult})</div>
-        <div class="cols"><span>Lựa chọn của bạn</span><span>Đặt cược</span><span>Phần thưởng</span></div>
-        ${item.rows.length ? item.rows.map(r => `
-          <div class="bet-row">
-            <span>${r.ico} ${r.name}</span>
-            <span>🪙 ${r.bet}M</span>
-            <span>🪙 ${r.reward}M</span>
-          </div>
-        `).join("") : `<div class="bet-row"><span>Không đặt cược</span><span>0M</span><span>0M</span></div>`}
-      </div>
-    `).join("");
-  }
+        wrap.innerHTML = list.map((h) => {
+          const rowsHtml = h.picks.map((p) => `
+            <div class="rc-row">
+              <div class="door-cell">${p.icon}</div>
+              <div><span class="rc-coin">🪙 ${fmt(p.bet)}</span></div>
+              <div><span class="rc-coin">🪙 ${fmt(p.reward)}</span></div>
+            </div>
+          `).join("");
 
-  function renderAll(){
-    const game = currentGame();
-    document.getElementById("balanceText").textContent = `${state.balance}M`;
-    document.getElementById("timerBadge").textContent = `${state.seconds}s`;
-    document.getElementById("roundLabel").textContent = `Vòng ${state.round}`;
-    document.getElementById("activeGameLabel").textContent = game.name;
-    document.getElementById("boardTitle").textContent =
-      game.mode === "fruit" ? `GreedyLion 8 Cửa • ${game.name}` : `${game.name} • 8 Cửa`;
-    document.getElementById("fruitTicker").innerHTML = state.ticker.map(t => `<span>${t}</span>`).join("");
-    renderGames();
-    renderFruits();
-    renderHistory();
-  }
-
-  function spinRound(){
-    const game = currentGame();
-    const doors = currentDoors();
-    const win = doors[Math.floor(Math.random() * doors.length)];
-    lastWinId = win.id;
-    const rows = [];
-    let totalReward = 0;
-
-    doors.forEach(f => {
-      const bet = state.bets[f.id] || 0;
-      if (bet > 0){
-        const reward = f.id === win.id ? bet * f.mult : 0;
-        totalReward += reward;
-        rows.push({ico:f.ico, name:f.name, bet, reward});
+          return `
+            <div class="round-card">
+              <div class="rc-top">
+                <span>Vòng ${h.round} • ${h.gameName}</span>
+                <span>${h.stamp}</span>
+              </div>
+              <div class="rc-result">Kết quả giải thưởng ${h.winIcon}</div>
+              <div class="rc-cols">
+                <span>Lựa chọn của bạn</span>
+                <span>Đặt cược</span>
+                <span>Phần thưởng</span>
+              </div>
+              ${rowsHtml}
+            </div>
+          `;
+        }).join("");
       }
-    });
 
-    state.balance += totalReward;
-    state.history.unshift({
-      round: state.round,
-      gameName: game.name,
-      time: fmtTime(),
-      winIco: win.ico,
-      winName: win.name,
-      mult: win.mult,
-      rows
-    });
-    state.history = state.history.slice(0, 40);
-    state.ticker.unshift(`${win.ico} #${state.round}`);
-    state.ticker = state.ticker.slice(0, 14);
-    state.bets = {};
-    state.round += 1;
-    state.seconds = 30;
-    save();
-    document.getElementById("resultBanner").textContent =
-      `${game.name} Vòng ${state.round - 1} ra ${win.ico} ${win.name} (x${win.mult}) • Thưởng: ${totalReward}M`;
-    renderAll();
-  }
+      function renderGames() {
+        const grid = document.getElementById("gamesGrid");
+        grid.innerHTML = "";
+        GAMES.forEach((g) => {
+          const c = state.clocks[g.id];
+          const drops = state.dropsByGame[g.id] || [];
+          const lastIcon = drops[0] ? drops[0].icon : g.icon;
+          const el = document.createElement("button");
+          el.type = "button";
+          el.className = `game-tile ${g.id === state.activeId ? "active" : ""}`;
+          const status = c.phase === "spinning" ? "SPIN" : c.phase === "result" ? `V${c.round} XONG` : `V${c.round} • ${c.sec}s`;
+          el.innerHTML = `
+            <div class="ico">${g.icon}</div>
+            <div class="nm">${g.name}</div>
+            <div class="tm">${status}</div>
+            <div class="last-drop">Ra: ${lastIcon}</div>
+          `;
+          el.addEventListener("click", () => {
+            state.activeId = g.id;
+            state.modalOpen = true;
+            save();
+            renderGames();
+            renderModal();
+          });
+          grid.appendChild(el);
+        });
+        syncWalletUI(false);
+      }
 
-  const historyModal = document.getElementById("historyModal");
-  document.getElementById("btnOpenHistory").onclick = () => { renderHistory(); historyModal.classList.add("open"); };
-  document.getElementById("btnCloseHistory").onclick = () => historyModal.classList.remove("open");
-  historyModal.addEventListener("click", e => { if (e.target === historyModal) historyModal.classList.remove("open"); });
-  document.getElementById("btnClearHistory").onclick = () => { state.history = []; save(); renderHistory(); };
+      function renderModal() {
+        const modal = document.getElementById("gameModal");
+        modal.classList.toggle("open", !!state.modalOpen);
+        if (!state.modalOpen) return;
 
-  document.getElementById("btnAdd500").onclick = () => { state.balance += 500; save(); renderAll(); };
-  document.getElementById("btnReset500").onclick = () => { state.balance = 500; state.bets = {}; save(); renderAll(); };
-  document.getElementById("btnClearBet").onclick = () => {
-    Object.values(state.bets).forEach(v => state.balance += v);
-    state.bets = {};
-    save();
-    renderAll();
-  };
-  document.getElementById("btnSpinNow").onclick = spinRound;
+        const g = getGame();
+        const c = getClock();
+        document.getElementById("gmTitle").textContent = `${g.icon} ${g.name} (8 cửa)`;
+        syncWalletUI(false);
+        document.getElementById("roundBadge").textContent = `Vòng #${c.round}`;
 
-  document.querySelectorAll("#chipBar .chip").forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll("#chipBar .chip").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      state.chip = Number(btn.dataset.amt);
-      save();
-    };
-  });
+        const tEl = document.getElementById("gmTimer");
+        tEl.className = "gm-timer";
+        if (c.phase === "spinning") { tEl.textContent = "SPIN"; tEl.classList.add("spin"); }
+        else if (c.phase === "result") { tEl.textContent = "0s"; tEl.classList.add("done"); }
+        else { tEl.textContent = `${c.sec}s`; }
 
-  document.getElementById("btnInvite").onclick = async () => {
-    try { await navigator.clipboard.writeText(ROOM_URL); alert("Đã copy link mời:\n" + ROOM_URL); }
-    catch (_) { prompt("Copy link mời gửi bạn bè:", ROOM_URL); }
-  };
+        const doorsEl = document.getElementById("doors8");
+        doorsEl.innerHTML = "";
+        const spinIdx = spinTick % 8;
 
-  const chatBox = document.getElementById("chatBox");
-  const chatMsgs = document.getElementById("chatMsgs");
-  const chatInput = document.getElementById("chatInput");
-  let chats = JSON.parse(localStorage.getItem(CHAT_KEY) || "[]");
-  const renderChat = () => {
-    chatMsgs.innerHTML = `<div style="color:#ffe082;margin-bottom:4px">Hệ thống: Phòng ${ROOM_ID} sẵn sàng.</div>` +
-      chats.map(c => `<div style="margin-bottom:4px"><b style="color:#4ade80">${c.name}:</b> ${c.text}</div>`).join("");
-    chatMsgs.scrollTop = chatMsgs.scrollHeight;
-  };
-  const sendChat = () => {
-    const t = chatInput.value.trim();
-    if (!t) return;
-    chats.push({name:"MC King Boy", text:t});
-    chats = chats.slice(-40);
-    localStorage.setItem(CHAT_KEY, JSON.stringify(chats));
-    chatInput.value = "";
-    renderChat();
-  };
-  document.getElementById("btnChatToggle").onclick = () => chatBox.classList.toggle("open");
-  document.getElementById("btnChatClose").onclick = () => chatBox.classList.remove("open");
-  document.getElementById("btnChatSend").onclick = sendChat;
-  chatInput.addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
+        g.doors.forEach((emo, idx) => {
+          const bet = Number(c.bets[idx] || 0);
+          const box = document.createElement("button");
+          box.type = "button";
+          box.className = "door-box";
+          if (bet > 0) box.classList.add("bet");
+          if (c.phase === "spinning" && idx === spinIdx) box.classList.add("spin");
+          if (c.phase === "result" && c.winIdx === idx) box.classList.add("win");
+          box.innerHTML = `
+            <div class="door-emo">${emo}</div>
+            <div class="door-mult">x${MULTS[idx]}</div>
+            <div class="door-bet">${bet ? `${fmt(bet / 1000000)}M` : "-"}</div>
+          `;
+          box.addEventListener("click", () => {
+            if (c.phase !== "betting") return;
+            const amt = Math.min(state.chip, state.wallet);
+            if (amt <= 0) return;
+            state.wallet -= amt;
+            c.bets[idx] = (c.bets[idx] || 0) + amt;
+            save();
+            renderModal();
+          });
+          doorsEl.appendChild(box);
+        });
 
-  setInterval(() => {
-    state.seconds -= 1;
-    if (state.seconds <= 0) spinRound();
-    else {
-      document.getElementById("timerBadge").textContent = `${state.seconds}s`;
-      save();
-    }
-  }, 1000);
+        const total = sumBets(c);
+        document.getElementById("betSummary").innerHTML = total
+          ? `Đã cược <strong>${fmt(total / 1000000)}M</strong> • Vòng #${c.round}`
+          : `Chưa đặt cược • Vòng #${c.round}`;
 
-  renderAll();
-  renderChat();
-})();
-</script>
+        const spinBtn = document.getElementById("btnSpinNow");
+        spinBtn.classList.toggle("ready", c.phase === "betting" && total > 0);
+        spinBtn.disabled = c.phase !== "betting";
+        document.getElementById("btnClear").disabled = c.phase !== "betting";
+
+        const drops = state.dropsByGame[g.id] || [];
+        document.getElementById("dropCount").textContent = `${drops.length} vòng`;
+        document.getElementById("dropStrip").innerHTML = drops.length
+          ? drops.slice(0, 12).map((d) => `<span class="drop-pill">V${d.round} ${d.icon}</span>`).join("")
+          : "Chưa có vòng nào.";
+
+        const winOv = document.getElementById("winOverlay");
+        if (c.phase === "result") {
+          const winEmo = g.doors[c.winIdx];
+          document.getElementById("winIcon").textContent = winEmo;
+          document.getElementById("winAmount").textContent = c.payout > 0 ? `+${fmt(c.payout)}` : "0";
+          document.getElementById("winSub").textContent = c.payout > 0
+            ? `Vòng ${c.round} • ${g.name}: TRÚNG ${winEmo} (x${MULTS[c.winIdx]})!`
+            : `Vòng ${c.round} • ${g.name}: Ra ${winEmo} (x${MULTS[c.winIdx]})`;
+          winOv.classList.add("open");
+        } else {
+          winOv.classList.remove("open");
+        }
+      }
+
+      document.querySelectorAll("[data-chip]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.chip = Number(btn.dataset.chip);
+          document.querySelectorAll("[data-chip]").forEach((b) => b.classList.toggle("active", b === btn));
+          save();
+        });
+      });
+
+      document.getElementById("btnClear").addEventListener("click", () => {
+        const c = getClock();
+        if (c.phase !== "betting") return;
+        state.wallet += sumBets(c);
+        c.bets = {};
+        save();
+        renderModal();
+      });
+
+      document.getElementById("btnSpinNow").addEventListener("click", () => runSpin(getGame()));
+      document.getElementById("btnNextRound").addEventListener("click", () => advanceRound(state.activeId));
+
+      const openProfile = (gameId = null) => {
+        state.profileGameId = gameId;
+        state.profileOpen = true;
+        save();
+        renderProfile();
+        document.getElementById("profileModal").classList.add("open");
+      };
+      const closeProfile = () => {
+        state.profileOpen = false;
+        save();
+        renderProfile();
+        document.getElementById("profileModal").classList.remove("open");
+      };
+
+      document.getElementById("btnOpenProfile").addEventListener("click", () => openProfile(null));
+      document.getElementById("btnModalProfile").addEventListener("click", () => openProfile(state.activeId));
+      document.getElementById("btnCloseProfile").addEventListener("click", closeProfile);
+      document.getElementById("btnClearHistory").addEventListener("click", () => {
+        if (state.profileGameId) {
+          state.historyByGame[state.profileGameId] = [];
+          state.dropsByGame[state.profileGameId] = [];
+        } else {
+          GAMES.forEach((g) => {
+            state.historyByGame[g.id] = [];
+            state.dropsByGame[g.id] = [];
+          });
+        }
+        save();
+        renderProfile();
+        renderGames();
+        if (state.modalOpen) renderModal();
+      });
+
+      document.getElementById("gmClose").addEventListener("click", () => { state.modalOpen = false; save(); renderModal(); });
+      document.getElementById("btnTopupCoin").addEventListener("click", () => {
+        state.wallet += TOPUP_AMOUNT;
+        save();
+        syncWalletUI(true);
+      });
+      document.getElementById("chatSend").addEventListener("click", () => {
+        const inp = document.getElementById("chatInput");
+        const v = inp.value.trim();
+        if (!v) return;
+        state.chats.push(`${FROM}: ${v}`);
+        inp.value = "";
+        save();
+        renderChat();
+      });
+
+      setInterval(() => {
+        if (!state.modalOpen || getClock().phase !== "spinning") return;
+        spinTick += 1;
+        renderModal();
+      }, 120);
+
+      setInterval(() => {
+        let changed = false;
+        GAMES.forEach((g) => {
+          const c = state.clocks[g.id];
+          if (c.phase !== "betting") return;
+          changed = true;
+          if (c.sec > 1) c.sec -= 1;
+          else { c.sec = 0; runSpin(g); }
+        });
+        if (changed) {
+          save();
+          renderGames();
+          if (state.modalOpen) renderModal();
+        }
+      }, 1000);
+
+      renderChat();
+      renderGames();
+      renderModal();
+      renderProfile();
+    })();
+  </script>
 </body>
 </html>
